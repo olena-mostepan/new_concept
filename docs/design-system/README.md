@@ -1,4 +1,4 @@
-<!-- Exported from the CQuel design system artifact (version 63, 19 Nov 2026).
+<!-- Exported from the CQuel design system artifact (version 67, 26 Nov 2026).
 Source of truth: https://claude.ai/artifact/5TNiRyXkn3UDAK9GfsWRgZ — re-export after design-system changes; don't edit by hand.
 In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
 
@@ -24,7 +24,7 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
 - **The one black pill** is the selected filter Chip. Tag `strong` stays retired.
 - **Dark means go there; orange means do this.** The `strong` Button (`black-7` fill) is the one way on from a page; the `primary` Button is the one action that moves the work on.
 - At most one `primary` Button per screen or panel.
-- **Orientation pages** (Overview, assets, batches, services, an asset page, a package Overview) carry no action buttons in rows; rows are links that end in a chevron. They have no `primary` Button: at most one `strong` Button takes its place ("Open EV charging · Voltreny package ›").
+- **Orientation pages** (Overview, assets, batches, services, an asset page, a package Overview) carry no action buttons in rows; rows are links that end in a chevron. They have no `primary` Button: at most one `strong` Button takes its place ("Open EV charging · Voltreny package ›"). Exception: the Pilot dashboard's PlanCard carries `primary` "Agree plan" (the customer's first and only action; 26 Nov).
 - Status colours (`status-*`) are for state, never for who something is with, and never a solid fill.
 
 ## Content fundamentals
@@ -127,11 +127,11 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
 - **Service filter cards** (ServiceCards, batch page): All, then each service with projects, with its count. They filter the Assets table below. White; the selected card has a 4px orange top bar; borders never turn dark.
 - **Steps** (one service of a package, or of one asset; the step lists are in the Steps README): chips on a track. Done steps are done chips, steps with work under way are now chips with the count ("Installation · 1") and when it started under them, later steps are dashed. A 2px `border-dark` line joins them. Assets that haven't started sit on a plain chip with "3 awaiting start". On a package Overview there are no descriptions, needs panels or buttons.
 - **Page headers** (PageHeader) are one component for batch, package and asset pages: breadcrumb, TypeLabel ("BATCH", "PACKAGE", "ASSET" with an "i" that shows the definition), the title in `h4`, then a facts row (label over value, two lines only). The gaps are fixed: 24 · 4 · 16, and 24 below. No meta line, no "See info", no details grid, no staff names on customer screens.
-  - Facts: Batch: Goal · Solution · Assets · Packages · Target. Package: Batch · Solution · Assets · Supplier. Asset: Package · In package · Batch · City, where Package is a FactSelect that picks which package the page shows. A fact with no value is left out.
+  - Facts: Batch: Goal · Solution · Assets · Packages · Target. Package: Batch · Solution · Assets · Supplier. Asset: Package · In package · Batch · City · Use (the building type), where Package is a FactSelect that picks which package the page shows. A fact with no value is left out.
   - Aside: the package page's StatusCard ("This package is in Delivery" with the 3D service icon and "See delivery ›"); the asset's site photo (260×164, only when we hold one); nothing on a batch.
   - On the breadcrumb row, a Pager steps through the package's assets ("‹ name · 1 of 6 in this package · name ›") when the asset page was opened from a package.
-  - InfoDrawer is unused for now.
-- **Service icons** (ServiceIcon): five 3D illustrations, one per service. Only in StatusCard (116) and PackageCard (72); never in tabs, chips, tables, filters or nav.
+  - InfoDrawer has one use: the supplier asset window (26 Nov; see Supplier screens).
+- **Service icons** (ServiceIcon): five 3D illustrations, one per service, plus three supplier figures (`cash`, `projects-in-delivery`, `invoices-ready`; 26 Nov). In StatusCard (116), PackageCard (72), and on supplier pages: the Overview figure cards (FigureCard, 64), "Won through CQuel" and the Delivery "Cash picture" (HighlightCard, `cash`). Never in tabs, chips, tables, filters or nav.
 - **Momentum** (TrendChart, dashboards): Started is the one orange line (2.5px, soft orange fill under it); Finished is ink, dashed. Hover shows a dashed guide, the orange point with a white ring and accent halo, the month label in ink, and a floating tooltip with each series' key and value.
 - **Asset page: one package at a time, like the package page.** An asset's data belongs to a project (this asset in one package), so the header's Package fact (FactSelect) picks the package. Under the header, one tab row scoped to that package: Overview, then each service the asset went through, the current one with the dot.
   - **Overview:** one **PackageCard** (display chips, the service icon, "This asset is in <service>", the strong "Open package ›", and a grey panel "<Service> at this asset" with this asset's steps), then History and Documents.
@@ -186,9 +186,30 @@ The Ops package page, the Ops asset page, the AssetWindow (Fix assets, Edit asse
 - **Assistant button:** on Ops package and asset pages it sits in the DetailBar before Questions (inline, 36 high, no shadow). The assistant keeps the ink colours; no blue in the system.
 - **Documents** on the asset page list the files, with no drop zone. Files come in through Upload documents, an item's own upload, the drop zone in the AssetWindow's Documents column, or the assistant.
 
+## Pilot dashboard (26 Nov 2026)
+
+The customer dashboard for a pilot, built in the prototype's customer version (Pilot account, Dashboard → Pilot), reworked after Philippa's test (`claude/research-philippa-pilot-test-2026-11-26.md`).
+
+- **When:** a customer with one batch whose plan is proposed or just agreed. It lasts while the batch has one active package, or all its packages sit in the same service. When packages split across services, or a second batch arrives, the customer gets the Mature dashboard.
+- **Layout:** two columns on the same left and right edges as the app header (`max-w-screen-2xl`, 40 each side on large screens), 32 between them. Below 1024 the left column moves on top.
+  - **Left:** the batch, PilotRail (360, white, a `border-dark` line on the right; the white runs to the window's left edge): header band, Goal, facts (Solution · Packages · Plan proposed), Assets (AssetList).
+  - **Right:** the page title "Welcome back, <name>" (`h4`), then the work, cards 16 apart, in this order: **PlanCard** (with RouteGates) → **Packages** (Card with PackageTiles) → **What we still need** | **Documents** (two columns, one below 1024).
+  - Not on this page: Recent activity, a map, "What we have" (now Documents).
+- **PlanCard** is the one card that needs you: proposed has the 4px `brand-6` bar, "Your action", `primary` "Agree plan"; agreed has no bar or pill and a `strong` "Open Estimates ›".
+- **RouteGates:** services as display chips, the customer's decisions ("You agree the plan", "You decide: go on or stop") as StageList dots; every label `p7`, only the current gate `h9`.
+- **Packages:** tiles, solid for included, dashed for optional; the `s3` label says which ("IN THIS PLAN", "OPTIONAL · YOU DECIDE LATER", after agreeing "ESTIMATES · STARTED 19 OCT"). Optional packages don't start on Agree plan.
+- **What we still need** (proposed; right meta "After you agree the plan") / **What we need from you** (agreed; right the "Your action" pill): NeedsPanel `bare`, "<asset> · <why> · asked 19 Oct" (the date only once agreed). Only the included packages' needs.
+- **Documents:** TickList, "from CQuel · 13 Oct" or "received 6 Oct", newest first, right meta "<n> files"; past five, the newest five and "See all" (not built yet).
+- **Small rules:**
+  - Dates on received files carry a verb: "received 6 Oct".
+  - The batch page of a proposed plan sends the customer to the dashboard.
+  - Asset page header facts: Use (the building type) after City.
+  - Asset names are addresses; the type line says what the building is.
+- **German:** "Plan freigeben" (Agree plan), "Plan für {0} freigeben", "Sie geben den Plan frei" (You agree the plan), "Sie entscheiden: weiter oder Stopp", "IN DIESEM PLAN", "OPTIONAL · ENTSCHEIDUNG SPÄTER", "erhalten am {0}", "von CQuel · {0}", "Kostenschätzung öffnen" (Open Estimates).
+
 ## Supplier screens
 
-What an invited supplier sees: the Tenders list (their home), then one tender at a time (Overview, Sites & documents, Questions). Example: Solar PV on 3 roofs in Blackpool, for Blackpool Pleasure Beach. Updated for C3 (18 Nov 2026): the tender is the parent, the process and the supplier's own steps are told apart, finding and asking are one field, the job has a real map, and the page reads as a short story.
+What an invited or working supplier sees: the **Overview** (their home), the **Tenders** list and one tender at a time (Overview, Assets & documents, Questions), and **Delivery** (their jobs, one job page each). Example: Solar PV on 3 roofs in Blackpool, for Blackpool Pleasure Beach. Updated for C3 (18 Nov 2026): the tender is the parent, the process and the supplier's own steps are told apart, finding and asking are one field, the job has a real map, and the page reads as a short story.
 
 - **Same system.** The same tokens, type and orange rule: orange means "this needs you": the OfferCard's top bar, the Your action pill, the `now` chip, the current stage dot.
 - **Responsibility** is only "Your action", as on customer screens.
@@ -197,21 +218,28 @@ What an invited supplier sees: the Tenders list (their home), then one tender at
   - **Page column:** at most 1536 wide (`max-w-screen-2xl`), centred. Inside it the 400 TenderRail on the left and the main column on the right (`bg-container-grey`, padding 24/32/112).
   - **Wide screens:** the left margin is white, continuing the rail; the right margin is `bg-container-grey`, continuing the main column. No other colour shows in the margins.
   - The rail's header band stops at the rail's edge. It doesn't run into the left margin (tried and dropped).
-- **Rail:** what the tender is, why you were invited (a `neutral` Banner with the `info` icon), up to four facts, how the tender runs (StageList), how CQuel is paid (InfoCard `warm`). No status and no action in the rail.
+- **Rail:** what the tender is, why you were invited (a `neutral` Banner with the `info` icon), up to four facts, how the tender runs (StageList), **About the customer** (C15, 24 Nov: the company, then With CQuel; the customer name in the header links to it; public facts only, checked and dated by Ops, no empty or negative rows; no section and no link without customer details), how CQuel is paid (InfoCard `warm`). No status and no action in the rail.
 - **Overview, in this order:**
   1. OfferCard: "Send an indicative offer", due date, "Upload your quote" (`primary`), Decline under it, and the supplier's own steps (Upload your quote · Check what we read · Send it).
   2. FindField: "Find it in this tender"; nothing found becomes a question to CQuel.
-  3. Chapter 1 The job: lead line, the SiteMap beside four InfoCells (3fr : 2fr, cells 2 × 2), the seafront note and "Sites & documents · 3 sites, 7 files ›".
+  3. Chapter 1 The job: lead line, the SiteMap beside four InfoCells (3fr : 2fr, cells 2 × 2), the seafront note and "Assets & documents · 3 assets, 7 files ›".
   4. Chapter 2 What you price: Included · Not included · Send us.
   5. Chapter 3 What nobody knows yet: CQuel is asking the customer · Checked at the site visit.
   6. Chapter 4 How the customer chooses: Price · Timing · Quality (InfoCells with icons), then the contract line with a link to the Commission Form.
+  - **Without a map** (24 Nov): The job shows its facts as 4 InfoCells in one row, and Assets & documents shows the documents card full width.
   - StickyActionBar: a full-width bar fixed to the bottom of the window (72 high, content in the 1536 column) with the offer's action while the OfferCard is out of view. Never both at once.
-- **The indicative offer (C4–C5 18 Nov, window 19 Nov):** the Overview keeps the OfferCard (start · in progress · sent); the flow itself is in the **OfferWindow**, a full window like the Ops AssetWindow, with the brief to hand on the right (AboutCard for the selected row, FindField `compact`, the brief in short). In the window: the supplier's steps, "Your files" (QuoteFiles, several files), "What we read" (RequirementRows with flags; only a missing unit blocks sending), "Also in your offer" (what the brief didn't ask for), and "Questions on your quote" (QuestionRow, red items only; sending with questions open is allowed for now). Footer: the status line and "Send your offer". After sending the card shows "What the customer compares" (Price · Speed · Quality InfoCells, flagged or changed) and "Your answers"; each chapter gets an `own` InfoCell (You said). Every change after sending notifies CQuel. The StickyActionBar offers "Upload your quote" or "Continue your offer" and hides while the window is open and after sending.
+- **The indicative offer (C4–C5 18 Nov, window 19 Nov, check stage 24 Nov):** the Overview keeps the OfferCard (start · in progress · sent); the flow itself is in the **OfferWindow**, a full window like the Ops AssetWindow. In the check phase it has three columns: the **OfferNav** on the left (240, white, `border-dark` rule: Your files · What we read · Questions · Also in your offer, with rows under What we read and Questions; it follows the scroll), the offer in the middle, the brief on the right (AboutCard for the selected row, FindField `compact`, the brief in short).
+  - **Page sections** in nav order, each an OfferSection with a RequirementGroup header: **Your files** (QuoteFiles; more than 5 show 4 and "Show all 11 files") · **What we read** (RequirementRows with flags; only a missing unit blocks sending) · **Questions** (QuestionRows, closed until answered; sending with questions open is allowed for now) · **Also in your offer**. Footer: the status line and "Send your offer".
+  - **Check rows:** Assets (Checkbox list grouped by location, "All here" / "None here"; left-out assets grey "Left out", never amber) · How you're offering (Radio list of the structures Ops enabled, "We read this" on the one we read) · If only some buildings are awarded (only for one offer for all; Yes / No) · Prices (**VariantTable** for a quote with variants: buildings down, variants across, conditions once above, location rows with lot and count once, Total a year; **PriceList** for lots, per asset, overlapping offers; "Total price" for one price) · Terms · Start · Duration · Warranties. Edit opens the grey edit box (Save `primary`, Cancel `secondary`).
+  - **Variants:** only the variants the brief defines (suppliers can't add their own). A required one missing is a Flag on Prices; an optional one not offered is a `p7` line under the table.
+  - **Removed (24 Nov):** "What this tender needs" and the Variants row. Missing required documents are questions answered by an upload ("Upload certificates", "Upload COP table"); scope Tags (white, `border-dark`, xsmall): Building · Once for the tender · Per heat pump model.
+  - **Brief changes:** CQuel emails invited suppliers; the UI shows only a "Changed <date>" tag on the changed line. No brief levels in the UI.
+  - **After sending** the card shows "What the customer compares" (Price · Speed · Quality InfoCells, flagged or changed; with variants the VariantTable with every asset, "Not offered: open to other suppliers") and "Your answers"; each chapter gets an `own` InfoCell (You said). Every change after sending notifies CQuel. The StickyActionBar offers "Upload your quote" or "Continue your offer" and hides while the window is open and after sending.
 - **The Tenders list (19 Nov, C11 option B without the preview pane):** the supplier's home is the Tenders list: every tender they're invited to, in one list. It uses the same layout as the customer and ops service lists; there is no separate list pattern for suppliers. Options A (grouped list), B with a preview pane and C (invitation cards on top) stay on the canvas for reference only.
-  - **Header:** as the customer app header: the company's first letter in a 32px `black-7` square (`h8`, white), the "Powered by CQuel" pill (`p7`, `border-dark`, `bg-container-grey`), the supplier's name in `h5`, the round avatar on the right (32, `border-dark`, `bg-container-grey`, `h9`). No Questions link and no primary button. The nav row under it uses the same nav links (active: `h8`, 2px `brand-6` underline); only sections with content show, today **Tenders** only (Overview, Questions, Surveys, Contracts, Delivery come later). The tender page keeps the DetailBar supplier variant; its back link "Tenders" goes to this list.
+  - **Header:** as the customer app header: the company's first letter in a 32px `black-7` square (`h8`, white), the "Powered by CQuel" pill (`p7`, `border-dark`, `bg-container-grey`), the supplier's name in `h5`, the round avatar on the right (32, `border-dark`, `bg-container-grey`, `h9`). No Questions link and no primary button. The nav row under it uses the same nav links (active: `h8`, 2px `brand-6` underline); only sections with content show: **Overview · Tenders · Delivery** (26 Nov; Questions, Surveys, Contracts come later). The same header on every supplier page. The tender page keeps the DetailBar supplier variant; its back link "Tenders" goes to this list.
   - **Page:** PageHeader "Tenders" with the ChangedDot key ("Changed in the last 7 days"), no facts row. FilterBar with one select: Search ("Tender or customer"), Solution (FilterSelect, only solutions the supplier has tenders in), YourActionOnly (`label` "Your action only"), Clear filters once anything is set.
   - **Groups:** one white card per group, in this order: **Needs you · In progress · Closed**; empty groups are hidden. Needs you: anything the supplier must do (new invitation, offer not sent, offer started, sign the Commission Form, add visit dates). In progress: offer sent, visits booked, waiting on the customer or CQuel. Closed: not shortlisted, declined, deadline passed with nothing sent; rows muted (`text-tertiary`), as in "Passed through".
-  - **Table:** TENDER · SOLUTION · SITES · NEXT STEP (OUTCOME in Closed) · pill (120) · chevron (16); grid `1.4fr 0.8fr 80px 1.2fr 120px 16px`, gap 24. Rows follow the Table rules: the whole row is the link, the name in `h8` text-title with the customer under it in `p7` text-tertiary when we have it, sites in tabular figures. **No solution icons in rows**; the solution is its own column. NEXT STEP is a main / detail pair in the offer card's words; the main line is `h8` when the row needs the supplier, `p6` otherwise. Only Needs you rows carry the "Your action" pill; nothing else is coloured. ChangedDot marks a new invitation not opened yet, in the 32 left padding.
+  - **Table** (24 Nov): TENDER · ASSETS · STAGE (ENDED AT in Closed) · NEXT STEP (OUTCOME in Closed) · pill (120) · chevron (16); grid `1.6fr 64px 0.7fr 1.1fr 120px 16px`, gap 24. The assets count is back (it matters to suppliers); no Solution column, no buildings line. Rows follow the Table rules: the whole row is the link, the name in `h8` text-title with the customer under it in `p7` text-tertiary when we have it. STAGE is the tender's own stage (Indicative offer · Shortlist · Site visit · Final offer). **No solution icons in rows**; the Solution filter stays. NEXT STEP is a main / detail pair in the offer card's words; the main line is `h8` when the row needs the supplier, `p6` otherwise. Only Needs you rows carry the "Your action" pill; nothing else is coloured. ChangedDot marks a new invitation not opened yet, in the 32 left padding.
   - **Row states:**
 
     | State | Group | Next step / Outcome |
@@ -221,27 +249,52 @@ What an invited supplier sees: the Tenders list (their home), then one tender at
     | Offer started, not sent | Needs you | Finish your offer / due 9 May |
     | Offer sent, before the deadline | In progress | Offer sent / you can change it until 9 May |
     | Shortlisted, form not signed | Needs you | Sign the Commission Form |
-    | Form signed, visit dates missing | Needs you | Add visit dates / 2 of 3 sites |
+    | Form signed, visit dates missing | Needs you | Add visit dates / 2 of 3 assets |
     | Visits booked | In progress | Site visit 14 May |
     | Not shortlisted | Closed | Not shortlisted / feedback from CQuel |
     | Declined | Closed | You declined / 26 Apr |
     | Deadline passed, nothing sent | Closed | No offer sent / deadline was 20 Dec |
   - **Open:** does "Not for us" ask why? Do unanswered invitations expire? Final offer and winning states aren't designed yet.
 - **Two kinds of progress, never alike:** the tender's stages (StageList, dots on a vertical line, in the rail, the same for everyone) and the supplier's own steps (Steps chips on a horizontal track, in the OfferCard).
-- **Sites & documents:** "Documents for all sites" (DocumentList in a Card, "Download everything" in the header) and the Sites table with per-site download and "View site". The list of sites lives here, not under the map.
+- **Assets & documents:** "Documents for all assets" (DocumentList in a Card, "Download everything" in the header) and the Assets table with per-asset download and "View asset ›". The list of assets lives here, not under the map.
+  - **The asset window** (26 Nov; only in tenders with more than one asset): "View asset ›" opens InfoDrawer with `band`: "Asset 1 of 4", the asset name (`h6`), the address, Previous / Next and Close; facts (Buildings · Homes · Heat load, or System for one site); Buildings and Files sections; footer `strong` "Open asset page ›". Not built: "Also in your tenders" (only tenders the supplier is invited to, hidden when none).
+- **Asset page in a tender** (26 Nov, `/tenders/<tender>/assets/<asset>`): only what the brief holds; the tender stays the only place to offer. DetailBar "← Tender". PageHeader: breadcrumb Tenders › <tender> › <asset> with the Pager ("‹ prev · 1 of 4 in this tender · next ›"), TypeLabel ASSET, facts Address · Customer · Buildings · Homes · Heat load. Cards: **Buildings** (Table: Building · Size · Existing system, a note as a second line) and **Documents**. It must not look like the tender page: no rail.
+
+### Supplier Overview (26 Nov)
+`/supplier`, the supplier's home.
+- PageHeader "Overview". A row of five cards: **Won through CQuel** (HighlightCard, the corner `cash` icon in its white circle; Agreed and Signed as two `h3` figures), then four **FigureCards**: Projects in delivery · To invoice, next 90 days · Invoices ready to raise · Active tenders (figure and label bottom left, 3D icon 64 top right, the whole card a link). No coloured icon tiles.
+- Under them, two columns: **Invoices coming up** (Card with "See all"; InvoiceList, rows link to the job page) and **Recent activity** (Card; the EmptyState line "No recent activity yet." until the platform records events).
+
+### Supplier Delivery list (26 Nov)
+`/supplier/delivery`. Same data, review flow and windows as today; only the drawing is the system's.
+- PageHeader "Delivery".
+- **Cash picture:** HighlightCard `side`: `s3` "Cash picture"; the sentence in `h6` weight 400 with the two amounts SemiBold ("Based on this picture, you'll invoice **£x** over the next 3 months and owe CQuel **£y** commission."); a `p7` text-secondary note; the `cash` icon 116 on the right. No buttons.
+- **Your jobs:** one Card with JobList (rows, no column header; checking mode as in JobList).
+
+### Supplier asset page in delivery: the job page (26 Nov)
+`/supplier/delivery/<job>`. Today's job page in the system; behaviour unchanged.
+- DetailBar "← Delivery". PageHeader: breadcrumb Delivery › <asset>, TypeLabel ASSET, facts Solution · Size · Customer · City, the photo 260×164. Tabs: only those with content (Delivery today).
+- **Key figures:** three KeyCards: Invoiceable now (the one card that needs you: 4px `brand-6` bar while there is money to invoice; no orange fill, no pill) · Job value · CQuel's commission.
+- **Delivery phases:** Card with DeliveryPhases (chips, "% · amount", one date line that carries confidence, one `primary` on the current stage when it needs you).
+- **Payment stages and dates:** Card with "Edit plan" (`secondary` small) and PaymentStages.
+- **Additional invoices:** Card with the link Button "Provide an additional invoice" and a `p6` text-secondary body.
+- **Not yet in the system:** the delivery flow's modals (change date, upload invoice, edit plan) still use the old styles.
 - **Questions:** questions sent from the FindField or the Questions form ("About" Select, "Your question" Textarea, "We reply here and by email.", `secondary` "Send question", disabled until there is text). The tab shows a count once there are any: "Questions (1)". Empty: "No questions yet".
 
 ### Words (C3)
 - One name per thing: **indicative offer** (the stage), **your quote** (the file), **Commission Form** (the document: "Read the Commission Form", never "See the terms"). Never "first price".
-- Tender, site (a supplier never sees "asset", "package" or "batch"), final offer, site visit, commission. British English, £.
+- Tender, **asset** (24 Nov: supplier screens say asset wherever they said site: labels, columns, "View asset", "Assets & documents"; a supplier never sees "package" or "batch"), final offer, site visit, commission. British English; the currency follows the tender (€ for Hamm).
+- Inside a multi-building asset the word for one property is **not agreed**; Hamm uses "building" as a placeholder.
 - **Each fact once on a page:** the rail holds the headline facts, the job chapter holds what is special about this job, the OfferCard holds the deadline.
-- Write for any number of sites: "every site", not "the three sites".
+- Write for any number of assets: "every asset", not "the three assets".
 
 ### Decided rules
 - **The one card that needs you** (17 Nov): a 4px `brand-6` top bar, with the Your action pill and the page's `primary` Button. At most one per page (the OfferCard). The selected service filter card keeps its own 4px bar.
 - **Status colours stay for state** (17 Nov). Plain information goes on Banner `neutral` or a plain Card. C3 sets two exceptions on the supplier page, both kept (Olena, 18 Nov): the TenderRail header band (`status-info-bg`, the tender as parent) and InfoCard `warm` ("How CQuel is paid"). "Why you were invited" is a `neutral` Banner with the `info` icon, not the blue info ground.
+- **The info ground for plain information that should stand out** (26 Nov): besides the TenderRail band, `status-info-bg` + `status-info-border` with an `s3` label in `status-info-text` is allowed on supplier pages for the Overview "Won through CQuel" card and the Delivery "Cash picture" card (HighlightCard), and the asset window's header (InfoDrawer `band`). Never orange for these: orange stays "needs you".
 - **Grey boxes need borders** (18 Nov): InfoCells and grey panels take a 1px `border-dark`.
-- **Row actions on supplier screens:** supplier tables may carry actions in rows (download, "View site ›"). Customer tables keep "no action buttons in rows".
+- **Row actions on supplier screens:** supplier tables may carry actions in rows (download, "View asset ›"). Customer tables keep "no action buttons in rows".
+- **No tabular figures for money** (24 Nov): `tabular-nums` spreads the commas in Schibsted Grotesk and reads as monospace.
 - **Pins are never orange:** a selected map pin is "selected", not "needs you".
 
 ### Accessibility (for the build)
@@ -251,10 +304,16 @@ What an invited supplier sees: the Tenders list (their home), then one tender at
 - The StickyActionBar is `aria-hidden` and can't be clicked while it's off screen.
 
 ### Not decided yet
-- Offer variants (not in round 1); prices per site (round 1 asks for one total); the Commission Form is signed at the site visit.
+- The word for one property inside a multi-building asset (Hamm: "building", a placeholder).
+- Should open questions block Send? Today no.
+- Can suppliers see a customer's other open tenders ("What could follow")? Do Ops switch it per customer? Which projects count as "Tenders with CQuel" (from Brief Ready, or Draft too)?
+- `soft` buttons: the DS asks for `soft` on white rows; the concept build has none yet and uses `secondary`.
 - Expected ranges (who sets them, e.g. panel warranty at least 25 years): ask David and Ops; the build uses David's figures.
-- Per-site systems, David's price breakdown and a per-site view in the window belong with the final offer. Linking every check row to its brief item waits on the brief being split into items.
 - Reply time for questions, and whether answers that change the brief go to every supplier, are still to confirm with Ops.
+- Later: "How to pitch to this customer" as its own block in the rail.
+- **Tabular figures** (26 Nov): Schibsted's tabular comma puts a wide gap in "£124,800". Amounts and `h3` key figures use normal figures (`font-variant-numeric: normal`) for now. To decide: keep tabular only for columns of plain integers, or fix the font feature.
+- **An icon on `link` Buttons:** the link Button drops its icon; "Provide an additional invoice" wants the `upload` icon.
+- **Job names in `text-title`** (a step off black): kept as the row-title rule unless decided otherwise.
 
 ## Page furniture
 
@@ -281,6 +340,7 @@ What an invited supplier sees: the Tenders list (their home), then one tender at
 - Sizes are `icon-16` (buttons, inputs, table rows), `icon-20` (card headers, menus) and `icon-24` (empty states).
 - Recolour with the icon roles: `icon-strong` beside a title, `icon-default` for muted icons, `icon-disabled`, `icon-white` on dark fills, and `icon-active` (orange) only for something that needs the customer.
 - Icon-only buttons are square (40, 32 or 24) and always have a tooltip.
+- **3D illustrations** (ServiceIcon, SolutionIcon3D) are not icons. They stay out of tabs, chips, tables, filters and nav. Allowed: StatusCard, PackageCard, the TenderRail band, package tiles, and on supplier pages the Overview figure cards (64, top right), the "Won through CQuel" card and the Delivery "Cash picture" card (`cash`). Files are 234×234 PNG (2× the largest use), about 30–55 KB; the Overview uses trimmed copies (asset group "Overview") scaled to one visual area. On a tinted card the illustration sits in a soft white circle (white at 55%) cut off by the card's top-right corner, with the text in front of it.
 
 ## Logo
 

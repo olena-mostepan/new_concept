@@ -1,4 +1,4 @@
-<!-- Exported from the CQuel design system artifact (version 63, 19 Nov 2026).
+<!-- Exported from the CQuel design system artifact (version 67, 26 Nov 2026).
 Source of truth: https://claude.ai/artifact/5TNiRyXkn3UDAK9GfsWRgZ — re-export after design-system changes; don't edit by hand.
 In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
 
@@ -11,6 +11,7 @@ One section per component: its rules and what the consumer provides. The prototy
 - [AboutCard](#aboutcard)
 - [ActivityList](#activitylist)
 - [AssetHeader](#assetheader)
+- [AssetList](#assetlist)
 - [AssetPicker](#assetpicker)
 - [AssetWindow](#assetwindow)
 - [AssistantPanel](#assistantpanel)
@@ -25,18 +26,21 @@ One section per component: its rules and what the consumer provides. The prototy
 - [Chip](#chip)
 - [ChosenList](#chosenlist)
 - [CriteriaTile](#criteriatile)
+- [DeliveryPhases](#deliveryphases)
 - [DetailBar](#detailbar)
 - [DetailsGrid](#detailsgrid)
 - [DocPreview](#docpreview)
 - [DocumentList](#documentlist)
 - [EmptyState](#emptystate)
 - [FactSelect](#factselect)
+- [FigureCard](#figurecard)
 - [FilterBar](#filterbar)
 - [FilterChips](#filterchips)
 - [FilterSelect](#filterselect)
 - [FindField](#findfield)
 - [FormField](#formfield)
 - [FoundValue](#foundvalue)
+- [HighlightCard](#highlightcard)
 - [Icon](#icon)
 - [IconButton](#iconbutton)
 - [InfoCard](#infocard)
@@ -44,6 +48,9 @@ One section per component: its rules and what the consumer provides. The prototy
 - [InfoDrawer](#infodrawer)
 - [InlineForm](#inlineform)
 - [Input](#input)
+- [InvoiceList](#invoicelist)
+- [JobList](#joblist)
+- [KeyCard](#keycard)
 - [KeyFigure](#keyfigure)
 - [LinkRow](#linkrow)
 - [ListFooter](#listfooter)
@@ -51,20 +58,27 @@ One section per component: its rules and what the consumer provides. The prototy
 - [NeedsDecision](#needsdecision)
 - [NeedsPanel](#needspanel)
 - [OfferCard](#offercard)
+- [OfferNav](#offernav)
 - [OfferWindow](#offerwindow)
 - [OpsAssetsTable](#opsassetstable)
 - [PackageCard](#packagecard)
 - [PackageStrip](#packagestrip)
+- [PackageTiles](#packagetiles)
 - [PageHeader](#pageheader)
 - [Pager](#pager)
+- [PaymentStages](#paymentstages)
 - [PhaseStepper](#phasestepper)
+- [PilotRail](#pilotrail)
+- [PlanCard](#plancard)
 - [PlanTrack](#plantrack)
+- [PriceList](#pricelist)
 - [Progress](#progress)
 - [QuestionRow](#questionrow)
 - [QuoteFiles](#quotefiles)
 - [Radio](#radio)
 - [RequirementRow](#requirementrow)
 - [ResponsibilityPill](#responsibilitypill)
+- [RouteGates](#routegates)
 - [SearchField](#searchfield)
 - [SegmentedChoice](#segmentedchoice)
 - [Select](#select)
@@ -85,11 +99,13 @@ One section per component: its rules and what the consumer provides. The prototy
 - [Tag](#tag)
 - [TenderRail](#tenderrail)
 - [Textarea](#textarea)
+- [TickList](#ticklist)
 - [Timeline](#timeline)
 - [Tooltip](#tooltip)
 - [TrendChart](#trendchart)
 - [TypeLabel](#typelabel)
 - [UploadRow](#uploadrow)
+- [VariantTable](#varianttable)
 - [Workspace](#workspace)
 - [YourActionOnly](#youractiononly)
 
@@ -129,6 +145,25 @@ One section per component: its rules and what the consumer provides. The prototy
 ## AssetHeader (retired)
 
 Retired on 5 Nov 2026. The asset page uses **PageHeader** with `kind: 'asset'`: breadcrumb, type label, title, the facts row (Batch · Solution · Buildings · City) and the site photo as the aside. The bundle keeps `AssetHeader` as a thin alias to PageHeader so old code still renders; don't use it in new work.
+
+---
+
+## AssetList
+
+The batch's assets in the PilotRail. (26 Nov 2026.)
+
+### Anatomy
+- One row per asset, the whole row links to the asset page; `black-1` hover, `black-2` on keyboard focus, `radius-md`, padding 8 (bleeding 8 each side so the text lines up with the column).
+- A 24px `black-7` number circle with the number in white `h9`.
+- The name in `h8`: text-title when the asset is in a package, text-tertiary when not. The type under it in `p7` text-secondary.
+- On the right, `p7` "In <package>" when it's in one. Nothing for assets not in a package: no "Later".
+- A 16px chevron at the end.
+
+### Words
+Asset names are addresses ("Industriestraße 12"); the type line says what the building is ("Retail park, main building").
+
+### The consumer provides
+`assets: [{id, n, name, type, package, href | onClick}]`.
 
 ---
 
@@ -324,7 +359,8 @@ The one container: white, border-dark, radius-lg, no shadow, with an optional he
 `title`, `action` (a node for the right slot), `flush`, `footer`, `children`.
 
 ### Don't
-- No shadow, no coloured left border, no nested cards.
+- No shadow, no coloured left border, no nested cards. One exception (26 Nov): PackageTiles, CheckCard-style tiles inside the pilot's "Packages" card, for scope a customer has to tell apart.
+- Right meta (pilot): a `p7` text-secondary line in the `action` slot ("2 packages", "After you agree the plan").
 
 ### Additions (v53)
 - `count`: a number after the title in text-tertiary, regular weight ("Sites 3").
@@ -358,10 +394,10 @@ A story card on the supplier Overview. (C3, 18 Nov 2026.)
 
 ### Anatomy
 - A Card whose title is "<n> <title>" in `h7`, the number in text-tertiary. Padding 16/20/20, 12 between parts: the same 20 inner padding as the FindField, so the cards' left edges line up.
-- Each chapter is a lead line and 2–4 InfoCells, nothing longer. Details live in the Sites & documents tab or behind a link.
+- Each chapter is a lead line and 2–4 InfoCells, nothing longer. Details live in the Assets & documents tab or behind a link.
 
 ### Supplier Overview chapters, in order
-1. **The job** ("The job: seafront roofs"): a lead line (16/24); the SiteMap and four InfoCells side by side, 3fr map to 2fr cells, the cells in a 2 × 2 grid (the two hotels · expected generation · roof space · safety rules; wrap them in `cq-jobgrid`); then the seafront note (`p7`) and "Sites & documents · 3 sites, 7 files ›" (`tertiary`).
+1. **The job** ("The job: seafront roofs"): a lead line (16/24); the SiteMap and four InfoCells side by side, 3fr map to 2fr cells, the cells in a 2 × 2 grid (the two hotels · expected generation · roof space · safety rules; wrap them in `cq-jobgrid`); then the seafront note (`p7`) and "Assets & documents · 3 assets, 7 files ›" (`tertiary`).
 2. **What you price:** three InfoCells (Included · Not included · Send us).
 3. **What nobody knows yet:** "Price on what you know and say what you assumed. These are settled later:" and two InfoCells (CQuel is asking the customer · Checked at the site visit).
 4. **How the customer chooses:** three InfoCells with icons (Price · Timing · Quality), then a `p7` line on the contract with a link to the Commission Form.
@@ -385,10 +421,15 @@ Padding 12, radius-md, border-dark; selected is a 1.5px black-7 border and a che
 
 ## Checkbox
 
-A 16px box, radius-sm. Checked is black-7 with a white tick: ticking is a choice, not a call to action, so never orange.
+A 16px box, radius 4. Checked is `black-7` with a white tick: ticking is a choice, not a call to action, so never orange. (24 Nov 2026: matches `ui.tsx` Checkbox in the concept build.)
+
+### Anatomy
+- The box: 16px, `radius` 4px, 1px `border-dark`; checked `black-7` fill with a white tick.
+- The label in `p6` text-primary, an optional second line in `p7` text-secondary (`detail`). The label's weight never changes when ticked.
+- `muted`: a left-out item (the assets list in the offer): the label in text-tertiary, and the detail says what leaving it out means ("Left out: the customer sees you didn't offer for it").
 
 ### The consumer provides
-`checked`, `onChange`, `label`, and `detail` for a two-line option (title `h8`, line `p7`).
+`checked`, `onChange`, `label`, `detail`, `muted`.
 
 ---
 
@@ -456,6 +497,21 @@ How the supplier is chosen, as three tiles in a row.
 `icon`, `title`, `text`; or `items: [{icon, title, text}]` for the row.
 
 - **C3 (18 Nov):** on the supplier Overview the criteria are InfoCells with a 20px icon inside the "How the customer chooses" Chapter. CriteriaTile stays for a standalone row of criteria.
+
+---
+
+## DeliveryPhases
+
+The job's stages on the supplier's delivery job page, in a Card "Delivery phases". Behaviour as today; only the drawing is the system's. (26 Nov 2026.)
+
+### Anatomy
+- Display Chips (done / now / later) on the 2px `border-dark` track, centred equal columns.
+- Under each chip: "% · amount" in `p6` ("≈" for plan amounts), then **one date line that carries confidence:** "1 Jul" (confirmed, paid, issued) · "Likely 28 Jul" · "Est. 20 Aug" · "Overdue since 28 Jul" in `status-danger-text`. No tags in the phases.
+- The date is a button that opens the change-date window.
+- The current stage gets one `primary` Button (default size, 40): "Upload invoice" when overdue, "Yes, raise it" when the date needs checking.
+
+### The consumer provides
+`stages: [{name, lead, amount, date, overdue, onDate, action: {label, onClick}}]`.
 
 ---
 
@@ -589,6 +645,23 @@ A fact whose value switches what the page shows. Today only the asset's Package:
 
 ---
 
+## FigureCard
+
+A figure on the supplier Overview. (26 Nov 2026.)
+
+### Anatomy
+- White, `border-dark`, `radius-lg`, padding 16; hover `border-black-4`. The whole card is a link.
+- The figure in `h3` and its label in `p7` text-secondary, bottom left.
+- The 3D icon at 64 top right (ServiceIcon `trimmed`). No coloured icon tiles.
+
+### The four on the Overview
+Projects in delivery (`projects-in-delivery`) · To invoice, next 90 days (`pricing`) · Invoices ready to raise (`invoices-ready`) · Active tenders (`tender`). The first three go to Delivery, the last to Tenders.
+
+### The consumer provides
+`value`, `label`, `icon`, `href` / `onClick`.
+
+---
+
 ## FilterBar
 
 The row of search and filters above a list.
@@ -693,7 +766,8 @@ Find it in this tender, and ask when nothing is found: finding and asking are on
 - No card around it. The label is `s3` text-tertiary "Find it in this tender". No suggestion pills.
 - Results sit on white in the grey column. "Nothing found" stacks the text over "Ask CQuel", on white.
 - A result that opens a tab closes the window first. Asking CQuel keeps the window open.
-- The Overview keeps the full FindField.
+- The field is smaller (24 Nov): 40 high, 16px `search` icon, padding 0 12, placeholder "Search the brief and files".
+- The Overview keeps the full FindField (44, 20px icon).
 
 ---
 
@@ -728,6 +802,24 @@ A value we read from a file and haven't used yet. Ops confirm it before it count
 
 ### The consumer provides
 `value`, `file`, `page`, `quote`, `viewHref` or `onView`, and the actions as children.
+
+---
+
+## HighlightCard
+
+Plain information that should stand out on supplier pages, on the info ground. Never orange: orange stays "needs you". (26 Nov 2026.)
+
+### Anatomy
+- `status-info-bg` with a 1px `status-info-border`, `radius-lg`, padding 16. An `s3` label in `status-info-text`.
+- **Corner icon** (Won through CQuel): the 3D `cash` icon (112) in a soft white circle (144, white at 55%) cut off by the card's top-right corner, as on the TenderRail band. Text sits in front of it.
+- **Side icon** (Cash picture): the `cash` icon at 116 on the right, no circle.
+
+### Uses
+- **Won through CQuel** (supplier Overview): two `h3` figures, Agreed and Signed, each with a `p7` text-secondary label (KeyFigure); the figures keep clear of the circle.
+- **Cash picture** (supplier Delivery list): the sentence in `h6` at weight 400 with the two amounts SemiBold, then a `p7` text-secondary note. No buttons.
+
+### The consumer provides
+`label`, `icon` ('cash'), `iconPlacement` ('corner' | 'side'), `iconSize`, children. Wrap two figures in `.cq-hcard__figs`; the sentence is `.cq-hcard__sentence` (`h6`, `<b>` for the amounts), the note `.cq-hcard__note`.
 
 ---
 
@@ -818,28 +910,28 @@ Equal columns, 12 apart (pass `items` and `cols`); one column on narrow screens.
 
 ## InfoDrawer
 
-**Unused (5 Nov 2026).** No page opens it now: page headers carry their facts in PageHeader's facts row, and nothing says "See info". It stays in the design system for a future secondary lookup; check with Olena before using it.
-
-A right-side panel with an item's details, for facts that don't belong on the page itself.
+A right-side panel with an item's details. First use (26 Nov 2026): **the supplier asset window**, opened from the tender page's Assets & documents → "View asset ›", only in tenders with more than one asset.
 
 ### Where it goes
-- Customer package and asset pages don't use it. Their headers show what matters on the page: batch, package and asset pages use PageHeader's facts row, and nothing says "See info".
-- Use it for secondary lookups: an ops record's details, or a row's details on a list where opening a page would lose the user's place.
-- Open it from a secondary button or a row, never from the page title.
+- Customer package and asset pages don't use it: their headers show what matters in PageHeader's facts row, and nothing says "See info".
+- Use it for secondary lookups where opening a page would lose the user's place: the supplier asset window, an ops record's details. Open it from a secondary button or a row, never from the page title.
 
 ### Rules
-- The panel is 400px wide, white, with `elevation-overlay` and the `bg-scrim`. It closes on the Close IconButton (tertiary, default), Esc and a click on the scrim.
-- The title is "<name> · info" in `h6`.
-- Rows are a label in `p7` text-tertiary over a value in `p6` text-primary, with `border-light` between rows. Only facts the platform holds; no staff names on customer screens.
-- The footer holds one quiet link at most, such as "View batch".
+- 400 wide, white, `elevation-overlay` over the `bg-scrim`. Closes on Close, Esc and a click on the scrim. The body scrolls; the footer stays.
+- **Header:** `eyebrow` in `s3` text-tertiary ("Asset 1 of 4"), the title in `h6` (the asset name; no "· info"), `subtitle` in `p6` text-secondary (the address). On the right: Previous / Next (`onPrev` / `onNext`, secondary IconButtons 32 with chevrons) and Close (secondary IconButton).
+- `band`: the header on the info ground (`status-info-bg`, a `status-info-border` line under it), as the TenderRail band.
+- **Facts:** label left in `p6` text-secondary, value right in `h8`, `border-light` between rows. Several buildings: Buildings · Homes · Heat load (totals). One site: System.
+- **Sections** (DrawerSection, an `s3` label over a `border-light` line):
+  - **Buildings:** each with the name in `h8` text-title, "homes · kW · existing system" in `p7` text-secondary, and a third `p7` text-secondary line for a note the brief holds ("Plant room in no. 4").
+  - **Files:** DocumentList: the asset's files, then the Brief.
+- **Footer:** one `strong` Button "Open asset page ›".
+- Only facts the platform holds; no staff names on customer screens.
+
+### Not built
+"Also in your tenders": no data yet. Rule: only tenders the supplier is invited to, hidden when none.
 
 ### The consumer provides
-- `title`
-- `items`: `[{label, value}]`
-- `footer`
-- `open`
-- `onClose`
-- `inline` (for previews)
+`title`, `band`, `eyebrow`, `subtitle`, `onPrev`, `onNext`, `items: [{label, value}]`, children (DrawerSection), `footer`, `open`, `onClose`, `inline` (for previews). DrawerSection takes `title` and children.
 
 ---
 
@@ -876,6 +968,51 @@ Every field has a visible label: wrap it in a FormField (forms) or use SearchFie
 
 ---
 
+## InvoiceList
+
+"Invoices coming up" on the supplier Overview: a Card with "See all" (link) in the header. (26 Nov 2026.)
+
+### Anatomy
+- One row per invoice, newest date first, at most five; the whole row links to the asset page. Padding 12/16, `border-light` between rows, `black-1` hover.
+- The job in `h8` text-title, "stage · date" in `p7` text-secondary under it; a stuck invoice reads "stage · overdue" in `status-danger-text`.
+- The amount in `p6` on the right, then a 16px chevron.
+
+### The consumer provides
+`rows: [{job, line, stuck, amount, href | onClick}]`.
+
+---
+
+## JobList
+
+"Your jobs" on the supplier Delivery list: one Card, rows, no column header. Same data, review flow and windows as today. (26 Nov 2026.)
+
+### Anatomy
+- Row padding 12/16, 32 left; `border-light` between rows. Three columns: job (1fr) · stages (2.2fr) · action (200).
+- **Left:** the job name (`h8` text-title, a link to the job page), the line under it (`p7`; "No movement in n days" in `status-danger-text`), the money line (`p6`; text-tertiary once settled).
+- **Middle:** every stage as a Chip on the track with its date under it (`p7`, "Est." for later stages); the date is clickable.
+- **Right:** "Provide an invoice" (`tertiary` small, `upload` icon).
+
+### Checking mode
+A review bar under the header (`black-1`: "3 to check", link "Stop checking"). The row being checked gets `bg-accent`, the others 40% opacity; its actions are Looks fine · Change date (`secondary` small) · Skip (`tertiary` small).
+
+### The consumer provides
+`rows: [{job, href, line, stuck, money, settled, stages: [{name, lead, date, onDate}], onProvide}]`, `checking` (the row index), `onLooksFine`, `onChangeDate`, `onSkip`. The review bar is `.cq-reviewbar`.
+
+---
+
+## KeyCard
+
+A key figure on the supplier's delivery job page. Three in a row: Invoiceable now · Job value · CQuel's commission. (26 Nov 2026.)
+
+### Anatomy
+- White, `border-dark`, `radius-lg`, padding 16, 4 between parts. Label `s3` text-tertiary, number `h3`, line `p7` text-secondary ("T2 Prior to install · 28 Jul", "Across 4 stages", "≈ £18,720 on £312,000").
+- **Invoiceable now** is the one card that needs you: a 4px `brand-6` top bar while there is money to invoice. No orange fill, no pill.
+
+### The consumer provides
+`label`, `value`, `line`, `needsYou`.
+
+---
+
 ## KeyFigure
 
 A number that is the point of its block (an estimate, a total).
@@ -898,12 +1035,12 @@ A "go to another tab" row: a plain white card row that sends the person to anoth
 
 ### Rules
 - Never a tinted ground.
-- Supplier Overview: "Sites & documents", "3 sites on a map, their sizes and files, plus the design document, price template and commission form".
+- Supplier Overview: "Assets & documents", "3 assets on a map, their sizes and files, plus the design document, price template and commission form".
 
 ### The consumer provides
 `title`, `text`, `onClick` or `href`.
 
-- **C3 (18 Nov):** the supplier Overview now links to Sites & documents with a `tertiary` "Sites & documents · 3 sites, 7 files ›" under the map, not a LinkRow. LinkRow stays for "go to another tab" rows elsewhere.
+- **C3 (18 Nov):** the supplier Overview now links to Assets & documents with a `tertiary` "Assets & documents · 3 assets, 7 files ›" under the map, not a LinkRow. LinkRow stays for "go to another tab" rows elsewhere.
 
 ---
 
@@ -970,6 +1107,9 @@ What we still need, under a route service or a package step.
 - Each need: a 6px mark, a title and a second line saying who it's with, ending with a date. Your action gets the brand-6 mark and `h8`; others `p6` text-title; received text-tertiary.
 - No caps heading: the lines say who it's with.
 
+### `bare` (Pilot dashboard, 26 Nov)
+Inside a Card ("What we still need" / "What we need from you"): no box, full width, 12 between rows. Each row: the 6px `brand-6` mark, the title in `h8`, a `p7` text-secondary line "<asset> · <why> · asked 19 Oct" (the date only once the plan is agreed). Only the included packages' needs; an optional package's needs show once it's chosen.
+
 ### The consumer provides
 `needs`: `[{title, line, owner: 'you'|'cquel'|'suppliers'|'received'}]`.
 
@@ -994,6 +1134,8 @@ The one card that needs you on the supplier Overview, and the whole indicative o
 - "Edit your offer" and "Answer now" reopen the OfferWindow ("Edit your offer", Cancel, "Send changes").
 - `reading` and `check` still render in the card for older screens, but new screens use the OfferWindow.
 
+- **With variants** (24 Nov): "What the customer compares" is the VariantTable (`compareTable`) with every asset of the tender listed; ones not offered read "Not offered: open to other suppliers" in text-tertiary. Under it a `p7` caption: "<unit> · 8 of 10 buildings · <first term>". A one-line summary elsewhere: "4 variants · 8 of 10".
+
 ### Decided (Olena, 18 Nov)
 - Every change after sending notifies CQuel.
 - "How your offer reads" is shown to suppliers and written automatically from the quote and the brief; Ops don't check the lines first.
@@ -1006,13 +1148,33 @@ The stage is "indicative offer", the file is "your quote". Never "first price".
 Variants (not in round 1); prices per site (round 1 asks for one total; per-site prices would make "Total price" one row per site); the Commission Form is signed at the site visit.
 
 ### The consumer provides
-`state`: 'start' | 'progress' | 'sent' (also 'reading' | 'check'); `editing` (after sending); `id`, `cardRef`; `due`, `title`, `text`; start: `action`, `onDecline` / `declineHref`; reading: `file: {name, meta}`, `progress` (0–1, else animated), `onCancel`; check: `file`, `onReplace`, the check rows as `children`, `openCount`, `onSend`, `onCancelEdit`; progress: `progressText`, `onContinue`; sent: `compare: [{label, items}]` (InfoCell items), `answers: [{title, done, line, onAnswer}]`, `onView` / `viewHref`, `viewLabel`, `onEdit`, `sentText` (C4's `summary` and `reads` still work); `steps` to override the labels.
+`state`: 'start' | 'progress' | 'sent' (also 'reading' | 'check'); `editing` (after sending); `id`, `cardRef`; `due`, `title`, `text`; start: `action`, `onDecline` / `declineHref`; reading: `file: {name, meta}`, `progress` (0–1, else animated), `onCancel`; check: `file`, `onReplace`, the check rows as `children`, `openCount`, `onSend`, `onCancelEdit`; progress: `progressText`, `onContinue`; sent: `compare: [{label, items}]` (InfoCell items), `compareTable` (VariantTable props, for a quote with variants), `answers: [{title, done, line, onAnswer}]`, `onView` / `viewHref`, `viewLabel`, `onEdit`, `sentText` (C4's `summary` and `reads` still work); `steps` to override the labels.
+
+---
+
+## OfferNav
+
+The left column of the OfferWindow in the check phase: where you are in your offer, and a way to jump. (C14, 24 Nov 2026.)
+
+### Anatomy
+- 240 wide, white, a `border-dark` rule on its right (the same rule as the brief column), padding 20 12, scrolls on its own. This is an exception to the AssetWindow side list (`black-1`, `border-light`): decided by Olena, 24 Nov.
+- **Sections in page order:** Your files · What we read · Questions · Also in your offer. Each is an `s3` label (text-tertiary; text-primary when current) with the RequirementGroup count pill on the right: "11 files", "4 of 4", "3". Questions has the urgent pill "3 to answer" (light accent) until all are answered ("All answered", white). 8 between sections.
+- **Rows** only under What we read (the check rows) and Questions (one per question): a 16px StateMark (done, or the open dashed ring) and the name in `h8` text-primary, one line. The weight never changes with state. No orange dot.
+- **Current item:** `black-2` fill, `radius-md`, no border. Hover: `black-1`. Focus: the focus ring.
+
+### Behaviour
+- Clicking a section label or a row scrolls the main column to it; the current item follows the scroll. Section labels are clickable, unlike the AssetWindow side list's labels.
+- Only in the check phase. Below 1000 wide it's hidden (the window stacks).
+- Rows carry "(open)" for screen readers when not done.
+
+### The consumer provides
+`sections: [{id, label, count, urgent, rows: [{id, label, done}]}]`, `active`, `onGo(id)`. In the OfferWindow pass `nav` (the same sections) and give each section and row the matching `id`; the window keeps `active` in step with the scroll.
 
 ---
 
 ## OfferWindow
 
-The supplier's indicative offer in its own full window over the tender page, with the brief to hand. Everything from C4 and C5 (files, check rows, "Also in your offer", questions) lives here; the Overview keeps only the OfferCard. Like the Ops AssetWindow. (19 Nov 2026; canvas C6–C9, option B3.)
+The supplier's indicative offer in its own full window over the tender page, with the brief to hand. Everything from C4 and C5 (files, check rows, "Also in your offer", questions) lives here; the Overview keeps only the OfferCard. Like the Ops AssetWindow. (19 Nov 2026, canvas C6–C9 option B3; check stage and nav 24 Nov, C14.)
 
 Olena, 19 Nov: putting the whole flow on one screen isn't good UI.
 
@@ -1021,20 +1183,24 @@ Olena, 19 Nov: putting the whole flow on one screen isn't good UI.
 - **Header** (64, `border-dark` line under, padding 0 24): Close (IconButton `cross`); the title in `h7` ("Your indicative offer", or "Edit your offer" after sending) over "<tender title> · due 9 May" in `p7` text-secondary; on the right "Save and close" (`secondary`).
 - **Footer** (72, `border-dark` line on top, padding 0 24, right-aligned): the `p7` status line; Cancel (`secondary`, only when editing after sending); `primary` large "Send your offer" / "Send changes", disabled until the files are read and every check row is done. Sending closes the window and shows the sent card on the Overview.
 
-### Left (main)
-Scrolls. Content at most 860, centred, padding 24/32/48, 20 between parts:
+### Left: the nav (check phase, 24 Nov)
+OfferNav, 240 wide, white, a `border-dark` rule on its right: Your files · What we read (one row per check) · Questions (one row per question) · Also in your offer, with their pills. Clicking scrolls the main column; the current item follows the scroll. Pass `nav` and give each section and row its `id`.
+
+### Main (C14, 24 Nov)
+Scrolls. Content at most 860, centred, padding 24/32/48, **32 between sections**. Every section is an OfferSection with a RequirementGroup header (`s3` label, pill, `border-light` rule), in the same order as the nav:
 1. The supplier's Steps (ChipTrack); step notes only before upload.
-2. "This is what the customer sees. Edit anything we got wrong." (`p6`, once files are read).
-3. "Your files" (OfferSection + QuoteFiles).
-4. "What we read": the check rows (RequirementRow, with flags).
-5. "Also in your offer" (`h8`, "· not asked for in the brief" in `p7` text-tertiary, a `p6` text-secondary bullet list): what the supplier sent that the brief didn't ask for, so nothing is lost.
-6. "Questions on your quote" (RequirementGroup + QuestionRow).
+2. **Your files** (pill "11 files"): the drop row, then the files (QuoteFiles); more than 5 show the first 4 and "Show all 11 files".
+3. **What we read** (pill "2 to fill in", urgent, or "All checked"): the check rows (RequirementRow, flags on the row): Assets · How you're offering · If only some buildings are awarded (only for one offer for all) · Prices (VariantTable or PriceList; "Total price" with one price) · Terms · Start · Duration · Warranties, as the tender asks. Under them: "The customer sees these values. Edit anything we got wrong." (`p7`; it replaces the intro line above the files).
+4. **Questions** (was "Questions on your quote"; pill "3 to answer", urgent, or "All answered"): QuestionRows, closed until answered. Under them: "You can send without answering. We then use what we read."
+5. **Also in your offer** (pill "3"): one `p6` row per item, `border-light` rules; under them "Not asked for in the brief. The customer sees these too."
+
+**Removed (24 Nov):** "What this tender needs" (found items repeated What we read and the file tags; missing ones are now questions answered by an upload; the signed Commission Form isn't asked for at this stage, it's signed outside the platform after shortlisting, C10) and the Variants row (the variants are the price table's columns). One StateMark per check row; nothing inside a check row has a mark.
 
 ### Right column
 400 wide, `bg-container-grey`, a `border-dark` line on the left, scrolls on its own, padding 20/24/32, 20 between parts:
 1. AboutCard for the selected row, only when one is selected.
-2. FindField `compact` ("Find it in this tender").
-3. **The brief, in short:** key facts as SpecList `facts` rows (Sites · Size · Installation · Budget, with the `~` estimate mark); "The brief asks for" as a `p7` bullet list; "Not known yet" as one `p7` line; "Full brief" (link), which closes the window and scrolls the Overview to "1 The job".
+2. FindField `compact`: 40 high, 16px icon, padding 0 12, "Search the brief and files".
+3. **The brief, in short:** `s3` "The brief"; key facts as SpecList `facts` rows (label `p6` text-secondary, value `h8`, rows 10 top and bottom; Assets · Size · Installation · Budget, with the `~` estimate mark); "The brief asks for" and "Not known yet" as `h8` text-title headings, with the bullet list and the "Not known yet" line in `p6`; "Full brief" (link, `p6`), which closes the window and scrolls the Overview to "1 The job".
 
 ### The selected row
 Clicking or tabbing into a check row or question selects it: a `black-1` ground, `radius-md`, the row widened by 12 each side so the text doesn't move, and the right column shows its AboutCard. One at a time.
@@ -1043,13 +1209,14 @@ Clicking or tabbing into a check row or question selects it: a `black-1` ground,
 "Upload your files to start" · "Reading your files" · "1 to fill in before you send" · "1 question not answered: we use what we read" · "Ready to send" (or "CQuel is told when you send changes" when editing).
 
 ### Narrow screens
-Below 1000 the right column moves under the main column and the body scrolls as one.
+Below 1000 the nav is hidden, the right column moves under the main column and the body scrolls as one.
 
-### Not in this update
-A per-site view (per-site systems) belongs with the final offer. Linking every check row to its brief item depends on the brief being split into items; the build has links for the five check rows and two questions only.
+### Open
+- Should open questions block Send? Today no.
+- A per-asset view (per-asset systems) belongs with the final offer.
 
 ### The consumer provides
-`phase`: 'start' | 'reading' | 'check'; `editing`; `tenderTitle`, `due`; `openCount`, `unanswered` (or `status`); `about` (AboutCard props); `find` (FindField props); `brief: {facts, asks, notKnown, onFullBrief}`; `onClose`, `onSaveClose`, `onSend`, `onCancelEdit`; the main content as children (OfferSection: `title`, `also`, children). `inline` and `height` for previews.
+`phase`: 'start' | 'reading' | 'check'; `editing`; `tenderTitle`, `due`; `openCount`, `unanswered` (or `status`); `about` (AboutCard props); `find` (FindField props); `brief: {facts, asks, notKnown, onFullBrief}`; `onClose`, `onSaveClose`, `onSend`, `onCancelEdit`; `nav` (OfferNav sections) and `navActive`; the main content as children (OfferSection: `id`, `title`, `pill`, `urgent`, `foot`, `also`, children). `inline` and `height` for previews.
 
 ---
 
@@ -1133,6 +1300,27 @@ Retired on 5 Nov 2026. The asset page picks one package in the header (FactSelec
 
 ---
 
+## PackageTiles
+
+The pilot's packages as tiles inside the Card "Packages" (right meta "<n> packages"). (26 Nov 2026.)
+
+### Anatomy
+- A 2-column grid, 12 apart (one column below 640).
+- **Tile** (CheckCard family): `radius-md`, padding 12, 8 between parts. The whole tile is the link.
+  - Included in the plan: 1px `border-dark`; hover border `black-4`.
+  - Optional (the customer decides later): 1px dashed `black-4` (the `next` chip's border); hover `black-1` fill.
+  - Top line: an `s3` text-tertiary label, the same style for both: "IN THIS PLAN", "OPTIONAL · YOU DECIDE LATER"; after agreeing the included tile says "ESTIMATES · STARTED 19 OCT". On the right the SolutionIcon3D at 48 (greyscale at 70% when optional).
+  - The package name in `h6` (no "(optional)" in the name: the label says it), its assets in `p7` text-secondary, what it gives in `p6`, then "Open package ›" in `h8`.
+- No ticks on tiles: the border tells included from optional.
+
+### Rules
+- These are boxes inside a card. "No nested cards" stays the rule; tiles in the CheckCard style are the one exception, for scope a customer has to tell apart.
+
+### The consumer provides
+`tiles: [{name, optional, label, solution, assets, gives, href | onClick}]`.
+
+---
+
 ## PageHeader
 
 One header for the batch, package and asset pages: breadcrumb, type label, title, facts, and one thing on the right. The component owns the spacing, so the three pages can't drift.
@@ -1151,7 +1339,7 @@ One header for the batch, package and asset pages: breadcrumb, type label, title
 - **Facts per page:**
   - Batch: Goal · Solution · Assets · Packages · Target (only when set, "Dec 2027", never shown as late).
   - Package: Batch · Solution · Assets · Supplier (once chosen).
-  - Asset: Package · In package · Batch · City, on one row. Package is a FactSelect when the asset has more than one package (or earlier ones); the other facts follow the selected package. In package uses the move wording (see the README's Moves): "Since 1 Sep", "Joined 4 Nov", "On hold since 2 Oct", "Left 28 Aug · dropped". No Solution (the batch has one) and no Buildings (an asset is always 1).
+  - Asset: Package · In package · Batch · City · Use (the building type, "Retail unit"; added 26 Nov), on one row. Package is a FactSelect when the asset has more than one package (or earlier ones); the other facts follow the selected package. In package uses the move wording (see the README's Moves): "Since 1 Sep", "Joined 4 Nov", "On hold since 2 Oct", "Left 28 Aug · dropped". No Solution (the batch has one) and no Buildings (an asset is always 1).
 - **Aside:** on the right, top-aligned with the type label, 32 from the left block, which takes the remaining width.
   - Package: StatusCard.
   - Asset: the site photo, 260×164, `radius-lg`, cropped to fill, only when we hold one. No placeholder.
@@ -1185,6 +1373,24 @@ Previous and next between the assets of one package, on the breadcrumb row of an
 
 ---
 
+## PaymentStages
+
+"Payment stages and dates" on the supplier's delivery job page: a flush Card with "Edit plan" (`secondary` small) in the header. (26 Nov 2026.)
+
+### Anatomy
+- A table, left-aligned, row padding 12/16, 32 left: Stage (`p6`) · % (`h8`) · Amount (`h8`) · Commission (`p6`) · Date ("21 Jul 2026", "Est. 20 Aug 2026"; a button that opens the change-date window) · Status.
+- **Status Tags** (small, with dot): Paid and Issued `success`, Stuck `danger`, Next and Estimate `neutral`.
+- **One extra line only when an invoice disagrees with the plan:** "Plan said £x, the invoice says £y." in `p7` text-secondary, with "Use invoice amount" and "Keep plan" (`secondary` small).
+- No per-row action column.
+
+### Additional invoices
+A Card "Additional invoices" with the link Button "Provide an additional invoice" in the header and a `p6` text-secondary body. (The link Button drops its icon today; see Open in the README.)
+
+### The consumer provides
+`rows: [{stage, pct, amount, commission, date, onDate, status, conflict: {text, onUse, onKeep}}]`.
+
+---
+
 ## PhaseStepper
 
 Delivery phases, Start → Complete, as display Chips on a track, each date with where it comes from.
@@ -1212,6 +1418,52 @@ Delivery phases, Start → Complete, as display Chips on a track, each date with
 
 ---
 
+## PilotRail
+
+The left column of the Pilot dashboard: the batch, at the page edge. The same family as the supplier TenderRail. (26 Nov 2026, after Philippa's test.)
+
+### Anatomy
+- 360 wide, white, a `border-dark` line on the right only. The white runs to the window's left edge. No radius, no box.
+- **Header band:** `status-info-bg` with a `status-info-border` line under it, padding 24/32/20. `s3` "BATCH" with the TypeLabel "i", the batch name in `h6`, then `p7` text-secondary "<city> · <n> assets · <n> in a package" (the last part only when not all assets are in a package). No 3D icon.
+- **Body,** padding 20/32/24, 24 between blocks:
+  1. Goal: `s3` label, `p6` text.
+  2. Facts rows (SpecList `facts`: label `p6` text-secondary left, value `h8` right, `border-light` between): Solution · Packages · Plan proposed.
+  3. Assets: `s3` label, then the AssetList.
+- Below 1024 the rail moves on top of the work, full width, with a `border-dark` line under it.
+
+### The consumer provides
+`name`, `city`, `assetCount`, `inPackage`, `goal`, `facts: [{label, value}]`, `assets` (AssetList rows).
+
+---
+
+## PlanCard
+
+The Pilot dashboard's one card that needs you. Built like the supplier OfferCard. (26 Nov 2026.)
+
+### Frame
+White, `border-dark`, `radius-lg`, padding 20/24, 20 between parts. The text on the left, the action on the right, the RouteGates under all of it.
+
+### Proposed (needs you)
+- A 4px `brand-6` top bar.
+- Top row: ResponsibilityPill "Your action", then `s3` "PROPOSED 13 OCT".
+- Title `h6`: "Agree the plan for <included packages>" ("Agree the plan for Roof + Solar PV").
+- One `p6` text-secondary line with the cost and the next decision: "Estimates cost €48,500. After the business case, you decide whether to go on."
+- Right: `primary` large "Agree plan"; under it `p6` "Not sure? Ask a question" (link `h8`).
+
+### Agreed (nothing waits on the customer here)
+- No top bar, no pill. `s3` "AGREED 19 OCT".
+- Title `h6`: "Estimates under way for <packages>". Line: "We'll send you the business case. Then you decide whether to go on."
+- Right: `strong` large "Open Estimates ›" (to the package). Dark means go there; the orange moves to "What we need from you".
+
+### Rules
+- The Overview normally has no `primary`. Exception for the pilot: agreeing the plan is the customer's first and only action, so the PlanCard carries it.
+- Optional packages don't start on Agree plan.
+
+### The consumer provides
+`state`: 'proposed' | 'agreed'; `date`; `title`; `line`; `onAgree`; `onAsk` / `askHref`; `open: {label, href | onClick}` (agreed); `services` (RouteGates).
+
+---
+
 ## PlanTrack (unused)
 
 **Unused (6 Nov 2026).** No page uses it. It stays for a later ops need; check with Olena before using it.
@@ -1220,6 +1472,24 @@ Ops plan state: draft → proposed → agreed → live, as four 6px dots.
 
 ### The consumer provides
 `done`: 0–4. Pair it with a `p7` label ("Plan · proposed").
+
+---
+
+## PriceList
+
+The single-price breakdown inside the offer's price row, for lots, per asset and overlapping offers (the build's PriceRow). One price per line; a quote with variants uses VariantTable instead. (24 Nov 2026.)
+
+### Anatomy
+- Rows: label `p6` (min 120) · what it covers in `p6` text-secondary ("Sachsenschleife 10, 12-14, …" or a condition) · the price `p6` right-aligned. `border-light` rules, 8 top and bottom.
+- Total: `h8` label and value, over a 1px `black-7` rule (the same rule as VariantTable's Total a year).
+- An optional `p7` text-secondary note under it.
+- No tabular figures.
+
+### The check row around it
+RequirementRow "Price per lot" / "Price per asset" / "Your offers", line "<summary> · excl. VAT · <source>"; assets in no lot show as a Flag.
+
+### The consumer provides
+`rows: [{label, detail, price}]`, `total: {label, value}`, `note`.
 
 ---
 
@@ -1236,55 +1506,76 @@ A thin progress bar: 4 high, black-2 track, black-6 fill. Not orange: progress i
 
 ## QuestionRow
 
-A question on the supplier's quote: where the quote looks wrong or misses something the brief asks for. David's Clarifications, red items only; amber and green stay with Ops (agreed 17 Nov). (C5, 18 Nov 2026.)
+A question on the supplier's quote: where the quote looks wrong or misses something the brief asks for. David's Clarifications, red items only; amber and green stay with Ops (agreed 17 Nov). Missing items the brief requires (insurance certificates, a COP table) are questions too, answered by an upload. (C5, 18 Nov; C14, 24 Nov 2026.)
 
 ### Where
-In the OfferWindow, under "What we read" and "Also in your offer", inside a RequirementGroup "Questions on your quote" with the urgent pill "n to answer" (at 0: "All answered", neutral).
+In the OfferWindow, the section "Questions" (OfferSection with the urgent pill "3 to answer"; at 0 "All answered", white), after "What we read". Under the rows: "You can send without answering. We then use what we read." (`p7`).
 
-### Open question (StateMark open)
-- The title in `h8`, what the brief asks in `p7` text-secondary.
-- A grey box (`bg-container-grey`, `border-dark`, `radius-md`, padding 10/14): "What we read" (`p7` text-tertiary), the reading in `p6`, then the file's own words in quotes with a link to the source (`p7`, "Tender form ↗").
+### Closed (the default)
+Every question starts closed:
+- 20px StateMark `open`;
+- the title in `h8` with its **scope Tag** after it;
+- two `p7` text-secondary lines: what the brief asks (for a text question with no upload, CQuel's question), then what we read;
+- one action on the right:
+  - `secondary` "Answer", which opens the form;
+  - or, when the answer is a file, `secondary` with the `upload` icon and its own label: "Upload certificates", "Upload COP table".
+
+**Scope Tags** (Tag `outline`: white, `border-dark`, xsmall): Building · Once for the tender · Per heat pump model. "Asked of every bidder" isn't shown (kept in the data only); the old long scope texts are gone.
+
+### Open (the form)
+- The title with its Tag, what the brief asks in `p7`.
+- A grey box (`bg-container-grey`, `border-dark`, `radius-md`, padding 10/14): "What we read" (`p7` text-tertiary), the reading in `p6`, then the file's own words in quotes and a link to the source (`p7`, "Tender form ↗"). With no quote, only the link.
 - CQuel's question in `h8`.
-- The answer form, by kind:
+- The input, by kind:
   - **text:** a Textarea ("Your answer"), with "Attach a file" (`tertiary`, `upload` icon);
   - **yesno:** SegmentedChoice Yes / No / Not sure yet. Yes shows only what Yes needs ("Which months?" with an input); "Not sure yet" shows "The customer sees that this is settled at the site visit."
-- "Save answer" (`secondary`); right-aligned, "Something in our reading is wrong?" (link, `p7`), which opens a Textarea "What did we get wrong?" saved with the answer.
+- "Save answer" (`secondary`), "Attach a file", **Cancel** (`tertiary`, always); right-aligned, "Something in our reading is wrong?" (link, `p7`), which opens a Textarea "What did we get wrong?" saved with the answer.
 
-### Answered question
-Collapses to one row (StateMark done): the title, "Answered: Yes, Nov to Feb" in `p7`, and Edit (`tertiary`, `edit` icon).
+### Answered
+One row: StateMark `done`, the title with its Tag, "Answered: Yes, Nov to Feb" in `p7`, and Edit (`tertiary`, `edit` icon).
 
 ### Rules
-- Sending with questions open is allowed (Olena, 18 Nov: "yes, for now"; to check with Ops). The status line reads "1 question not answered: we use what we read".
-- In the OfferWindow it can be the selected row: `black-1` ground, and the right column shows its AboutCard.
+- Sending with questions open is allowed (Olena, 18 Nov: "yes, for now"). The status line reads "1 question not answered: we use what we read". Open: should open questions block Send?
+- In the OfferWindow it can be the selected row: `black-1` ground, and the right column shows its AboutCard. It has an `id` so the OfferNav can scroll to it.
 
 ### The consumer provides
-`question: {key, title, asks, read, quote, source, sourceHref, question, kind: 'text' | 'yesno', followUp, followUpPlaceholder}`, `answer: {text, choice, wrong}` (saved), `answerLine`, `onSave(answer)`, `onAttach`, `selected`, `onSelect`.
+`question: {key, title, asks, read, quote, source, sourceHref, question, kind: 'text' | 'yesno', followUp, followUpPlaceholder, scope, upload}`, `answer: {text, choice, wrong}` (saved), `answerLine`, `onSave(answer)`, `onAttach`, `onUpload`, `id`, `selected`, `onSelect`; `defaultOpen` and friends for previews.
 
 ---
 
 ## QuoteFiles
 
-The supplier's offer files: the drop row and the list of what was uploaded. Several files per offer. (C5, 18 Nov 2026; lives in the OfferWindow under "Your files".)
+The supplier's offer files: the drop row and the list of what was uploaded. Several files per offer. In the OfferWindow under "Your files". (C5, 18 Nov; C14, 24 Nov 2026.)
 
 ### Anatomy
-- **UploadRow** with the offer wording: "Drop your quote and anything that goes with it", "Quote, price breakdown, drawings, datasheets. PDF, Word or Excel.", "Upload files" (`secondary`, `upload` icon).
-- **File rows** under it: a 36px document icon box, the name in `h8` with an `xsmall` neutral Tag for what we read it as (Quote · Drawing · Policy), a `p7` line saying what's in it ("1 page · one total for the sites, net and gross, no breakdown"), and Remove (`tertiary`). A file with nothing for this tender: "Read · nothing for this tender found in it".
-- **While reading:** every row says "Reading…" with the 4px bar (240, `black-2` track, `black-7` fill); no Tag, no Remove.
+- **UploadRow** with the offer wording: "Drop your quote here", "Quote, drawings, datasheets. We read them and fill what we can.", "Upload documents" (`secondary`, no icon).
+- **The files** in one white box under it (`border-light`, `radius-md`, padding 0 12), rows split by `border-light` lines, padding 10 0:
+  - the name in `h8` text-title, one line;
+  - under it what we read it as, a neutral Tag xsmall (Offer · Building sheet · Drawing), then a `p7` text-secondary line on what's in it ("pricing for 4 variants · Pottkamp 5-7"). A file with nothing for this tender: "Nothing for this tender in it".
+  - on the right, Remove: IconButton `trash` at the default size (32 box, 16 icon).
+- **More than 5 files** show the first 4 and a link "Show all 11 files" / "Show fewer".
+- **While reading:** every row says "Reading…" with a 16px spinner on the right; no Tag, no Remove.
+- **After sending** (`readOnly`): no drop row; each row has Download (IconButton `download`, default size).
 
 ### Rules
 - Adding files later reads them again and keeps what was already checked.
+- The section header (the RequirementGroup pill "11 files") is OfferSection's.
 
 ### The consumer provides
-`files: [{name, kind, meta}]`, `reading`, `onUpload`, `onRemove(name)`.
+`files: [{name, kind, meta}]`, `reading`, `readOnly`, `title`, `onUpload`, `onRemove(name)`, `onDownload(name)`; `defaultAll` for previews.
 
 ---
 
 ## Radio
 
-A 16px round choice; checked is a 5px black-7 ring.
+A 16px round choice; checked is a 5px `black-7` ring. (24 Nov 2026: matches `ui.tsx` Radio in the concept build.)
+
+### Anatomy
+- The ring: 16px, 1px `border-dark`; checked is a 5px `black-7` border.
+- The label in `p6` text-primary; it may carry a Tag after the words (the offer's "We read this", `info` xsmall). An optional `p7` text-secondary line under it (`detail`).
 
 ### The consumer provides
-`name`, `checked`, `onChange`, `label`.
+`name`, `checked`, `onChange`, `label`, `detail`.
 
 ---
 
@@ -1329,12 +1620,15 @@ No new components: each thing round 1 needs (total price, sites covered, start, 
 - `done`: the line is "<value> · page <n>" (or "· Typed"); Edit (`tertiary`, `edit` icon) opens the grey edit box. For a single value use `edit: {kind: 'value'}`: the value input (420), Save (`primary`), Cancel (`secondary`). No Source select.
 - `missing` with `inputBelow`: the line "Not in your quote", and under it the input (420, an example placeholder) and Save.
 - `disagree` with `line`: "Your quote has 2 totals. Choose one, or enter another." One FoundValue per total with "Use £318,400" (`secondary`), then "Another value". We never choose for the supplier.
-- Sites covered: `edit: {kind: 'list', items, selected}`: `s3` "Sites in your price · n of N" with "Select all" (link), a search field above 10 sites, a scrolling list (max 232) of "n · site name" checkboxes, "Save n sites" (`primary`) and Cancel. The row then reads "18 of 20 · not covered: …".
+- Assets (24 Nov; was "Sites covered"): `edit: {kind: 'list', items, selected, leftOut}` in the grey edit box (`black-1`, `border-dark`): `s3` "Assets in your offer · n of N" with "Select all" (link), a search field above 10, then a white list (`border-dark`, `radius-md`, padding 0 12, max 320) of Checkboxes: the name in `p6`, its size in `p7` ("8 homes · 46 kW"). **Grouped by location** when items have a `group`: an `s3` location label with "All here" / "None here" (link) on the right and a `border-light` rule. An unticked item is muted and reads "Left out: the customer sees you didn't offer for it" (grey, never amber). "Save n assets" (`primary`) and Cancel (`secondary`). None ticked: the row is open.
+- How you're offering (24 Nov): `edit: {kind: 'radio', options, value}`: `s3` "Options for this tender · 3", a white list of Radios, only the structures Ops enabled for this tender, each with a `p7` line; the one we read carries Tag `info` xsmall "We read this". Save (`primary`) and Cancel (`secondary`). With one structure only, the row is done with no Edit: "<structure> · set by CQuel for this tender".
+- If only some buildings are awarded (only for "One offer for all of them", 2 or more assets): an open row with SegmentedChoice Yes / No, "Do your prices hold if only some buildings are awarded?".
+- Prices: a VariantTable (quote with variants) or a PriceList (lots, per asset, overlapping offers) as the row's children; flags for missing variants or assets in no lot. Terms (when the quote has shared terms): a done row with label | value rows in `p6`.
 - `open` (display only, with `action`): a gap in "How your offer reads to the customer", e.g. "Seafront protection isn't in your quote" with "See in the brief" (`tertiary`). `readonly` on a `done` row hides Edit.
 - **Buttons stay as in the rest of the system:** `soft` on the white row (Save next to the input, "Another value"), `secondary` on tinted boxes (FoundValue's Use). The concept build has no `soft` yet; it should add one rather than use `secondary` here.
 
 ### The consumer provides
-`name`, `state`, `required`, `value`, `source`, `unit`, `hint`, `found` (FoundValue props), `options` (two FoundValues), `uploadLabel`, `placeholder`, `edit: {kind?: 'value' | 'list', value, placeholder, items, selected, noun, title, sources, source, was, warning: {title, text}}`, `line` (overrides the line), `inputBelow`, `readonly`, `action`, and `onUse`, `onEnterAnother`, `onUpload`, `onNotAvailable`, `onSave(value)`, `onUndo`, `onEdit`, `onCancel`. RequirementGroup takes `label`, `count`, `countLabel` ("open", or `['file', 'files']` for singular and plural), `pill` (any text), `urgent`, children.
+`name`, `state`, `required`, `value`, `source`, `unit`, `hint`, `found` (FoundValue props), `options` (two FoundValues), `uploadLabel`, `placeholder`, `id` (OfferNav target), `edit: {kind?: 'value' | 'list' | 'radio' | 'fields', value, options: [{value, label, detail, read}], leftOut, items: [{id, label, detail, group}], placeholder, items, selected, noun, title, sources, source, was, warning: {title, text}}`, `line` (overrides the line), `inputBelow`, `readonly`, `action`, and `onUse`, `onEnterAnother`, `onUpload`, `onNotAvailable`, `onSave(value)`, `onUndo`, `onEdit`, `onCancel`. RequirementGroup takes `label`, `count`, `countLabel` ("open", or `['file', 'files']` for singular and plural), `pill` (any text), `urgent`, children.
 
 ### Supplier offer: flags, choices and selection (C5 18 Nov, window 19 Nov)
 - **Flag** (`flags`): a `p7` line in `status-warning-text` with the 14px `alert` icon, under the value line. It says what the customer will see: "Panels: expected at least 25 years · Workmanship: expected at least 5 years". A flag never blocks sending.
@@ -1361,6 +1655,26 @@ Marks a package or project that needs the customer: "Your action". On customer s
 ### Wording
 - **Labels:** use them exactly as above.
 - **Counts:** with a count, put the label first: "Your action: 2". Never "2 your action", "With you" or "Waiting on you".
+
+---
+
+## RouteGates
+
+The pilot route: what happens, in order. CQuel's services and the customer's decisions between them. Services and decisions are different kinds of mark, so they are never the same chip. (26 Nov 2026, option A.)
+
+### Anatomy
+- **Columns:** You agree the plan · Estimates · You decide: go on or stop · Planning · Tender · Delivery (skipped services left out). All columns equal width; one 2px `border-dark` line from the first centre to the last.
+- **Services:** display Chips. `next` (dashed) until under way; the service under way is `now`.
+- **Decisions (gates):** StageList dots on the line. Current: 12px `brand-6` with a 3px `bg-accent` ring. Later: 12px white with a 2px `black-4` border. Done: the done chip's tick (RoundTick 14).
+- **Labels:** one line under every mark, all `p7` text-secondary: for a service what it does ("Cost and payback from your data"), for a gate what the customer does. Only the current gate is `h9` text-primary. Never a bigger label for a gate than for a service.
+- No 3D icons on the route. No sentence above it.
+
+### States
+- Proposed: "You agree the plan" is the current gate; every service is `next`.
+- Agreed: the first gate is done ("Plan agreed"), the first service is `now`.
+
+### The consumer provides
+`services: [{id, label, caption}]`, `agreed`.
 
 ---
 
@@ -1474,19 +1788,24 @@ Service filter cards on a batch page: they choose which assets the list below sh
 
 ## ServiceIcon
 
-The 3D illustration for a service. It shows where a package or asset is, nothing else.
+The 3D illustration for a service, and (since 26 Nov) a few supplier figures. It shows where a package or asset is, or what a supplier figure counts; nothing else.
 
 ### Rules
-- Five icons, ids match the service ids: `indicative` (Estimates), `scope` (Planning), `tender`, `pricing`, `delivery`. 3D glass renders, transparent PNGs, about 230 square.
-- An `<img>` with `alt=""` and `aria-hidden`: the service name always sits next to it in text.
-- `object-fit: contain`, `filter: drop-shadow(0 10px 14px rgba(30,40,50,.12))`.
-- **Two sizes only:** 116 (StatusCard) and 72 (PackageCard).
-- **Only in StatusCard and PackageCard.** Never in tabs, chips, tables, filters, nav or service-tab cards.
+- **Service icons:** `indicative` (Estimates), `scope` (Planning), `tender`, `pricing`, `delivery`. **Supplier figures (26 Nov):** `cash` (the piggy bank), `projects-in-delivery`, `invoices-ready`.
+- Files are 234×234 PNG (2× their largest use), about 30–55 KB, transparent. The Overview uses trimmed copies (`trimmed`, asset group "Overview"; `public/icons/overview/` in the prototype) of `cash`, `projects-in-delivery`, `invoices-ready`, `pricing` and `tender`, scaled to the same visual area so tall and flat icons read as one size.
+- An `<img>` with `alt=""` and `aria-hidden`: the name always sits next to it in text.
+- `object-fit: contain`, `filter: drop-shadow(0 10px 14px rgba(30,40,50,.12))`; `flat` drops the shadow (on a tinted card, in a circle).
+- **Where they're allowed:**
+  - StatusCard (116) and PackageCard (72).
+  - Supplier Overview figure cards (FigureCard, 64, top right, `trimmed`).
+  - The "Won through CQuel" card (HighlightCard, `cash`, 112 in the soft white circle) and the Delivery "Cash picture" card (HighlightCard `side`, `cash`, 116).
+- **Never** in tabs, chips, tables, filters, nav or service-tab cards.
+- **On a tinted card** the icon sits in a soft white circle (white at 55%, round) cut off by the card's top-right corner, as on the TenderRail band. Text sits in front of it.
 - They're illustrations, not icons: the 24-grid line-icon rules don't apply, and the Icon component doesn't draw them.
-- Outside the design system, set `CQuelDS.serviceIconBase` to a folder holding `<id>.png` (the prototype keeps them in `public/icons/services/`).
+- Outside the design system, set `CQuelDS.serviceIconBase` (and `CQuelDS.overviewIconBase` for the trimmed copies) to a folder holding `<id>.png`.
 
 ### The consumer provides
-`service`, `size` (116 or 72).
+`service`, `size` (116, 72 or 64), `trimmed`, `flat`.
 
 ---
 
@@ -1513,11 +1832,11 @@ The tender's sites on a real, interactive map. (C3, 18 Nov 2026; replaces the 17
 ### Anatomy
 - A real map image (OpenStreetMap) keeping its aspect ratio, `radius-md`, `border-light`. It sits beside the job's InfoCells (3fr map, 2fr cells), not full width, so it isn't too tall. "© OpenStreetMap contributors" bottom left on 85% white. In the build it should become a live map with real coordinates.
 - **Pins** are buttons named "Site <n>, <name>": 24px `black-7` circles with a white `h9` number and a 2px white border. The selected pin is 28px with a 3px ink ring. Never orange: a selected pin is "selected", not "needs you".
-- **SitePopover** (a pin's click; nothing is open by default): white, `border-dark`, `radius-md`, `elevation-floating`, 240 wide: "<n> · <name>" (`h8`) with a small Close IconButton, the address (`p7`), the size (`p6`), and "<n> files ›" which opens Sites & documents. It opens beside the pin and never covers another pin: it tries right, left, below and above inside the map, and when none fits it reaches up to 64 past the map's edge instead.
+- **SitePopover** (a pin's click; nothing is open by default): white, `border-dark`, `radius-md`, `elevation-floating`, 240 wide: "<n> · <name>" (`h8`) with a small Close IconButton, the address (`p7`), the size (`p6`), and "<n> files ›" which opens Assets & documents. It opens beside the pin and never covers another pin: it tries right, left, below and above inside the map, and when none fits it reaches up to 64 past the map's edge instead.
 - **Distance tag** top right: white pill, `border-dark`, `p7` text-secondary ("41 miles from you").
 
 ### Rules
-- No list of sites under the map: the list lives in the Sites & documents tab. Under the map, in the Chapter: the seafront note (`p7`) and "Sites & documents · 3 sites, 7 files ›" (`tertiary`), which is also the text alternative to the map.
+- No list of assets under the map: the list lives in the Assets & documents tab. Under the map, in the Chapter: the seafront note (`p7`) and "Assets & documents · 3 assets, 7 files ›" (`tertiary`), which is also the text alternative to the map.
 - Accessibility: pins are real buttons with names; the popover's Close is reachable by keyboard.
 
 ### The consumer provides
@@ -1530,12 +1849,12 @@ The tender's sites on a real, interactive map. (C3, 18 Nov 2026; replaces the 17
 One 3D illustration per solution (solar PV, heat pump, EV charging, LED, …), the same family as ServiceIcon.
 
 ### Rules
-- Used only in the TenderRail header: 112px inside a 150px white circle at 55% opacity. Never in tabs, tables, chips or nav.
+- Used in two places: the TenderRail header (112px inside a 150px white circle at 55% opacity) and the pilot's PackageTiles (48, top right; `muted` greyscale at 70% for an optional package). Never in tabs, tables, chips, nav or on the route.
 - Files: asset group "Solutions" here; `public/icons/services/` in the prototype: `solar-pv.png`, `heat-pump.png`, `ev-charging.png`, `led.png` (delivered 18 Nov).
 - Decorative: empty alt, hidden from screen readers. The solution's name is in the text next to it.
 
 ### The consumer provides
-`solution`: `'solar-pv' | 'heat-pump' | 'ev-charging' | 'led'` (`'solar'` still works; or `src`), `size` (112 by default). Outside this design system, set `CQuelDS.solutionIconBase` to the folder with `<solution>.png`.
+`solution`: `'solar-pv' | 'heat-pump' | 'ev-charging' | 'led'` (`'solar'` still works; or `src`), `size` (112 by default), `muted`. Outside this design system, set `CQuelDS.solutionIconBase` to the folder with `<solution>.png`.
 
 ---
 
@@ -1752,16 +2071,16 @@ Package, asset and project lists: a group header, column labels and light rows.
   - `blocking` cells are `{item, state, detail}` or empty; `recommended` cells `{count, names}`; `check` cells `true`/`false`.
 - Ops: `aside` (right of the title, the FilterChips), `toolbar` (the SelectionBar), `selectable`, `selected` (ids), `onSelect(ids)`; rows take `selectable: true` and `label` (the checkbox's name).
 
-### Supplier: the Sites table (v53)
-- Columns SITE · SYSTEM · DOCUMENTS · action. SITE is "<n> · <name>" with the address under it (`title` with detail); the number matches the SiteMap pin.
-- DOCUMENTS (`type: 'files'`): "2 files" in `p6`, the names under it in `p7` text-tertiary, and a download IconButton ("Download files for <site>").
-- Last column (`type: 'button'`): tertiary "View site" with `chevron-right` on the right.
-- The card header carries "Price all three. If you can't do one, say which in your quote." in `p7`.
-- **Row actions:** supplier tables may carry actions in rows (download, "View site"): suppliers come to take files away, and the per-site download is the job. Customer tables keep "no action buttons in rows".
+### Supplier: the Assets table (v53; "asset" since 24 Nov)
+- Columns ASSET · SYSTEM · DOCUMENTS · action. ASSET is "<n> · <name>" with the address under it (`title` with detail); the number matches the SiteMap pin.
+- DOCUMENTS (`type: 'files'`): "2 files" in `p6`, the names under it in `p7` text-tertiary, and a download IconButton ("Download files for <asset>").
+- Last column (`type: 'button'`): tertiary "View asset" with `chevron-right` on the right.
+- The card header carries a `p7` line on what to price ("Price every asset. If you can't do one, say which in your quote.").
+- **Row actions:** supplier tables may carry actions in rows (download, "View asset"): suppliers come to take files away, and the per-asset download is the job. Customer tables keep "no action buttons in rows".
 
 ### Supplier: the Tenders list (19 Nov)
 - One flush Card per group (Needs you · In progress · Closed), each a Table with `title` and `count`; empty groups are hidden.
-- Columns TENDER (`title` with the customer as detail) · SOLUTION · SITES (left-aligned under its label, tabular figures) · NEXT STEP (`twoLines`; OUTCOME in Closed) · pill (`owner`, 120) · chevron (16); grid `1.4fr 0.8fr 80px 1.2fr 120px 16px`.
+- Columns TENDER (`title` with the customer as detail) · ASSETS (the count, left-aligned under its label) · STAGE (the tender's own stage: Indicative offer · Shortlist · Site visit · Final offer; ENDED AT in Closed) · NEXT STEP (`twoLines`; OUTCOME in Closed) · pill (`owner`, 120) · chevron (16); grid `1.6fr 64px 0.7fr 1.1fr 120px 16px`, gap 24. (24 Nov: the assets count is back, it matters to suppliers. No Solution column and no buildings line; the Solution filter stays.)
 - NEXT STEP's main line is `h8` in Needs you (`emphasis`), `p6` elsewhere. Only Needs you rows carry the "Your action" pill. Closed rows are `muted`. A new invitation not opened yet has `changed` (the ChangedDot in the 32 left padding).
 - No solution icons in rows.
 
@@ -1816,6 +2135,7 @@ Pills for categories and status. Types are named by meaning, never by colour.
 
 ### Types
 - `neutral` — facts and categories: solution, property type, service.
+- `outline` — white with a `border-dark` line and text-title: a scope or a requirement on a supplier row (QuestionRow scope: Building · Once for the tender · Per heat pump model). Always xsmall. (24 Nov)
 - `accent` — a CQuel highlight, and the "Your action" pill.
 - `strong` — retired. Don't use black pills; use `neutral`.
 - `info`, `success`, `warning`, `danger` — status, always with `dot`. Status is never a solid fill.
@@ -1836,16 +2156,26 @@ The left column of the supplier tender page. The tender is the parent: the rail 
 - 400 wide, white (`bg-container`), a `border-dark` line on the right.
 - **Header band:** `status-info-bg` with a `status-info-border` line under it, padding 24/32/20.
   - Top right, a SolutionIcon3D (112) in a 150px white circle at 55% opacity, bleeding off the top-right corner and clipped by the band. The band stops at the rail's edge; it never runs into the page margin.
-  - Under it, 56 from the top: `s3` "Tender · <solution>" in text-tertiary, the title in `h6`, "For <customer>" in `p7` text-secondary.
+  - Under it, 56 from the top: `s3` "Tender · <solution>" in text-tertiary, the title in `h6`, "For <customer>" in `p7` text-secondary. When the tender has customer details, the customer name is a text link that scrolls the rail to "About the customer" (no info icon).
 - **Body,** padding 20/32/56, 16 between blocks:
   1. "Why you were invited": Banner `neutral` with the `info` icon (`bg-container-grey`, 1px `border-dark`; not the blue info ground). It explains, it doesn't flag a state.
   2. Facts: a 2-column grid, label `p7` text-tertiary over value `h8`, optional `p7` note; 24 × 16 gaps. At most four. A fact said elsewhere on the page is left out.
   3. "How this tender runs": StageList under an `s3` label and a `border-light` line.
-  4. "How CQuel is paid": InfoCard `warm` with "Read the Commission Form".
+  4. "About the customer" (C15, 24 Nov), see below.
+  5. "How CQuel is paid": InfoCard `warm` with "Read the Commission Form".
 - **No status block and no action** in the rail. Status and actions live on the right (OfferCard, StickyActionBar).
 
+### About the customer (C15, 24 Nov 2026)
+Suppliers rarely check how big or solid a customer is. The section is mostly about the company itself.
+- **Place:** after "How this tender runs", before "How CQuel is paid". A section, not a card, no colour; a `border-light` line above it like "How this tender runs".
+- **Anatomy:** `s3` "About the customer"; the company name in `h7`; one `p6` line on who they are; company fact rows (label `p6` text-secondary, value `h8`, `border-light` rules, like Key facts / SpecList `facts`): founded, ownership or listing, size (portfolio, fund size, sites), markets. Then "With CQuel" (`h8` text-title) with rows: Assets on CQuel, Tenders with CQuel. Then one `p6` text-secondary line on what could follow, only what Ops choose to share ("11 more heat pump tenders for Aroundtown are open now.").
+- **Rules:** company facts only from public sources (annual report, the company's site), checked by Ops and dated in the admin; nothing estimated. No logos or photos. No empty or negative rows: no "None yet", "New customer", "Their first with CQuel"; "Delivered with CQuel" appears only once something has been delivered. A customer new to CQuel shows only the company part. No source line.
+- Tenders without customer details show no section and no link.
+- **Later:** "How to pitch to this customer" as its own block.
+- **Open:** can suppliers see a customer's other open tenders ("What could follow"), and do Ops switch it per customer? Which projects count as "Tenders with CQuel" (from Brief Ready, or Draft too)?
+
 ### The consumer provides
-`solution` (SolutionIcon3D key, e.g. 'solar-pv') or `iconSrc`, `service` (the solution's name), `title`, `customer`, `why`, `facts: [{label, value, note}]` (max 4), `stages` (StageList), `paid`, `formLink: {label?, href | onClick}`.
+`solution` (SolutionIcon3D key, e.g. 'solar-pv') or `iconSrc`, `service` (the solution's name), `title`, `customer`, `why`, `facts: [{label, value, note}]` (max 4), `stages` (StageList), `paid`, `formLink: {label?, href | onClick}`, `about: {name, who, company: [{label, value}], withCquel: [{label, value}], follow}`.
 
 ---
 
@@ -1855,6 +2185,23 @@ Multi-line text. Same states as Input; at least 88 tall (4 lines), padding 8/12,
 
 ### The consumer provides
 `value`/`defaultValue`, `placeholder`, `rows`, `onChange`, `error`, `disabled`.
+
+---
+
+## TickList
+
+The "What we have" look, used for the pilot's Documents card (Card "Documents", right meta "<n> files"). (26 Nov 2026.)
+
+### Anatomy
+- One row per file: RoundTick 14, the name in `p6` text-title, under it a `p7` text-secondary line with where it came from: "from CQuel · 13 Oct" or "received 6 Oct". 12 between rows.
+- Newest first.
+- Past five: the newest five and "See all" (link). Not built in the prototype yet.
+
+### Words
+Dates on received files carry a verb: "received 6 Oct" (Philippa asked whether "6 Nov" was behind her).
+
+### The consumer provides
+`items: [{label, line}]`, `max` (5), `onSeeAll` / `seeAllHref`.
 
 ---
 
@@ -1952,10 +2299,41 @@ The drop row: where documents come in.
 - In the New batch workspace (From files) the row reads "Drop a site list or plans here" / "We find the assets in them. You check before they're added." The button is "Upload files" (`secondary`, `upload` icon).
 - The layout doesn't change: grey `black-2` surface, dashed `black-3` border, the 36px white icon box.
 
+### Wording variant: the supplier's offer (24 Nov 2026)
+- "Drop your quote here" / "Quote, drawings, datasheets. We read them and fill what we can." The button is "Upload documents" (`secondary`, no icon). Used by QuoteFiles.
+
 ### The consumer provides
 `onUpload`, `label`, and for a wording variant `title`, `hint`, `icon` (the button's icon).
 
 - **In the AssetWindow** (11 Nov 2026) the drop zone is the stacked version at the top of the Documents column (white, 1.5px dashed `black-3`, centred icon box, two lines, the button under them), built into the workspace. UploadRow stays for other places that need a drop row inline.
+
+---
+
+## VariantTable
+
+The price table for a quote with variants: buildings down, the offer's variants across. It sits inside the "Prices" check row of the OfferWindow, and after sending it is "What the customer compares". (C13–C14, 24 Nov 2026; replaces the Variants row and the 24 Nov multi-building price table.)
+
+### The check row around it
+RequirementRow "Prices", line "4 variants · base charge a year, net · Building sheets". Missing required variants ("The brief asks for 10 years. Not in your files") or buildings not in any lot show as Flags on this row. One StateMark per check row; nothing inside the table has a mark.
+
+### Anatomy
+- **Conditions, once, above the table** (not in the header): the offer name in `h9` text-primary, its note in `p7` text-secondary ("€500,000 contribution for the whole portfolio") and, when it applies, the `warning` Tag xsmall "Only if all are awarded". Default conditions ("No contribution") aren't shown.
+- **One header row:** per column the offer in `h9` text-primary over its term in `p7` text-secondary ("Main offer / 15 years"), right-aligned over the numbers; columns 112 wide. The first column header ("Building") in `h9` text-secondary. A `border-dark` rule under the header.
+- **Location rows:** no band, the same left edge as the rows. The name in `h8` text-primary, then `p7` text-tertiary "· Cluster A · 5 buildings": the lot and the count once, never on each row. 16 above, 8 below.
+- **Building rows:** name `p6`, prices `p6` right-aligned, `border-light` rules, 8 top and bottom.
+- **No tabular figures:** `tabular-nums` spreads the commas in Schibsted Grotesk and reads as monospace. The same for PriceList.
+- **Total a year:** `h8`, over a 1px `black-7` rule; sums only the buildings in the offer.
+- **Under the table:** one `p7` line per optional brief variant not offered: "Purchase (optional in the brief): not offered".
+- Currency follows the tender (€ for Hamm). The table scrolls sideways below 640.
+
+### After sending
+`showLeftOut`: every building of the tender is listed; one not offered reads "Not offered: open to other suppliers" in text-tertiary across the variant columns. Under it a `p7` caption: "Base charge a year, net · 8 of 10 buildings · Working price: …".
+
+### Words
+Inside a multi-building asset the word for one property isn't agreed; Hamm uses "building" as a placeholder (`unit`, `noun`).
+
+### The consumer provides
+`variants: [{key, offer, term, note, wholeOnly, prices: {rowId: '€15,654'}}]`, `groups: [{name, lot, rows: [{id, name, offered}]}]`, `currency`, `unit` ('Building'), `noun` (['building', 'buildings']), `showLeftOut`, `totalLabel` ('Total a year'), `notOffered` (labels), `caption`.
 
 ---
 

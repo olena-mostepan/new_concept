@@ -1693,7 +1693,7 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
             {/* One way into the brief from the window: Download, as on the tender page (Find). */}
             <div className="flex items-center justify-between gap-3">
               <h3 className="s3 text-text-tertiary">The brief</h3>
-              <Button type="link" className="p7">
+              <Button type="secondary" size="default" icon="download">
                 Download the brief
               </Button>
             </div>

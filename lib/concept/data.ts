@@ -453,11 +453,16 @@ const halvering: Account = {
       solution: 'led',
       owner: 'cquel', now: '', startedOn: '1 Sep 2026',
       needs: [],
-      projects: o(7, 8).map((id) => p(id, 3, { estimate: [18, 24], paybackYears: 4, decision: 'go', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
+      // 10 assets: 7 the customer said go to, 2 not going ahead, 1 still waiting for its estimate.
+      projects: [
+        ...o(3, 4, 5, 6, 7, 8, 9).map((id) => p(id, 3, { estimate: [18, 24], paybackYears: 4, decision: 'go', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
+        ...o(10, 11).map((id) => p(id, 3, { estimate: [31, 38], paybackYears: 'over12', decision: 'no', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
+        p('o12', 1),
+      ],
       activity: [
-        { date: '14 Oct', title: 'Decision: go ahead', text: 'Both assets go on to Tender.' },
-        { date: '2 Oct', title: 'Estimates presented', text: '2 assets.' },
-        { date: '1 Sep', title: 'Package started', text: '2 assets from Offices DE, FR and BE.' },
+        { date: '14 Oct', title: 'Decisions', text: '7 assets go ahead, 2 not going ahead.' },
+        { date: '2 Oct', title: 'Estimates presented', text: '9 assets.' },
+        { date: '1 Sep', title: 'Package started', text: '10 assets from Offices DE, FR and BE.' },
       ],
       lead: 'Rich Amos',
     },

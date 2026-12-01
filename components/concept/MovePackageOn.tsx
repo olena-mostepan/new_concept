@@ -65,6 +65,10 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
   const toggle = (id: string, on: boolean) =>
     setChosen((list) => (on ? [...list, id] : list.filter((x) => x !== id)));
   const all = chosen.length === live.length;
+  const readyIds = new Set(ready.map((p) => p.buildingId));
+  const notListed = live.filter((p) => !readyIds.has(p.buildingId));
+  const declined = notListed.filter((p) => p.decision === "no");
+  const notYet = notListed.filter((p) => p.decision !== "no");
   const staying = live.length - chosen.length;
 
   return (
@@ -87,16 +91,19 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
                   {t("Cancel")}
                 </Button>
                 <Button type="primary" size="large" disabled={!chosen.length} onClick={save}>
-                  {t("Move to {0}", toLabel)}
+                  {chosen.length
+                    ? t("Move {0} to {1}", `${chosen.length} ${chosen.length === 1 ? words.asset : words.assets}`, toLabel)
+                    : t("Move to {0}", toLabel)}
                 </Button>
               </div>
             }
           >
             <div className="flex max-h-[70dvh] flex-col gap-4 overflow-y-auto px-6 py-5">
-              <fieldset className="flex flex-col gap-2">
-                <div className="mb-1 flex items-baseline justify-between gap-3">
+              {/* One list box for 2 or 20 assets: compact checkbox rows, scrolling after about six. */}
+              <fieldset className="flex flex-col gap-1">
+                <div className="flex items-baseline justify-between gap-3">
                   <legend className="h9 text-text-title">
-                    {t("Assets to move on")} · {chosen.length}
+                    {t("Assets to move on")} · {t("{0} of {1}", chosen.length, ready.length)}
                   </legend>
                   <Button
                     type="link"
@@ -106,47 +113,54 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
                     {chosen.length ? t("Clear") : t("Select all")}
                   </Button>
                 </div>
-                {ready.map((p) => {
-                  const b = getBuilding(account, p.buildingId);
-                  const on = chosen.includes(p.buildingId);
-                  const line = [
-                    b?.city,
-                    p.estimate ? `€${p.estimate[0]}–${p.estimate[1]}k` : "",
-                    p.decision === "go" ? t("Customer said go") : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" · ");
-                  return (
-                    <label
-                      key={p.buildingId}
-                      className={cn(
-                        // CheckCard: padding 12, radius-md; selected 1.5px black-7, with a DS Checkbox.
-                        "flex cursor-pointer items-start gap-3 rounded-md p-3",
-                        on ? "border-[1.5px] border-black-7" : "border border-border-dark hover:bg-black-2",
-                      )}
-                    >
-                      <input
-                        type="checkbox"
-                        className="peer sr-only"
-                        checked={on}
-                        onChange={(e) => toggle(p.buildingId, e.target.checked)}
-                      />
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-[4px] border-[1.5px] peer-focus-visible:shadow-focus",
-                          on ? "border-black-7 bg-black-7 text-white" : "border-black-6 bg-white",
-                        )}
-                      >
-                        {on && <Icon name="check" size={12} />}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block h8 text-text-primary">{b?.name ?? p.buildingId}</span>
-                        <span className="block p7 text-text-secondary">{line}</span>
-                      </span>
-                    </label>
-                  );
-                })}
+                <ul className="max-h-[296px] overflow-y-auto rounded-md border border-border-dark">
+                  {ready.map((p, index) => {
+                    const b = getBuilding(account, p.buildingId);
+                    const on = chosen.includes(p.buildingId);
+                    const line = [
+                      b?.city,
+                      p.estimate ? `€${p.estimate[0]}–${p.estimate[1]}k` : "",
+                      p.decision === "go" ? t("Customer said go") : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ");
+                    return (
+                      <li key={p.buildingId} className={cn(index > 0 && "border-t border-border-light")}>
+                        <label className="flex cursor-pointer items-start gap-3 px-3 py-2.5 hover:bg-black-1">
+                          <input
+                            type="checkbox"
+                            className="peer sr-only"
+                            checked={on}
+                            onChange={(e) => toggle(p.buildingId, e.target.checked)}
+                          />
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-[4px] border-[1.5px] peer-focus-visible:shadow-focus",
+                              on ? "border-black-7 bg-black-7 text-white" : "border-black-6 bg-white",
+                            )}
+                          >
+                            {on && <Icon name="check" size={12} />}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block h8 text-text-primary">{b?.name ?? p.buildingId}</span>
+                            <span className="block p7 text-text-secondary">{line}</span>
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {notListed.length > 0 && (
+                  <p className="mt-1 p7 text-text-tertiary">
+                    {[
+                      declined.length > 0 && t("{0} not going ahead", `${declined.length} ${declined.length === 1 ? words.asset : words.assets}`),
+                      notYet.length > 0 && t("{0} still in {1}", `${notYet.length} ${notYet.length === 1 ? words.asset : words.assets}`, fromLabel),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </fieldset>
               <label className="flex flex-col gap-1">
                 <span className="h9 text-text-title">
@@ -165,7 +179,9 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
                   title={
                     all
                       ? t("The package continues in {0} with every asset", toLabel)
-                      : t("{0} moves on to {1}", `${chosen.length} ${chosen.length === 1 ? words.asset : words.assets}`, toLabel)
+                      : chosen.length === 1
+                        ? t("1 asset moves on to {0}", toLabel)
+                        : t("{0} assets move on to {1}", chosen.length, toLabel)
                   }
                 >
                   {all

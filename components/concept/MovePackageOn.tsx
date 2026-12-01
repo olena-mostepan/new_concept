@@ -69,8 +69,9 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
 
   return (
     <>
+      {/* Ellipsis: it opens a window first, like "End package…". */}
       <Button type="primary" size="large" onClick={start}>
-        {t("Move to {0}", toLabel)}
+        {t("Move to {0}…", toLabel)}
       </Button>
       {mounted &&
         createPortal(

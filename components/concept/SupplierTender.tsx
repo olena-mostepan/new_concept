@@ -638,9 +638,9 @@ export function offersText(t: Tender) {
 function PriceList({ title, icon, lines, more }: { title: string; icon: string; lines: BriefLine[]; more?: number }) {
   if (!lines.length) return null;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-3">
       <h3 className="h8 text-text-primary">{title}</h3>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-3">
         {lines.map((l) => (
           <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5">
             <Icon name={icon} size={16} className="mt-0.5 text-icon-default" />
@@ -651,7 +651,7 @@ function PriceList({ title, icon, lines, more }: { title: string; icon: string; 
           </li>
         ))}
       </ul>
-      {more ? <p className="pl-[26px] p7 text-text-secondary">+ {more} more in the brief</p> : null}
+      {more ? <p className="pl-[26px] p7 text-text-secondary">and {more} more in the brief</p> : null}
     </div>
   );
 }
@@ -680,14 +680,14 @@ function WhatYouPrice({ t }: { t: Tender }) {
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-6 border-t border-border-light pt-4">
-        <div className="flex flex-col gap-5">
-          <PriceList title="Your price covers" icon="success" lines={p.covers} more={p.coversMore} />
-          <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} more={p.optionalMore} />
-        </div>
-        <div className="flex flex-col gap-5">
-          <PriceList title="Not in your price" icon="minus" lines={p.excluded} more={p.excludedMore} />
-        </div>
+      {/* The three lists side by side, one column each; an empty list is left out and the others share the width. */}
+      <div
+        className="mt-2 grid gap-8 border-t border-border-light pt-5"
+        style={{ gridTemplateColumns: `repeat(${[p.covers, p.optional, p.excluded].filter((l) => l.length).length}, minmax(0, 1fr))` }}
+      >
+        <PriceList title="Your price covers" icon="success" lines={p.covers} more={p.coversMore} />
+        <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} more={p.optionalMore} />
+        <PriceList title="Not in your price" icon="minus" lines={p.excluded} more={p.excludedMore} />
       </div>
     </>
   );

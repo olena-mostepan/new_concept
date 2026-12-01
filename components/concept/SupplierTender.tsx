@@ -170,7 +170,6 @@ function Rail({ t, state }: { t: Tender; state: TenderState }) {
             ))}
           </ol>
         </div>
-        {about && <AboutCustomer c={about} />}
         <section className="flex flex-col gap-2 rounded-lg border border-border-accent bg-status-warning-bg px-5 py-4">
           <h2 className="h7 text-text-primary">How CQuel is paid</h2>
           <p className="p6 text-text-secondary">{t.paid}</p>
@@ -183,36 +182,55 @@ function Rail({ t, state }: { t: Tender; state: TenderState }) {
   );
 }
 
-/** C15: the customer, mostly the company itself, then a smaller "With CQuel" group. A section, not a card. */
-function AboutCustomer({ c }: { c: CustomerInfo }) {
-  const rows = (xs: Array<{ label: string; value: string }>) => (
-    <dl className="border-t border-border-light">
-      {xs.map((f) => (
-        <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-border-light py-2">
-          <dt className="p6 text-text-secondary">{f.label}</dt>
-          <dd className="text-right h8 text-text-primary">{f.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+/**
+ * C18 (1 Dec): the customer as a card beside the job: logo (or the initial), who they are,
+ * company facts, then With CQuel as two figures. Only what we hold; no empty rows.
+ */
+function CustomerCard({ c }: { c: CustomerInfo }) {
   return (
-    <section id="about-customer" aria-labelledby="about-customer-h" className="flex scroll-mt-6 flex-col gap-3">
-      <h2 id="about-customer-h" className="s3 text-text-tertiary">About the customer</h2>
-      <div className="flex flex-col gap-1">
-        <p className="h7 text-text-primary">{c.name}</p>
-        <p className="p6 text-text-primary">{c.who}</p>
+    <aside id="about-customer" aria-label={`About ${c.name}`} className="flex scroll-mt-6 flex-col gap-3 rounded-lg border border-border-dark bg-bg-container p-4">
+      <div className="flex items-center gap-3">
+        {c.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={c.logo} alt={`${c.name} logo`} className="size-12 shrink-0 rounded-md border border-border-dark object-cover" />
+        ) : (
+          <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-md bg-black-7 h6 text-white">
+            {c.name[0]}
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="p7 text-text-secondary">For</p>
+          <p className="h7 text-text-primary">{c.name}</p>
+        </div>
       </div>
-      {rows(c.company)}
+      {c.who && <p className="p6 text-text-primary">{c.who}</p>}
+      {c.company.length > 0 && (
+        <dl className="border-t border-border-light">
+          {c.company.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-border-light py-2">
+              <dt className="p6 text-text-secondary">{f.label}</dt>
+              <dd className="text-right h8 text-text-primary">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {c.withCquel && (
-        <div className="flex flex-col gap-2 pt-1">
-          <h3 className="h8 text-text-title">With CQuel</h3>
-          {rows(c.withCquel)}
+        <div className="flex flex-col gap-1.5">
+          <p className="s3 text-text-tertiary">With CQuel</p>
+          <div className="flex gap-6">
+            {c.withCquel.map((f) => (
+              <div key={f.label} className="flex flex-col">
+                <span className="h6 text-text-primary">{f.value}</span>
+                <span className="p7 text-text-secondary">{f.label.replace(/ on CQuel| with CQuel/, "").toLowerCase()}</span>
+              </div>
+            ))}
+          </div>
         </div>
       )}
-      {c.follow && <p className="p6 text-text-secondary">{c.follow}</p>}
-    </section>
+    </aside>
   );
 }
+
 
 /* ----------------------------------------------------------------- offer */
 
@@ -574,42 +592,30 @@ function SiteMap({ t, onTab }: { t: Tender; onTab: (id: TabId) => void }) {
 
 /* --------------------------------------------------------------- overview */
 
-function Overview({ t, onTab, onAsk, state, row }: { t: Tender; onTab: (id: TabId) => void; onAsk: (q: Question) => void; state: TenderState; row?: TenderRow }) {
-  const offerRef = useRef<HTMLElement>(null);
-  const offer = useOffer(t, state);
+function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) => void; onAsk: (q: Question) => void; offer: Offer }) {
   const sent = offer.phase === "sent";
-  const [showSticky, setShowSticky] = useState(false);
-  useEffect(() => {
-    const el = offerRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setShowSticky(!e.isIntersecting), { rootMargin: "-64px 0px 0px 0px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  const about = customerInfo(t.customer);
 
   return (
     <div className="flex flex-col gap-4">
-      <OfferPanel t={t} offer={offer} cardRef={offerRef} state={state} row={row} />
       <Find t={t} onTab={onTab} onAsk={onAsk} />
 
       <Chapter n={1} id="c-job" title="The job">
-        <p className="p6 text-text-primary">{t.jobLead}</p>
-        {t.map ? (
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-3">
-            <SiteMap t={t} onTab={onTab} />
-            <Cells rows={t.jobFacts} cols={2} />
+        <div className={cn("grid items-start gap-4", about && "grid-cols-[minmax(0,1fr)_300px]")}>
+          <div className="flex min-w-0 flex-col gap-3">
+            <p className="p6 text-text-primary">{t.jobLead}</p>
+            {t.map && <SiteMap t={t} onTab={onTab} />}
+            <Cells rows={t.jobFacts} cols={t.map || about ? 2 : 4} />
+            {sent && <YouSaid value={saidJob(t, offer)} />}
+            <div>
+              <Button type="secondary" size="default" icon="chevron-right" iconPosition="right" onClick={() => onTab("sites")}>
+                {t.unitWord === "building"
+                  ? `Assets & documents · ${new Set(t.sites.map((x) => x.group)).size} assets, ${t.sites.length} buildings`
+                  : `Assets & documents · ${t.sites.length} assets, ${t.fileCount} files`}
+              </Button>
+            </div>
           </div>
-        ) : (
-          <Cells rows={t.jobFacts} cols={4} />
-        )}
-        {sent && <YouSaid value={saidJob(t, offer)} />}
-        <div className="flex items-center justify-between gap-3">
-          <p className="p7 text-text-secondary">{t.seafront}</p>
-          <Button type="tertiary" icon="chevron-right" iconPosition="right" onClick={() => onTab("sites")}>
-            {t.unitWord === "building"
-              ? `Assets & documents · ${new Set(t.sites.map((x) => x.group)).size} assets, ${t.sites.length} buildings`
-              : `Assets & documents · ${t.sites.length} assets, ${t.fileCount} files`}
-          </Button>
+          {about && <CustomerCard c={about} />}
         </div>
       </Chapter>
 
@@ -621,6 +627,7 @@ function Overview({ t, onTab, onAsk, state, row }: { t: Tender; onTab: (id: TabI
       <Chapter n={3} id="c-open" title="What nobody knows yet">
         <p className="p6 text-text-primary">Price on what you know and say what you assumed. These are settled later:</p>
         <Cells rows={t.openCells} cols={2} />
+        {t.seafront && <p className="p7 text-text-secondary">{t.seafront}</p>}
         {sent && (
           <YouSaid
             label="You assumed"
@@ -648,26 +655,6 @@ function Overview({ t, onTab, onAsk, state, row }: { t: Tender; onTab: (id: TabI
         </p>
       </Chapter>
 
-      <StickyOffer t={t} show={showSticky} offer={offer} after={AFTER_DEADLINE.includes(state)} />
-      <OfferWindow
-        t={t}
-        offer={offer}
-        find={
-          <Find
-            t={t}
-            compact
-            onAsk={onAsk}
-            onTab={(id) => {
-              offer.setOpen(false);
-              onTab(id);
-            }}
-          />
-        }
-        onFullBrief={() => {
-          offer.setOpen(false);
-          window.setTimeout(() => document.getElementById("c-job")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-        }}
-      />
     </div>
   );
 }
@@ -945,6 +932,18 @@ export function SupplierTender({ t }: { t: Tender }) {
     window.scrollTo({ top: 0 });
   };
   const ask = (q: Question) => setQuestions((cur) => [q, ...cur]);
+  const offer = useOffer(t, state);
+  const offerRef = useRef<HTMLElement>(null);
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const el = offerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setShowSticky(!e.isIntersecting), { rootMargin: "-64px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const onTab = setTab;
+  const onAsk = ask;
 
   return (
     <div className="min-h-screen bg-[linear-gradient(to_right,white_50%,var(--bg-container-grey)_50%)]">
@@ -952,6 +951,10 @@ export function SupplierTender({ t }: { t: Tender }) {
       <div className="mx-auto flex w-full max-w-screen-2xl items-stretch bg-bg-container-grey">
         <Rail t={t} state={state} />
         <main className="min-w-0 flex-1 px-8 pb-28 pt-6">
+          {/* The offer is the page's main action: above the tabs, on every tab (C18, 1 Dec). */}
+          <div className="mb-2">
+            <OfferPanel t={t} offer={offer} cardRef={offerRef} state={state} row={row} />
+          </div>
           <Tabs.Root value={tab} onValueChange={(v) => setTab(v as TabId)}>
             <Tabs.List className={cn(tabListClass, "mt-2")} aria-label="Tender sections">
               {TABS.map((item) => (
@@ -962,7 +965,7 @@ export function SupplierTender({ t }: { t: Tender }) {
               ))}
             </Tabs.List>
             <Tabs.Content value="overview" className="outline-none">
-              <Overview key={t.id} t={t} onTab={setTab} onAsk={ask} state={state} row={row} />
+              <Overview key={t.id} t={t} onTab={setTab} onAsk={ask} offer={offer} />
             </Tabs.Content>
             <Tabs.Content value="sites" className="outline-none">
               <SitesAndDocs t={t} />
@@ -971,6 +974,27 @@ export function SupplierTender({ t }: { t: Tender }) {
               <Questions t={t} questions={questions} onAsk={ask} />
             </Tabs.Content>
           </Tabs.Root>
+      <StickyOffer t={t} show={showSticky} offer={offer} after={AFTER_DEADLINE.includes(state)} />
+      <OfferWindow
+        t={t}
+        offer={offer}
+        find={
+          <Find
+            t={t}
+            compact
+            onAsk={onAsk}
+            onTab={(id) => {
+              offer.setOpen(false);
+              onTab(id);
+            }}
+          />
+        }
+        onFullBrief={() => {
+          offer.setOpen(false);
+          setTab("overview");
+          window.setTimeout(() => document.getElementById("c-job")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+        }}
+      />
         </main>
       </div>
     </div>

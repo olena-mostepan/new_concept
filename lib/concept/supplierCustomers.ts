@@ -12,12 +12,15 @@ export interface CustomerInfo {
   who: string;
   company: Array<{ label: string; value: string }>;
   withCquel?: Array<{ label: string; value: string }>;
+  /** Logo uploaded by Ops; without one the card shows the initial. Prototype: a placeholder logo. */
+  logo?: string;
   follow?: string;
 }
 
 const CUSTOMERS: Record<string, CustomerInfo> = {
   Aroundtown: {
     name: "Aroundtown",
+    logo: "/concept/supplier/customer-logo.png",
     who: "Listed real estate company investing in offices, hotels and homes in European cities.",
     company: [
       { label: "Founded", value: "2004" },

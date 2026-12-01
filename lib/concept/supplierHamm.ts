@@ -87,7 +87,7 @@ export function hammTender(base: SupplierTender): SupplierTender {
       { label: "Heat load", value: "632 kW, all buildings" },
       { label: "Concept", value: "Hybrid to GEG §71h" },
     ],
-    seafront: "Mark missing data as on-site checks; don't invent figures (R10).",
+    seafront: "Where a figure is missing, say it's to be checked at the site visit. Don't estimate it.",
     map: { image: "/concept/supplier/map-hamm.jpg", credit: "© OpenStreetMap contributors", width: 1200, height: 521 },
     priceCells: [
       { label: "Contract", value: "Heat-as-a-service: you finance, build and operate the plant" },

@@ -1697,6 +1697,10 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
                 Download the brief
               </Button>
             </div>
+            <p className="-mt-1 p7 text-text-secondary">
+              PDF of the whole brief for all {new Set(t.sites.map((s) => s.group ?? s.name)).size} assets
+              {t.price.howYouPriceChanged ? ` · changed ${t.price.howYouPriceChanged}` : ""}
+            </p>
             <dl className="border-t border-border-light">
               {facts.map((f) => (
                 <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-border-light py-2.5">

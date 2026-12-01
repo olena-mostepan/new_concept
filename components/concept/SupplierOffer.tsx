@@ -11,10 +11,10 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { STRUCTURES, type BriefLine, type OfferStructure, type QuoteQuestion, type SupplierTender as Tender } from "@/lib/concept/supplier";
+import { STRUCTURES, type OfferStructure, type QuoteQuestion, type SupplierTender as Tender } from "@/lib/concept/supplier";
 import { AFTER_DEADLINE, type TenderRow, type TenderState } from "@/lib/concept/supplierList";
 import { Outcome } from "./SupplierOutcome";
-import { Button, Chip, ChipTrack, Checkbox, Icon, IconButton, Radio, ResponsibilityPill, focusRing } from "./ui";
+import { Button, ChipTrack, Checkbox, Icon, IconButton, Radio, ResponsibilityPill, focusRing } from "./ui";
 import { Tag } from "@/components/ds/tag";
 import { StateMark } from "./ops-asset/opsUi";
 import { CountPill } from "./ops-workspace";
@@ -1689,11 +1689,6 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
         <aside aria-label="The brief" className="flex w-[400px] shrink-0 flex-col gap-5 overflow-y-auto border-l border-border-dark bg-bg-container-grey px-6 pb-8 pt-5">
           {offer.focus && <AboutCard t={t} k={offer.focus} />}
           {find}
-          <div className="-mt-2">
-            <Button type="secondary" icon="download">
-              Download the brief
-            </Button>
-          </div>
           <section className="flex flex-col gap-3">
             <h3 className="s3 text-text-tertiary">The brief</h3>
             <dl className="border-t border-border-light">
@@ -1707,46 +1702,18 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
                 </div>
               ))}
             </dl>
-            {/* The same lines as the tender page (C25 change 4): what you price, must meet, compares, not known yet. */}
-            <BriefShort
-              title="What you price"
-              groups={[
-                { icon: "success", lines: t.price.covers },
-                { icon: "plus", lines: t.price.optional },
-                { icon: "minus", lines: t.price.excluded },
-              ]}
-            />
-            {t.choose.must.length > 0 && (
-              <div className="mt-2 flex flex-col gap-2">
-                <span className="h8 text-text-title">Every offer must meet</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {t.choose.must.map((l) => (
-                    <Chip key={l.text}>{l.text}</Chip>
-                  ))}
-                </div>
-              </div>
-            )}
-            {t.choose.compares.length > 0 && (
-              <div className="mt-2 flex flex-col gap-2">
-                <span className="h8 text-text-title">The customer compares</span>
-                <ol className="flex flex-col gap-1.5">
-                  {t.choose.compares.slice(0, 3).map((l, i) => (
-                    <li key={l.text} className="grid grid-cols-[20px_minmax(0,1fr)] items-start gap-2 p6 text-text-primary">
-                      <span className="flex size-5 items-center justify-center rounded-full border border-border-dark bg-bg-container h9 text-text-secondary">{i + 1}</span>
-                      {l.text}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            <BriefShort
-              title="Not known yet"
-              groups={[
-                { icon: "pending", lines: t.open.finding },
-                { icon: "location", lines: t.open.visit },
-                { icon: "alert", lines: t.open.risks },
-              ]}
-            />
+            <div className="mt-2 flex flex-col gap-1.5">
+              <span className="h8 text-text-title">The brief asks for</span>
+              <ul className="flex list-disc flex-col gap-1 pl-5 p6 text-text-primary">
+                {t.quote.briefAsks.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-2 flex flex-col gap-1.5">
+              <span className="h8 text-text-title">Not known yet</span>
+              <p className="p6 text-text-primary">{t.openCells.map((c) => c.value).join(" · ")}</p>
+            </div>
             <Button type="link" className="self-start" onClick={onFullBrief}>
               Full brief
             </Button>
@@ -1754,32 +1721,6 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
         </aside>
       </div>
 
-    </div>
-  );
-}
-
-/** Short brief lines for the offer window's brief panel: up to two lines per group, one icon per group, "and n more". */
-function BriefShort({ title, groups }: { title: string; groups: Array<{ icon: string; lines: BriefLine[] }> }) {
-  const present = groups.filter((g) => g.lines.length);
-  if (!present.length) return null;
-  return (
-    <div className="mt-2 flex flex-col gap-2">
-      <span className="h8 text-text-title">{title}</span>
-      <ul className="flex flex-col gap-1.5">
-        {present.map((g) =>
-          g.lines.slice(0, 2).map((l) => (
-            <li key={g.icon + l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2 p6 text-text-primary">
-              <Icon name={g.icon} size={16} className="mt-0.5 text-icon-default" />
-              {l.text}
-            </li>
-          )),
-        )}
-      </ul>
-      {present.some((g) => g.lines.length > 2) && (
-        <span className="pl-6 p7 text-text-secondary">
-          and {present.reduce((n, g) => n + Math.max(g.lines.length - 2, 0), 0)} more in the brief
-        </span>
-      )}
     </div>
   );
 }

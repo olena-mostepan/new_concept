@@ -215,11 +215,11 @@ function CustomerCard({ c }: { c: CustomerInfo }) {
         </dl>
       )}
       {c.withCquel && (
-        <div className="flex flex-col gap-1.5">
+        <div className="mt-1 flex flex-col gap-3">
           <p className="s3 text-text-tertiary">With CQuel</p>
-          <div className="flex gap-6">
+          <div className="flex gap-10">
             {c.withCquel.map((f) => (
-              <div key={f.label} className="flex flex-col">
+              <div key={f.label} className="flex flex-col gap-0.5">
                 <span className="h6 text-text-primary">{f.value}</span>
                 <span className="p7 text-text-secondary">{f.label.replace(/ on CQuel| with CQuel/, "").toLowerCase()}</span>
               </div>
@@ -504,9 +504,30 @@ function Chapter({ n, id, title, children }: { n: number; id: string; title: str
   );
 }
 
-function SiteMap({ t, onTab }: { t: Tender; onTab: (id: TabId) => void }) {
+function SiteMap({ t, onTab, fill }: { t: Tender; onTab: (id: TabId) => void; fill?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
+  /* fill: the map takes the height its column gives it; the picture is cropped (cover) and the pins follow the crop. */
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!fill || !el) return;
+    const ro = new ResizeObserver(([e]) => setBox({ w: e.contentRect.width, h: e.contentRect.height }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fill]);
   if (!t.map) return null;
+  const map = t.map;
+  const place = (p: { left: number; top: number }) => {
+    if (!fill || !box || !box.w || !box.h) return p;
+    const k = Math.max(box.w / map.width, box.h / map.height);
+    const dw = map.width * k;
+    const dh = map.height * k;
+    return {
+      left: (((p.left / 100) * dw - (dw - box.w) / 2) / box.w) * 100,
+      top: (((p.top / 100) * dh - (dh - box.h) / 2) / box.h) * 100,
+    };
+  };
   /* One pin per site; where a site holds several buildings, the pin shows how many and the card lists them. */
   const markers: Array<{ key: number; label: string; name: string; pin: { left: number; top: number }; items: Tender["sites"] }> = [];
   for (const s of t.sites) {
@@ -524,10 +545,12 @@ function SiteMap({ t, onTab }: { t: Tender; onTab: (id: TabId) => void }) {
     }
   });
   const marker = markers.find((m) => m.key === open);
+  const mp = marker ? place(marker.pin) : null;
   return (
     <div
-      className="relative rounded-md border border-border-light"
-      style={{ aspectRatio: `${t.map.width} / ${t.map.height}` }}
+      ref={boxRef}
+      className={cn("relative rounded-md border border-border-light", fill && "h-full min-h-[160px]")}
+      style={fill ? undefined : { aspectRatio: `${t.map.width} / ${t.map.height}` }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={t.map.image} alt="" className="absolute inset-0 size-full rounded-md object-cover" />
@@ -542,7 +565,7 @@ function SiteMap({ t, onTab }: { t: Tender; onTab: (id: TabId) => void }) {
             "absolute inline-flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black-7 h9 text-white outline-none focus-visible:shadow-focus",
             open === m.key ? "size-7 shadow-[0_0_0_3px_rgba(30,40,50,.25)]" : "size-6",
           )}
-          style={{ left: `${m.pin.left}%`, top: `${m.pin.top}%` }}
+          style={{ left: `${place(m.pin).left}%`, top: `${place(m.pin).top}%` }}
         >
           {m.label}
         </button>
@@ -551,9 +574,9 @@ function SiteMap({ t, onTab }: { t: Tender; onTab: (id: TabId) => void }) {
         <div
           className="absolute z-10 flex w-64 flex-col gap-1.5 rounded-md border border-border-dark bg-white px-3.5 py-3 shadow-floating"
           style={
-            marker.pin.left > 60
-              ? { right: `calc(${100 - marker.pin.left}% + 22px)`, top: `${Math.max(4, Math.min(marker.pin.top, 40))}%` }
-              : { left: `calc(${marker.pin.left}% + 22px)`, top: `${Math.max(4, Math.min(marker.pin.top, 40))}%` }
+            mp!.left > 60
+              ? { right: `calc(${100 - mp!.left}% + 22px)`, top: `${Math.max(4, Math.min(mp!.top, 40))}%` }
+              : { left: `calc(${mp!.left}% + 22px)`, top: `${Math.max(4, Math.min(mp!.top, 40))}%` }
           }
         >
           <div className="flex items-start justify-between gap-2">
@@ -601,21 +624,26 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
       <Find t={t} onTab={onTab} onAsk={onAsk} />
 
       <Chapter n={1} id="c-job" title="The job">
-        <div className={cn("grid items-start gap-4", about && "grid-cols-[minmax(0,1fr)_300px]")}>
+        {/* Job column and customer card share one height; the map takes what is left. The button sits under the job. */}
+        <div className={cn("grid gap-4", about ? "grid-cols-[minmax(0,1fr)_300px] items-stretch" : "items-start")}>
           <div className="flex min-w-0 flex-col gap-3">
             <p className="p6 text-text-primary">{t.jobLead}</p>
-            {t.map && <SiteMap t={t} onTab={onTab} />}
+            {t.map && (
+              <div className={about ? "min-h-[160px] flex-1" : undefined}>
+                <SiteMap t={t} onTab={onTab} fill={Boolean(about)} />
+              </div>
+            )}
             <Cells rows={t.jobFacts} cols={t.map || about ? 2 : 4} />
-            {sent && <YouSaid value={saidJob(t, offer)} />}
-            <div>
-              <Button type="secondary" size="default" icon="chevron-right" iconPosition="right" onClick={() => onTab("sites")}>
-                {t.unitWord === "building"
-                  ? `Assets & documents · ${new Set(t.sites.map((x) => x.group)).size} assets, ${t.sites.length} buildings`
-                  : `Assets & documents · ${t.sites.length} assets, ${t.fileCount} files`}
-              </Button>
-            </div>
           </div>
           {about && <CustomerCard c={about} />}
+        </div>
+        {sent && <YouSaid value={saidJob(t, offer)} />}
+        <div>
+          <Button type="secondary" size="default" icon="chevron-right" iconPosition="right" onClick={() => onTab("sites")}>
+            {t.unitWord === "building"
+              ? `Assets & documents · ${new Set(t.sites.map((x) => x.group)).size} assets, ${t.sites.length} buildings`
+              : `Assets & documents · ${t.sites.length} assets, ${t.fileCount} files`}
+          </Button>
         </div>
       </Chapter>
 

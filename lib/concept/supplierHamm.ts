@@ -138,6 +138,20 @@ export function hammTender(base: SupplierTender): SupplierTender {
       ],
       risks: [],
     },
+    choose: {
+      compares: [
+        { text: "Base charge and working price per building", note: "10 and 15 years" },
+        { text: "When each building can switch over" },
+        { text: "Hybrid concept, COP and noise" },
+      ],
+      must: [
+        { text: "Hybrid to GEG §71h" },
+        { text: "COP at 55 °C flow" },
+        { text: "Noise to TA Lärm" },
+        { text: "F-gas certified installers" },
+        { text: "Liability and professional indemnity insurance" },
+      ],
+    },
     openCells: [
       { label: "Checked at the site visit", value: "Plant rooms · outdoor unit positions · grid connection" },
       { label: "Not in the brief", value: "Beukenbergstraße 4, which holds the plant room for no. 2" },

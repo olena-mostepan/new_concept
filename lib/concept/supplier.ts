@@ -162,10 +162,20 @@ export interface OpenTemplate {
   risks: BriefLine[];
 }
 
+/**
+ * Chapter 4 "How the customer chooses" (C24 A, 1 Dec): the brief's evaluation criteria, most important first,
+ * then the mandatory requirements as chips. A brief with no criteria uses CQuel's standard three for the solution.
+ */
+export interface ChooseTemplate {
+  compares: BriefLine[];
+  must: BriefLine[];
+}
+
 export interface SupplierTender {
   id: string;
   price: PriceTemplate;
   open: OpenTemplate;
+  choose: ChooseTemplate;
   icon3d?: string;
   process: Array<{ title: string; detail: string; now?: boolean }>;
   jobLead: string;
@@ -275,6 +285,23 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
         { text: "Access hours while the hotels stay open" },
       ],
       risks: [],
+    },
+    choose: {
+      compares: [
+        { text: "Commercial terms and value" },
+        { text: "Technical solution, and how it suits the seaside" },
+        { text: "Experience with similar projects" },
+        { text: "How complete the maintenance package is" },
+        { text: "Commitment to the Building Safety Act and CDM" },
+      ],
+      must: [
+        { text: "Built for salt air" },
+        { text: "Seagull protection" },
+        { text: "Installation in the off-peak season" },
+        { text: "Building Safety Act 2022" },
+        { text: "CDM Regulations 2015" },
+        { text: "UK Building Regulations" },
+      ],
     },
     openCells: [
       { label: "CQuel is asking the customer", value: "Export limit and DNO position · roof type, age, asbestos, ownership" },

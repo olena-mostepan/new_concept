@@ -14,6 +14,7 @@ import {
   Banner,
   Button,
   Card,
+  Chip,
   ChipTrack,
   DocumentList,
   Dropdown,
@@ -645,18 +646,22 @@ export function offersText(t: Tender) {
 }
 
 /** First three lines, then "Show n more" to open the rest in place. Lists can differ in length; they align at the top. */
-function BriefList({ title, icon, lines }: { title: string; icon: string; lines: BriefLine[] }) {
+function BriefList({ title, icon, lines, numbered, boxed }: { title: string; icon?: string; lines: BriefLine[]; numbered?: boolean; boxed?: boolean }) {
   const [open, setOpen] = useState(false);
   if (!lines.length) return null;
   const shown = open ? lines : lines.slice(0, 3);
   const rest = lines.length - 3;
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className={cn("flex min-w-0 flex-col gap-3", boxed && "rounded-md border border-border-dark bg-bg-container-grey px-4 py-3.5")}>
       <h3 className="h8 text-text-primary">{title}</h3>
       <ul className="flex flex-col gap-3">
-        {shown.map((l) => (
+        {shown.map((l, i) => (
           <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5">
-            <Icon name={icon} size={16} className="mt-0.5 text-icon-default" />
+            {numbered ? (
+              <span className="text-center h9 leading-5 text-text-tertiary">{i + 1}</span>
+            ) : (
+              <Icon name={icon ?? "check"} size={16} className="mt-0.5 text-icon-default" />
+            )}
             <div className="flex flex-col">
               <span className="p6 text-text-primary">{l.text}</span>
               {l.note && <span className="p7 text-text-secondary">{l.note}</span>}
@@ -671,6 +676,29 @@ function BriefList({ title, icon, lines }: { title: string; icon: string; lines:
           </Button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Mandatory requirements as display chips: the first six, then "Show n more" (C24 A). */
+function MustMeet({ lines }: { lines: BriefLine[] }) {
+  const [open, setOpen] = useState(false);
+  if (!lines.length) return null;
+  const shown = open ? lines : lines.slice(0, 6);
+  const rest = lines.length - 6;
+  return (
+    <div className="flex min-w-0 flex-col gap-3">
+      <h3 className="h8 text-text-primary">Every offer must also meet</h3>
+      <div className="flex flex-wrap items-center gap-2">
+        {shown.map((l) => (
+          <Chip key={l.text}>{l.text}</Chip>
+        ))}
+        {rest > 0 && (
+          <Button type="link" onClick={() => setOpen((o) => !o)}>
+            {open ? "Show less" : `Show ${rest} more`}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
@@ -761,12 +789,12 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
         <p className="p6 text-text-primary">{t.open.lead}</p>
         {/* Same list style as What you price: one column per list, empty lists left out (C23 A). */}
         <div
-          className="mt-3 grid gap-8"
+          className="mt-1 grid items-start gap-3"
           style={{ gridTemplateColumns: `repeat(${[t.open.finding, t.open.visit, t.open.risks].filter((l) => l.length).length}, minmax(0, 1fr))` }}
         >
-          <BriefList title="CQuel is finding out" icon="pending" lines={t.open.finding} />
-          <BriefList title="You check at the site visit" icon="location" lines={t.open.visit} />
-          <BriefList title="Risks to cover in your offer" icon="alert" lines={t.open.risks} />
+          <BriefList title="CQuel is finding out" icon="pending" lines={t.open.finding} boxed />
+          <BriefList title="You check at the site visit" icon="location" lines={t.open.visit} boxed />
+          <BriefList title="Risks to cover in your offer" icon="alert" lines={t.open.risks} boxed />
         </div>
         {sent && (
           <YouSaid
@@ -778,18 +806,10 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
       </Chapter>
 
       <Chapter n={4} id="c-choose" title="How the customer chooses">
-        <div className="grid grid-cols-3 gap-3">
-          {t.criteria.map((c) => (
-            <div key={c.title} className="flex items-start gap-2.5 rounded-md border border-border-dark bg-bg-container-grey px-3.5 py-3">
-              <Icon name={c.icon} size={20} className="text-icon-default" />
-              <div>
-                <p className="h8 text-text-primary">{c.title}</p>
-                <p className="p7 text-text-secondary">{c.text}</p>
-              </div>
-            </div>
-          ))}
+        <div className="mt-1 grid grid-cols-2 gap-8">
+          <BriefList title="The customer compares, most important first" lines={t.choose.compares} numbered />
+          <MustMeet lines={t.choose.must} />
         </div>
-        {t.seafront && <p className="p6 text-text-primary">{t.seafront}</p>}
         <p className="p7 text-text-secondary">
           {t.contractLine} CQuel&apos;s commission is in the{" "}
           <Button type="link" className="p7">Commission Form</Button>.

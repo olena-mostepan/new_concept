@@ -952,7 +952,7 @@ export function SupplierTender({ t }: { t: Tender }) {
         <Rail t={t} state={state} />
         <main className="min-w-0 flex-1 px-8 pb-28 pt-6">
           {/* The offer is the page's main action: above the tabs, on every tab (C18, 1 Dec). */}
-          <div className="mb-2">
+          <div className="mb-6">
             <OfferPanel t={t} offer={offer} cardRef={offerRef} state={state} row={row} />
           </div>
           <Tabs.Root value={tab} onValueChange={(v) => setTab(v as TabId)}>
@@ -964,13 +964,13 @@ export function SupplierTender({ t }: { t: Tender }) {
                 </Tabs.Trigger>
               ))}
             </Tabs.List>
-            <Tabs.Content value="overview" className="outline-none">
+            <Tabs.Content value="overview" className="mt-6 outline-none">
               <Overview key={t.id} t={t} onTab={setTab} onAsk={ask} offer={offer} />
             </Tabs.Content>
-            <Tabs.Content value="sites" className="outline-none">
+            <Tabs.Content value="sites" className="mt-6 outline-none">
               <SitesAndDocs t={t} />
             </Tabs.Content>
-            <Tabs.Content value="questions" className="outline-none">
+            <Tabs.Content value="questions" className="mt-6 outline-none">
               <Questions t={t} questions={questions} onAsk={ask} />
             </Tabs.Content>
           </Tabs.Root>

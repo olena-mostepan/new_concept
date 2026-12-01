@@ -1613,6 +1613,38 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
             {t.title} · due {due}
           </p>
         </div>
+        {/* The window's actions sit in the top bar, as in the Ops AssetWindow (Done top right). */}
+        <div className="ml-auto flex shrink-0 items-center gap-3">
+        {viewing ? (
+          <>
+            <p className="p7 text-text-secondary">Sent. You can change it until {due}.</p>
+            <Button type="secondary" size="large" onClick={() => offer.setOpen(false)}>
+              Close
+            </Button>
+            <Button type="secondary" size="large" onClick={offer.edit}>
+              Edit your offer
+            </Button>
+          </>
+        ) : (
+          <>
+        <p className="p7 text-text-secondary" role="status">
+          {statusLine(offer)}
+        </p>
+        {offer.resend ? (
+          <Button type="secondary" size="large" onClick={offer.cancelEdit}>
+            Cancel
+          </Button>
+        ) : (
+          <Button type="secondary" size="large" onClick={() => offer.setOpen(false)}>
+            Save and close
+          </Button>
+        )}
+        <Button type="primary" size="large" disabled={phase !== "check" || offer.openCount > 0} onClick={offer.send}>
+          {offer.resend ? "Send changes" : "Send your offer"}
+        </Button>
+          </>
+        )}
+        </div>
       </header>
 
       <div className="flex min-h-0 flex-1">
@@ -1689,37 +1721,6 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
         </aside>
       </div>
 
-      <footer className="flex h-[72px] shrink-0 items-center justify-end gap-3 border-t border-border-dark px-6">
-        {viewing ? (
-          <>
-            <p className="p7 text-text-secondary">Sent. You can change it until {due}.</p>
-            <Button type="secondary" size="large" onClick={() => offer.setOpen(false)}>
-              Close
-            </Button>
-            <Button type="secondary" size="large" onClick={offer.edit}>
-              Edit your offer
-            </Button>
-          </>
-        ) : (
-          <>
-        <p className="p7 text-text-secondary" role="status">
-          {statusLine(offer)}
-        </p>
-        {offer.resend ? (
-          <Button type="secondary" size="large" onClick={offer.cancelEdit}>
-            Cancel
-          </Button>
-        ) : (
-          <Button type="secondary" size="large" onClick={() => offer.setOpen(false)}>
-            Save and close
-          </Button>
-        )}
-        <Button type="primary" size="large" disabled={phase !== "check" || offer.openCount > 0} onClick={offer.send}>
-          {offer.resend ? "Send changes" : "Send your offer"}
-        </Button>
-          </>
-        )}
-      </footer>
     </div>
   );
 }

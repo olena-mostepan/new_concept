@@ -1690,7 +1690,13 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
           {offer.focus && <AboutCard t={t} k={offer.focus} />}
           {find}
           <section className="flex flex-col gap-3">
-            <h3 className="s3 text-text-tertiary">The brief</h3>
+            {/* One way into the brief from the window: Download, as on the tender page (Find). */}
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="s3 text-text-tertiary">The brief</h3>
+              <Button type="link" className="p7">
+                Download the brief
+              </Button>
+            </div>
             <dl className="border-t border-border-light">
               {facts.map((f) => (
                 <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-border-light py-2.5">
@@ -1714,9 +1720,6 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
               <span className="h8 text-text-title">Not known yet</span>
               <p className="p6 text-text-primary">{t.openCells.map((c) => c.value).join(" · ")}</p>
             </div>
-            <Button type="link" className="self-start" onClick={onFullBrief}>
-              Full brief
-            </Button>
           </section>
         </aside>
       </div>

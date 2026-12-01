@@ -215,11 +215,11 @@ function CustomerCard({ c }: { c: CustomerInfo }) {
         </dl>
       )}
       {c.withCquel && (
-        <div className="mt-1 flex flex-col gap-3">
+        <div className="mt-2 flex flex-col gap-4">
           <p className="s3 text-text-tertiary">With CQuel</p>
-          <div className="flex gap-10">
+          <div className="grid grid-cols-2 gap-4">
             {c.withCquel.map((f) => (
-              <div key={f.label} className="flex flex-col gap-0.5">
+              <div key={f.label} className="flex flex-col gap-1">
                 <span className="h6 text-text-primary">{f.value}</span>
                 <span className="p7 text-text-secondary">{f.label.replace(/ on CQuel| with CQuel/, "").toLowerCase()}</span>
               </div>

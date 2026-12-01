@@ -96,6 +96,28 @@ export function hammTender(base: SupplierTender): SupplierTender {
       { label: "Offers this tender takes", value: "One offer for all buildings, in lots, or per building. You can leave buildings out." },
     ],
     structures: ["one", "lots", "perSite"],
+    price: {
+      contract: "Heat-as-a-service: you finance, build and operate the plant",
+      howYouPrice: "Working price, base charge, CO₂ part, metering, contribution, indexation, billing terms",
+      howYouPriceChanged: "3 Sep",
+      variants: "15 years and 10 years, both required",
+      covers: [
+        { text: "Remove the existing gas boiler" },
+        { text: "Heat pump, outdoor and indoor unit" },
+        { text: "Gas condensing boiler for peak load" },
+      ],
+      coversMore: 8,
+      optional: [
+        { text: "Purchase", note: "A separate, itemised alternative" },
+        { text: "A variant with a construction cost contribution", note: "With a lower heat price" },
+      ],
+      excluded: [
+        { text: "Hot water where it stays decentral electric", note: "Only Pottkamp 5-7, Beukenbergstraße 6 and 16" },
+        { text: "Renovation of the building envelope" },
+        { text: "Solar PV" },
+      ],
+      excludedMore: 1,
+    },
     openCells: [
       { label: "Checked at the site visit", value: "Plant rooms · outdoor unit positions · grid connection" },
       { label: "Not in the brief", value: "Beukenbergstraße 4, which holds the plant room for no. 2" },

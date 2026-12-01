@@ -124,8 +124,36 @@ export interface QuoteExample {
   quoteVariants?: Array<{ key: string; label: string; brief: string; note?: string; wholeOnly?: boolean; prices: Record<number, string> }>;
 }
 
+/** One line of the brief on the tender page: a piece of work, an option or an exclusion (C22). */
+export interface BriefLine {
+  text: string;
+  note?: string;
+}
+
+/**
+ * Chapter 2 "What you price" as one template for every brief (C22, 1 Dec):
+ * fixed slots in a fixed order, then three lists of at most three lines each.
+ * A slot or list the brief has nothing for is left out, never shown as "None".
+ * "Offers this tender takes" comes from `structures`. The full scope is in the brief download.
+ */
+export interface PriceTemplate {
+  contract?: string;
+  howYouPrice?: string;
+  /** The date the pricing lines last changed, e.g. "3 Sep": shows a "Changed 3 Sep" tag. */
+  howYouPriceChanged?: string;
+  /** Only prices the brief requires (terms, alone and as a portfolio). Options go in `optional`. */
+  variants?: string;
+  covers: BriefLine[];
+  coversMore?: number;
+  optional: BriefLine[];
+  optionalMore?: number;
+  excluded: BriefLine[];
+  excludedMore?: number;
+}
+
 export interface SupplierTender {
   id: string;
+  price: PriceTemplate;
   icon3d?: string;
   process: Array<{ title: string; detail: string; now?: boolean }>;
   jobLead: string;
@@ -207,6 +235,18 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
       { label: "Offers this tender takes", value: "One offer for all assets, one offer in lots, or one offer per asset. You can leave assets out." },
     ],
     structures: ["one", "lots", "perSite"],
+    price: {
+      contract: "With the customer, or the PPA provider if it finances the work",
+      howYouPrice: "One total for each asset",
+      covers: [
+        { text: "Site surveys and structural assessment" },
+        { text: "System design, for the seaside setting" },
+        { text: "Grid applications and DNO liaison" },
+      ],
+      coversMore: 3,
+      optional: [],
+      excluded: [{ text: "PPA financing", note: "Arranged separately: CQuel matches the winning installer with a PPA provider" }],
+    },
     openCells: [
       { label: "CQuel is asking the customer", value: "Export limit and DNO position · roof type, age, asbestos, ownership" },
       { label: "Checked at the site visit", value: "Roof strength · Burger King size · access hours · finish date" },

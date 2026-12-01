@@ -8,7 +8,8 @@ import { AFTER_DEADLINE, tenderRow, type TenderRow, type TenderState } from "@/l
 import { OfferPanel, OfferWindow, YouSaid, saidJob, saidPrice, useOffer, type Offer } from "./SupplierOffer";
 import * as Tabs from "@radix-ui/react-tabs";
 import { cn } from "@/lib/utils";
-import type { FindEntry, SpecRow, SupplierTender as Tender } from "@/lib/concept/supplier";
+import type { BriefLine, FindEntry, OfferStructure, SpecRow, SupplierTender as Tender } from "@/lib/concept/supplier";
+import { Tag } from "@/components/ds/tag";
 import {
   Banner,
   Button,
@@ -490,15 +491,18 @@ function Cells({ rows, cols }: { rows: SpecRow[]; cols: number }) {
   );
 }
 
-function Chapter({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
+function Chapter({ n, id, title, action, children }: { n: number; id: string; title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section aria-labelledby={id} className="overflow-hidden rounded-lg border border-border-dark bg-bg-container">
-      <h2 id={id} className="flex items-center gap-2.5 px-5 pt-4 h7 text-text-primary">
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border-dark bg-bg-container-grey h9 text-text-secondary">
-          {n}
-        </span>
-        {title}
-      </h2>
+      <div className="flex items-center gap-2.5 px-5 pt-4">
+        <h2 id={id} className="flex items-center gap-2.5 h7 text-text-primary">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border-dark bg-bg-container-grey h9 text-text-secondary">
+            {n}
+          </span>
+          {title}
+        </h2>
+        {action && <div className="ml-auto">{action}</div>}
+      </div>
       <div className="flex flex-col gap-3 px-5 pb-5 pt-3">{children}</div>
     </section>
   );
@@ -613,6 +617,87 @@ function SiteMap({ t, onTab, fill }: { t: Tender; onTab: (id: TabId) => void; fi
   );
 }
 
+
+/* ------------------------------------------------------- what you price (C22) */
+
+const OFFER_WORDS: Record<OfferStructure, string> = {
+  one: "one for all",
+  lots: "in lots",
+  perSite: "per",
+  overlap: "several that overlap",
+};
+
+/** "One for all assets, in lots, or per asset. You can leave assets out." from the structures Ops enabled. */
+export function offersText(t: Tender) {
+  const unit = t.unitWord === "building" ? "building" : "asset";
+  const parts = t.structures.map((k) => (k === "one" ? `one for all ${unit}s` : k === "perSite" ? `per ${unit}` : OFFER_WORDS[k]));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} or ${parts[parts.length - 1]}` : parts[0];
+  return `${list[0].toUpperCase()}${list.slice(1)}. You can leave ${unit}s out.`;
+}
+
+function PriceList({ title, icon, lines, more }: { title: string; icon: string; lines: BriefLine[]; more?: number }) {
+  if (!lines.length) return null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <h3 className="h8 text-text-primary">{title}</h3>
+      <ul className="border-t border-border-light">
+        {lines.map((l) => (
+          <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 border-b border-border-light py-2">
+            <Icon name={icon} size={16} className="mt-0.5 text-icon-default" />
+            <div className="flex flex-col">
+              <span className="h8 text-text-primary">{l.text}</span>
+              {l.note && <span className="p7 text-text-secondary">{l.note}</span>}
+            </div>
+          </li>
+        ))}
+        {more ? (
+          <li className="grid grid-cols-[16px_minmax(0,1fr)] gap-2.5 border-b border-border-light py-2">
+            <span />
+            <span className="p6 text-text-secondary">+ {more} more in the brief</span>
+          </li>
+        ) : null}
+      </ul>
+    </div>
+  );
+}
+
+function WhatYouPrice({ t }: { t: Tender }) {
+  const p = t.price;
+  const cells: Array<{ label: string; value: string; changed?: string }> = [];
+  if (p.contract) cells.push({ label: "Contract", value: p.contract });
+  if (p.howYouPrice) cells.push({ label: "How you price", value: p.howYouPrice, changed: p.howYouPriceChanged });
+  if (p.variants) cells.push({ label: "Variants", value: p.variants });
+  if (t.structures.length) cells.push({ label: "Offers this tender takes", value: offersText(t) });
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-3">
+        {cells.map((c) => (
+          <div key={c.label} className="flex flex-col gap-1 rounded-md border border-border-dark bg-bg-container-grey px-3.5 py-3">
+            <span className="flex items-center gap-2 p7 text-text-tertiary">
+              {c.label}
+              {c.changed && (
+                <Tag type="info" size="xsmall" dot>
+                  Changed {c.changed}
+                </Tag>
+              )}
+            </span>
+            <span className="h8 text-text-primary">{c.value}</span>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-6">
+        <div className="flex flex-col gap-4">
+          <PriceList title="Your price covers" icon="success" lines={p.covers} more={p.coversMore} />
+          <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} more={p.optionalMore} />
+        </div>
+        <div className="flex flex-col gap-4">
+          <PriceList title="Not in your price" icon="minus" lines={p.excluded} more={p.excludedMore} />
+        </div>
+      </div>
+    </>
+  );
+}
+
 /* --------------------------------------------------------------- overview */
 
 function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) => void; onAsk: (q: Question) => void; offer: Offer }) {
@@ -647,8 +732,17 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
         </div>
       </Chapter>
 
-      <Chapter n={2} id="c-price" title="What you price">
-        <Cells rows={t.priceCells} cols={t.priceCells.length > 3 ? 2 : 3} />
+      <Chapter
+        n={2}
+        id="c-price"
+        title="What you price"
+        action={
+          <Button type="secondary" size="default" icon="download">
+            Download the brief
+          </Button>
+        }
+      >
+        <WhatYouPrice t={t} />
         {sent && <YouSaid value={saidPrice(offer, t)} />}
       </Chapter>
 

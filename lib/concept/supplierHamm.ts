@@ -88,6 +88,7 @@ export function hammTender(base: SupplierTender): SupplierTender {
       { label: "Concept", value: "Hybrid to GEG §71h" },
     ],
     seafront: "",
+    contractLine: "Heat-as-a-service contract with the customer.",
     map: { image: "/concept/supplier/map-hamm.jpg", credit: "© OpenStreetMap contributors", width: 1200, height: 521 },
     priceCells: [
       { label: "Contract", value: "Heat-as-a-service: you finance, build and operate the plant" },

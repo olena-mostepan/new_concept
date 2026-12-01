@@ -656,9 +656,11 @@ function BriefList({ title, icon, lines, numbered, boxed }: { title: string; ico
       <h3 className="h8 text-text-primary">{title}</h3>
       <ul className="flex flex-col gap-3">
         {shown.map((l, i) => (
-          <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5">
+          <li key={l.text} className={cn("grid items-start gap-2.5", numbered ? "grid-cols-[20px_minmax(0,1fr)]" : "grid-cols-[16px_minmax(0,1fr)]")}>
             {numbered ? (
-              <span className="text-center h9 leading-5 text-text-tertiary">{i + 1}</span>
+              <span className="flex size-5 items-center justify-center rounded-full border border-border-dark bg-bg-container h9 text-text-secondary">
+                {i + 1}
+              </span>
             ) : (
               <Icon name={icon ?? "check"} size={16} className="mt-0.5 text-icon-default" />
             )}
@@ -670,7 +672,7 @@ function BriefList({ title, icon, lines, numbered, boxed }: { title: string; ico
         ))}
       </ul>
       {rest > 0 && (
-        <div className="pl-[26px]">
+        <div className={numbered ? "pl-[30px]" : "pl-[26px]"}>
           <Button type="link" onClick={() => setOpen((o) => !o)}>
             {open ? "Show less" : `Show ${rest} more`}
           </Button>
@@ -687,7 +689,7 @@ function MustMeet({ lines }: { lines: BriefLine[] }) {
   const shown = open ? lines : lines.slice(0, 6);
   const rest = lines.length - 6;
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3 rounded-md border border-border-dark bg-bg-container-grey px-4 py-3.5">
       <h3 className="h8 text-text-primary">Every offer must also meet</h3>
       <div className="flex flex-wrap items-center gap-2">
         {shown.map((l) => (
@@ -806,11 +808,11 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
       </Chapter>
 
       <Chapter n={4} id="c-choose" title="How the customer chooses">
-        <div className="mt-1 grid grid-cols-2 gap-8">
-          <BriefList title="The customer compares, most important first" lines={t.choose.compares} numbered />
+        <div className="mt-1 grid grid-cols-2 gap-3">
+          <BriefList title="The customer compares, most important first" lines={t.choose.compares} numbered boxed />
           <MustMeet lines={t.choose.must} />
         </div>
-        <p className="p7 text-text-secondary">
+        <p className="mt-1 p7 text-text-secondary">
           {t.contractLine} CQuel&apos;s commission is in the{" "}
           <Button type="link" className="p7">Commission Form</Button>.
         </p>

@@ -929,6 +929,15 @@ function SitesAndDocs({ t }: { t: Tender }) {
   const [openAsset, setOpenAsset] = useState<string | null>(null);
   // Single-asset tenders: the row already says it all, so no window.
   const many = assetsOf(t).length > 1;
+  /* Columns with nothing in them are left out: "In the brief" when no asset has its own lines, Documents when no asset has files. */
+  const withBrief = t.sites.some((s) => s.brief?.length);
+  const withFiles = t.sites.some((s) => s.files.length);
+  const cols = cn(
+    withBrief && withFiles && "grid-cols-[minmax(200px,300px)_minmax(180px,260px)_minmax(200px,1fr)_minmax(140px,200px)_auto]",
+    withBrief && !withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,280px)_minmax(220px,1fr)_auto]",
+    !withBrief && withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,260px)_minmax(140px,220px)_minmax(110px,1fr)]",
+    !withBrief && !withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,1fr)_auto]",
+  );
   return (
     <div className="flex flex-col gap-4">
       <AssetDrawer t={t} assetKey={openAsset} onPick={setOpenAsset} onClose={() => setOpenAsset(null)} />
@@ -960,17 +969,19 @@ function SitesAndDocs({ t }: { t: Tender }) {
         right={<span className="p7">{t.sitesHint}</span>}
         bodyClassName="p-0"
       >
-        <div className="grid grid-cols-[minmax(200px,320px)_minmax(180px,260px)_minmax(140px,220px)_minmax(110px,1fr)] items-center gap-x-10 border-b border-border-light px-4 py-2 pl-8">
+        <div className={cn("grid items-center gap-x-10 border-b border-border-light px-4 py-2 pl-8", cols)}>
           <span className="s3 text-text-tertiary">Asset</span>
           <span className="s3 text-text-tertiary">System</span>
-          <span className="s3 text-text-tertiary">Documents</span>
+          {withBrief && <span className="s3 text-text-tertiary">In the brief</span>}
+          {withFiles && <span className="s3 text-text-tertiary">Documents</span>}
           <span />
         </div>
         {t.sites.map((s, i) => (
           <div
             key={s.n}
             className={cn(
-              "grid min-h-14 grid-cols-[minmax(200px,320px)_minmax(180px,260px)_minmax(140px,220px)_minmax(110px,1fr)] items-center gap-x-10 px-4 py-3 pl-8 hover:bg-black-1",
+              "grid min-h-14 items-center gap-x-10 px-4 py-3 pl-8 hover:bg-black-1",
+              cols,
               i < t.sites.length - 1 && "border-b border-border-light",
             )}
           >
@@ -982,19 +993,30 @@ function SitesAndDocs({ t }: { t: Tender }) {
               {s.system}
               {s.systemNote && <span className="block p7 text-text-tertiary">{s.systemNote}</span>}
             </div>
-            {s.files.length ? (
-              <div className="min-w-0">
-                <p className="flex items-center gap-1 p6 text-text-primary">
-                  {s.files.length} {s.files.length === 1 ? "file" : "files"}
-                  <IconButton icon="download" label={`Download files for ${s.name}`} />
-                </p>
-                <p className="truncate p7 text-text-tertiary">
-                  {s.files.map((f, j) => (j === 0 ? f.name : f.name.toLowerCase())).join(", ")}
-                </p>
-              </div>
-            ) : (
-              <p className="p6 text-text-tertiary">No files</p>
+            {withBrief && (
+              <ul className="flex min-w-0 flex-col gap-1">
+                {(s.brief ?? []).map((l) => (
+                  <li key={l.text} className="p7 text-text-primary">
+                    {l.text}
+                    {l.note && <span className="text-text-tertiary"> · {l.note}</span>}
+                  </li>
+                ))}
+              </ul>
             )}
+            {withFiles &&
+              (s.files.length ? (
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1 p6 text-text-primary">
+                    {s.files.length} {s.files.length === 1 ? "file" : "files"}
+                    <IconButton icon="download" label={`Download files for ${s.name}`} />
+                  </p>
+                  <p className="truncate p7 text-text-tertiary">
+                    {s.files.map((f, j) => (j === 0 ? f.name : f.name.toLowerCase())).join(", ")}
+                  </p>
+                </div>
+              ) : (
+                <span />
+              ))}
             <div className="flex justify-end">
               {many && (
                 <Button type="tertiary" icon="chevron-right" iconPosition="right" onClick={() => setOpenAsset(s.group ?? s.name)}>

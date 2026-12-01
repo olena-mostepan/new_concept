@@ -33,6 +33,8 @@ export interface SupplierSite {
   group?: string;
   /** Map pin position, % of the map box. */
   pin: { left: number; top: number };
+  /** Lines of the brief written for this asset only (facts, exclusions, open points). Shown in Assets & documents. */
+  brief?: BriefLine[];
 }
 
 export interface FindEntry {
@@ -506,6 +508,7 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
       {
         n: 1,
         name: "Boulevard Hotel",
+        brief: [{ text: "Multi-storey hotel, slate tile roof" }, { text: "On the Star Stub fiscal meter" }],
         address: "Ocean Boulevard, Blackpool FY4 1PL",
         system: "125 kWp",
         systemNote: "Estimate",
@@ -518,6 +521,7 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
       {
         n: 2,
         name: "Big Blue Hotel",
+        brief: [{ text: "Multi-storey hotel, slate tile roof" }, { text: "On the Star Stub fiscal meter" }],
         address: "Clifton Drive, Blackpool FY4 1PL",
         system: "115 kWp",
         systemNote: "Estimate",
@@ -527,6 +531,7 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
       {
         n: 3,
         name: "Burger King",
+        brief: [{ text: "Flat metal roof" }, { text: "On the Star Stub fiscal meter" }],
         address: "525 Promenade, Blackpool FY4 1EZ",
         system: "Sized at the site visit",
         files: [{ name: "Drawings", type: "ZIP", meta: "roof layouts and photos", action: "Download" }],

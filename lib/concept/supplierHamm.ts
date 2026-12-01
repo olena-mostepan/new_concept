@@ -4,7 +4,7 @@
  * 4 sites with 10 buildings. The quote read is LAVA's portfolio offer (one contract in
  * 3 clusters, 4 variants). Every figure is from David's v9 data (briefs, LAVA's files).
  */
-import type { SpecRow, SupplierTender } from "./supplier";
+import type { BriefLine, SpecRow, SupplierTender } from "./supplier";
 
 const B = [
   { n: 1, site: "Sachsenschleife", name: "Sachsenschleife 10", homes: 8, kw: 46, existing: "Viessmann Atola-RN, 53.1 kW, 1998" },
@@ -32,6 +32,16 @@ const PINS = [
   { left: 40, top: 30 },
   { left: 77.6, top: 65.5 },
 ];
+
+/** Lines of the brief for one building only, by building number (v9 brief and building data). */
+const BRIEF: Record<number, BriefLine[]> = {
+  4: [{ text: "Living area in the brief doesn't add up" }, { text: "Condensing boiler from 2021 in place" }],
+  5: [{ text: "Living area in the brief doesn't add up" }, { text: "Same figures as Sachsenschleife 20-22 in the brief" }],
+  6: [{ text: "Plant room is in no. 4, which no brief covers" }],
+  7: [{ text: "Hot water stays decentral electric", note: "Not in your price" }],
+  8: [{ text: "Hot water stays decentral electric", note: "Not in your price" }],
+  9: [{ text: "Hot water stays decentral electric", note: "Not in your price" }, { text: "Plant room is 2.14 m high" }],
+};
 
 const eur = (n: number) => `€${n.toLocaleString("en-GB")}`;
 const row = (xs: number[]) => Object.fromEntries(xs.map((x, i) => [i + 1, eur(x)]));
@@ -307,6 +317,7 @@ export function hammTender(base: SupplierTender): SupplierTender {
       systemNote: `Existing: ${b.existing}`,
       files: [],
       pin: PINS[b.n - 1],
+      brief: BRIEF[b.n],
     })),
     sharedDocs: [
       { name: "Project Commission Form", type: "PDF", meta: "one for the whole tender", action: "Download", view: true },

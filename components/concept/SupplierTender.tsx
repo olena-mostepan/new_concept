@@ -645,7 +645,7 @@ export function offersText(t: Tender) {
 }
 
 /** First three lines, then "Show n more" to open the rest in place. Lists can differ in length; they align at the top. */
-function PriceList({ title, icon, lines }: { title: string; icon: string; lines: BriefLine[] }) {
+function BriefList({ title, icon, lines }: { title: string; icon: string; lines: BriefLine[] }) {
   const [open, setOpen] = useState(false);
   if (!lines.length) return null;
   const shown = open ? lines : lines.slice(0, 3);
@@ -704,9 +704,9 @@ function WhatYouPrice({ t }: { t: Tender }) {
         className="mt-3 grid gap-8"
         style={{ gridTemplateColumns: `repeat(${[p.covers, p.optional, p.excluded].filter((l) => l.length).length}, minmax(0, 1fr))` }}
       >
-        <PriceList title="Your price covers" icon="success" lines={p.covers} />
-        <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} />
-        <PriceList title="Not in your price" icon="minus" lines={p.excluded} />
+        <BriefList title="Your price covers" icon="success" lines={p.covers} />
+        <BriefList title="Optional, priced separately" icon="plus" lines={p.optional} />
+        <BriefList title="Not in your price" icon="minus" lines={p.excluded} />
       </div>
     </>
   );
@@ -758,9 +758,16 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
       </Chapter>
 
       <Chapter n={3} id="c-open" title="What nobody knows yet">
-        <p className="p6 text-text-primary">Price on what you know and say what you assumed. These are settled later:</p>
-        <Cells rows={t.openCells} cols={2} />
-        {t.seafront && <p className="p7 text-text-secondary">{t.seafront}</p>}
+        <p className="p6 text-text-primary">{t.open.lead}</p>
+        {/* Same list style as What you price: one column per list, empty lists left out (C23 A). */}
+        <div
+          className="mt-3 grid gap-8"
+          style={{ gridTemplateColumns: `repeat(${[t.open.finding, t.open.visit, t.open.risks].filter((l) => l.length).length}, minmax(0, 1fr))` }}
+        >
+          <BriefList title="CQuel is finding out" icon="pending" lines={t.open.finding} />
+          <BriefList title="You check at the site visit" icon="location" lines={t.open.visit} />
+          <BriefList title="Risks to cover in your offer" icon="alert" lines={t.open.risks} />
+        </div>
         {sent && (
           <YouSaid
             label="You assumed"
@@ -782,6 +789,7 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
             </div>
           ))}
         </div>
+        {t.seafront && <p className="p6 text-text-primary">{t.seafront}</p>}
         <p className="p7 text-text-secondary">
           {t.contractLine} CQuel&apos;s commission is in the{" "}
           <Button type="link" className="p7">Commission Form</Button>.

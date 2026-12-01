@@ -87,7 +87,7 @@ export function hammTender(base: SupplierTender): SupplierTender {
       { label: "Heat load", value: "632 kW, all buildings" },
       { label: "Concept", value: "Hybrid to GEG §71h" },
     ],
-    seafront: "Where a figure is missing, say it's to be checked at the site visit. Don't estimate it.",
+    seafront: "",
     map: { image: "/concept/supplier/map-hamm.jpg", credit: "© OpenStreetMap contributors", width: 1200, height: 521 },
     priceCells: [
       { label: "Contract", value: "Heat-as-a-service: you finance, build and operate the plant" },
@@ -124,6 +124,19 @@ export function hammTender(base: SupplierTender): SupplierTender {
         { text: "Solar PV" },
         { text: "Repairs to existing damage, and structural proof" },
       ],
+    },
+    open: {
+      lead: "Where a figure is missing, mark it as checked at the site visit. Don't estimate it.",
+      finding: [
+        { text: "Whether Beukenbergstraße 4 is in the tender", note: "It holds the plant room for no. 2" },
+        { text: "Living areas at Sachsenschleife 20-22 and 24-26", note: "The figures in the brief don't add up" },
+      ],
+      visit: [
+        { text: "Plant rooms: space and height", note: "Pottkamp 5-7 is 2.14 m" },
+        { text: "Outdoor unit positions and noise" },
+        { text: "Grid connection capacity per building" },
+      ],
+      risks: [],
     },
     openCells: [
       { label: "Checked at the site visit", value: "Plant rooms · outdoor unit positions · grid connection" },

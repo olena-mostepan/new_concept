@@ -148,9 +148,24 @@ export interface PriceTemplate {
   excluded: BriefLine[];
 }
 
+/**
+ * Chapter 3 "What nobody knows yet" (C23 A, 1 Dec): the brief's rule for missing figures, then
+ * who settles each open point. Lists the brief has nothing for are left out.
+ */
+export interface OpenTemplate {
+  lead: string;
+  /** Open points the customer or CQuel owns. */
+  finding: BriefLine[];
+  /** Open points the supplier owns, and site checks. */
+  visit: BriefLine[];
+  /** Risks, each with what to state about it in the offer. */
+  risks: BriefLine[];
+}
+
 export interface SupplierTender {
   id: string;
   price: PriceTemplate;
+  open: OpenTemplate;
   icon3d?: string;
   process: Array<{ title: string; detail: string; now?: boolean }>;
   jobLead: string;
@@ -245,6 +260,21 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
       ],
       optional: [],
       excluded: [{ text: "PPA financing", note: "Arranged separately: CQuel matches the winning installer with a PPA provider" }],
+    },
+    open: {
+      lead: "Price on the information given and say what you assumed. Shortlisted suppliers check it at the site visit.",
+      finding: [
+        { text: "Export limit and DNO position" },
+        { text: "Roof type, age, asbestos and ownership" },
+        { text: "Whether the budget is approved", note: "~£350,000 so far" },
+        { text: "When the work must finish" },
+      ],
+      visit: [
+        { text: "Roof strength", note: "With a structural assessment" },
+        { text: "Burger King size" },
+        { text: "Access hours while the hotels stay open" },
+      ],
+      risks: [],
     },
     openCells: [
       { label: "CQuel is asking the customer", value: "Export limit and DNO position · roof type, age, asbestos, ownership" },

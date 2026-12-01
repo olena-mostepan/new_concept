@@ -65,10 +65,6 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
   const toggle = (id: string, on: boolean) =>
     setChosen((list) => (on ? [...list, id] : list.filter((x) => x !== id)));
   const all = chosen.length === live.length;
-  const readyIds = new Set(ready.map((p) => p.buildingId));
-  const notListed = live.filter((p) => !readyIds.has(p.buildingId));
-  const declined = notListed.filter((p) => p.decision === "no");
-  const notYet = notListed.filter((p) => p.decision !== "no");
   const staying = live.length - chosen.length;
 
   return (
@@ -117,13 +113,7 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
                   {ready.map((p, index) => {
                     const b = getBuilding(account, p.buildingId);
                     const on = chosen.includes(p.buildingId);
-                    const line = [
-                      b?.city,
-                      p.estimate ? `€${p.estimate[0]}–${p.estimate[1]}k` : "",
-                      p.decision === "go" ? t("Customer said go") : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" · ");
+                    const line = b?.city ?? "";
                     return (
                       <li key={p.buildingId} className={cn(index > 0 && "border-t border-border-light")}>
                         <label className="flex cursor-pointer items-start gap-3 px-3 py-2.5 hover:bg-black-1">
@@ -151,16 +141,6 @@ export function MovePackageOnButton({ w }: { w: Workstream }) {
                     );
                   })}
                 </ul>
-                {notListed.length > 0 && (
-                  <p className="mt-1 p7 text-text-tertiary">
-                    {[
-                      declined.length > 0 && t("{0} not going ahead", `${declined.length} ${declined.length === 1 ? words.asset : words.assets}`),
-                      notYet.length > 0 && t("{0} still in {1}", `${notYet.length} ${notYet.length === 1 ? words.asset : words.assets}`, fromLabel),
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                )}
               </fieldset>
               <label className="flex flex-col gap-1">
                 <span className="h9 text-text-title">

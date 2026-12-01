@@ -929,14 +929,14 @@ function SitesAndDocs({ t }: { t: Tender }) {
   const [openAsset, setOpenAsset] = useState<string | null>(null);
   // Single-asset tenders: the row already says it all, so no window.
   const many = assetsOf(t).length > 1;
-  /* Every asset has its part of the brief to download; Documents only shows when an asset has files. */
-  const withBrief = true;
+  /* Each asset's brief downloads from an icon button beside View asset; Documents only shows when an asset has files. */
+  const withBrief = false;
   const withFiles = t.sites.some((s) => s.files.length);
   const cols = cn(
     withBrief && withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,260px)_minmax(140px,180px)_minmax(140px,220px)_minmax(110px,1fr)]",
     withBrief && !withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,300px)_minmax(140px,1fr)_auto]",
     !withBrief && withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,260px)_minmax(140px,220px)_minmax(110px,1fr)]",
-    !withBrief && !withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,1fr)_auto]",
+    !withBrief && !withFiles && "grid-cols-[minmax(200px,320px)_minmax(180px,1fr)_minmax(110px,auto)]",
   );
   return (
     <div className="flex flex-col gap-4">
@@ -1014,7 +1014,8 @@ function SitesAndDocs({ t }: { t: Tender }) {
               ) : (
                 <span />
               ))}
-            <div className="flex justify-end">
+            <div className="flex items-center justify-end gap-1">
+              <IconButton icon="download" label={`Download the brief for ${s.name}`} />
               {many && (
                 <Button type="tertiary" icon="chevron-right" iconPosition="right" onClick={() => setOpenAsset(s.group ?? s.name)}>
                   View asset

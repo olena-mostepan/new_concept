@@ -950,9 +950,9 @@ export function SupplierTender({ t }: { t: Tender }) {
       <SupplierBar t={t} />
       <div className="mx-auto flex w-full max-w-screen-2xl items-stretch bg-bg-container-grey">
         <Rail t={t} state={state} />
-        <main className="min-w-0 flex-1 px-8 pb-28 pt-8">
+        <main className="min-w-0 flex-1 px-8 pb-28 pt-6">
           {/* The offer is the page's main action: above the tabs, on every tab (C18, 1 Dec). */}
-          <div className="mb-6">
+          <div className="mb-10">
             <OfferPanel t={t} offer={offer} cardRef={offerRef} state={state} row={row} />
           </div>
           <Tabs.Root value={tab} onValueChange={(v) => setTab(v as TabId)}>

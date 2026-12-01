@@ -638,11 +638,11 @@ export function offersText(t: Tender) {
 function PriceList({ title, icon, lines, more }: { title: string; icon: string; lines: BriefLine[]; more?: number }) {
   if (!lines.length) return null;
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <h3 className="h8 text-text-primary">{title}</h3>
-      <ul className="border-t border-border-light">
+      <ul className="flex flex-col gap-2">
         {lines.map((l) => (
-          <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 border-b border-border-light py-2">
+          <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5">
             <Icon name={icon} size={16} className="mt-0.5 text-icon-default" />
             <div className="flex flex-col">
               <span className="p6 text-text-primary">{l.text}</span>
@@ -650,13 +650,8 @@ function PriceList({ title, icon, lines, more }: { title: string; icon: string; 
             </div>
           </li>
         ))}
-        {more ? (
-          <li className="grid grid-cols-[16px_minmax(0,1fr)] gap-2.5 border-b border-border-light py-2">
-            <span />
-            <span className="p6 text-text-secondary">+ {more} more in the brief</span>
-          </li>
-        ) : null}
       </ul>
+      {more ? <p className="pl-[26px] p7 text-text-secondary">+ {more} more in the brief</p> : null}
     </div>
   );
 }
@@ -685,12 +680,12 @@ function WhatYouPrice({ t }: { t: Tender }) {
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-6">
-        <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 gap-6 border-t border-border-light pt-4">
+        <div className="flex flex-col gap-5">
           <PriceList title="Your price covers" icon="success" lines={p.covers} more={p.coversMore} />
           <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} more={p.optionalMore} />
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <PriceList title="Not in your price" icon="minus" lines={p.excluded} more={p.excludedMore} />
         </div>
       </div>

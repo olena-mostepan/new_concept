@@ -132,7 +132,7 @@ export interface BriefLine {
 
 /**
  * Chapter 2 "What you price" as one template for every brief (C22, 1 Dec):
- * fixed slots in a fixed order, then three lists of at most three lines each.
+ * fixed slots in a fixed order, then three lists. Each list shows its first three lines and "Show n more".
  * A slot or list the brief has nothing for is left out, never shown as "None".
  * "Offers this tender takes" comes from `structures`. The full scope is in the brief download.
  */
@@ -144,11 +144,8 @@ export interface PriceTemplate {
   /** Only prices the brief requires (terms, alone and as a portfolio). Options go in `optional`. */
   variants?: string;
   covers: BriefLine[];
-  coversMore?: number;
   optional: BriefLine[];
-  optionalMore?: number;
   excluded: BriefLine[];
-  excludedMore?: number;
 }
 
 export interface SupplierTender {
@@ -242,8 +239,10 @@ export const SUPPLIER_TENDERS: SupplierTender[] = [
         { text: "Site surveys and structural assessment" },
         { text: "System design, for the seaside setting" },
         { text: "Grid applications and DNO liaison" },
+        { text: "DC and AC installation" },
+        { text: "Commissioning and handover" },
+        { text: "A yearly maintenance offer" },
       ],
-      coversMore: 3,
       optional: [],
       excluded: [{ text: "PPA financing", note: "Arranged separately: CQuel matches the winning installer with a PPA provider" }],
     },

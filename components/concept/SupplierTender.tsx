@@ -330,9 +330,18 @@ function Find({
       aria-labelledby={`${idBase}-h`}
       className={cn("flex flex-col gap-3", !compact && "rounded-lg border border-border-dark bg-bg-container px-5 pb-5 pt-4")}
     >
-      <label id={`${idBase}-h`} htmlFor={`${idBase}-q`} className={compact ? "s3 text-text-tertiary" : "h7 text-text-primary"}>
-        Find it in this tender
-      </label>
+      <div className="flex items-center gap-3">
+        <label id={`${idBase}-h`} htmlFor={`${idBase}-q`} className={compact ? "s3 text-text-tertiary" : "h7 text-text-primary"}>
+          Find it in this tender
+        </label>
+        {!compact && (
+          <div className="ml-auto">
+            <Button type="secondary" size="default" icon="download">
+              Download the brief
+            </Button>
+          </div>
+        )}
+      </div>
       <div className={field}>
         <Icon name="search" size={compact ? 16 : 20} className="text-icon-default" />
         <input
@@ -635,13 +644,17 @@ export function offersText(t: Tender) {
   return `${list[0].toUpperCase()}${list.slice(1)}. You can leave ${unit}s out.`;
 }
 
-function PriceList({ title, icon, lines, more }: { title: string; icon: string; lines: BriefLine[]; more?: number }) {
+/** First three lines, then "Show n more" to open the rest in place. Lists can differ in length; they align at the top. */
+function PriceList({ title, icon, lines }: { title: string; icon: string; lines: BriefLine[] }) {
+  const [open, setOpen] = useState(false);
   if (!lines.length) return null;
+  const shown = open ? lines : lines.slice(0, 3);
+  const rest = lines.length - 3;
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <h3 className="h8 text-text-primary">{title}</h3>
       <ul className="flex flex-col gap-3">
-        {lines.map((l) => (
+        {shown.map((l) => (
           <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5">
             <Icon name={icon} size={16} className="mt-0.5 text-icon-default" />
             <div className="flex flex-col">
@@ -651,7 +664,13 @@ function PriceList({ title, icon, lines, more }: { title: string; icon: string; 
           </li>
         ))}
       </ul>
-      {more ? <p className="pl-[26px] p7 text-text-secondary">and {more} more in the brief</p> : null}
+      {rest > 0 && (
+        <div className="pl-[26px]">
+          <Button type="link" onClick={() => setOpen((o) => !o)}>
+            {open ? "Show less" : `Show ${rest} more`}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
@@ -682,12 +701,12 @@ function WhatYouPrice({ t }: { t: Tender }) {
       </div>
       {/* The three lists side by side, one column each; an empty list is left out and the others share the width. */}
       <div
-        className="mt-2 grid gap-8 border-t border-border-light pt-5"
+        className="mt-3 grid gap-8"
         style={{ gridTemplateColumns: `repeat(${[p.covers, p.optional, p.excluded].filter((l) => l.length).length}, minmax(0, 1fr))` }}
       >
-        <PriceList title="Your price covers" icon="success" lines={p.covers} more={p.coversMore} />
-        <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} more={p.optionalMore} />
-        <PriceList title="Not in your price" icon="minus" lines={p.excluded} more={p.excludedMore} />
+        <PriceList title="Your price covers" icon="success" lines={p.covers} />
+        <PriceList title="Optional, priced separately" icon="plus" lines={p.optional} />
+        <PriceList title="Not in your price" icon="minus" lines={p.excluded} />
       </div>
     </>
   );
@@ -733,11 +752,6 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
         n={2}
         id="c-price"
         title="What you price"
-        action={
-          <Button type="secondary" size="default" icon="download">
-            Download the brief
-          </Button>
-        }
       >
         <WhatYouPrice t={t} />
         {sent && <YouSaid value={saidPrice(offer, t)} />}

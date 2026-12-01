@@ -11,10 +11,10 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { STRUCTURES, type BriefLine, type OfferStructure, type QuoteQuestion, type SupplierTender as Tender } from "@/lib/concept/supplier";
+import { STRUCTURES, type OfferStructure, type QuoteQuestion, type SupplierTender as Tender } from "@/lib/concept/supplier";
 import { AFTER_DEADLINE, type TenderRow, type TenderState } from "@/lib/concept/supplierList";
 import { Outcome } from "./SupplierOutcome";
-import { Button, Chip, ChipTrack, Checkbox, Icon, IconButton, Radio, ResponsibilityPill, focusRing } from "./ui";
+import { Button, ChipTrack, Checkbox, Icon, IconButton, Radio, ResponsibilityPill, focusRing } from "./ui";
 import { Tag } from "@/components/ds/tag";
 import { StateMark } from "./ops-asset/opsUi";
 import { CountPill } from "./ops-workspace";
@@ -1598,9 +1598,20 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
   const scroller = useRef<HTMLElement | null>(null);
   const viewing = phase === "sent";
   const due = t.round.due.replace("due ", "");
-  const facts = [
+  /* The brief in one list (C25 change 4): the job's key facts, then one row per tender-page list, read from the same lines. */
+  const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+  const facts: Array<{ label: string; value: string; estimate?: boolean }> = [
     ...t.jobFacts.filter((f) => ["Assets", "Size", "Installation"].includes(f.label)),
     ...t.facts.filter((f) => f.label === "Budget"),
+    ...(t.price.variants ? [{ label: "Variants", value: t.price.variants }] : []),
+    ...(t.price.covers.length ? [{ label: "Your price covers", value: n(t.price.covers.length, "line of work", "lines of work") }] : []),
+    ...(t.price.optional.length ? [{ label: "Optional", value: t.price.optional.map((l) => l.text).join(", ") }] : []),
+    ...(t.price.excluded.length ? [{ label: "Not in your price", value: t.price.excluded.map((l) => l.text).join(", ") }] : []),
+    ...(t.choose.must.length ? [{ label: "Must meet", value: n(t.choose.must.length, "requirement", "requirements") }] : []),
+    ...(t.choose.compares.length ? [{ label: "Compared first", value: t.choose.compares[0].text }] : []),
+    ...(t.open.finding.length + t.open.visit.length + t.open.risks.length
+      ? [{ label: "Not known yet", value: n(t.open.finding.length + t.open.visit.length + t.open.risks.length, "open point", "open points") }]
+      : []),
   ];
 
   return (
@@ -1699,54 +1710,14 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
             <dl className="border-t border-border-light">
               {facts.map((f) => (
                 <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-border-light py-2.5">
-                  <dt className="p6 text-text-secondary">{f.label}</dt>
-                  <dd className="text-right h8 text-text-primary">
+                  <dt className="shrink-0 p6 text-text-secondary">{f.label}</dt>
+                  <dd className="text-right p6 text-text-primary">
                     {f.estimate && <span className="text-text-tertiary" title="Estimate">~</span>}
                     {f.value}
                   </dd>
                 </div>
               ))}
             </dl>
-            {/* The same lines as the tender page (C25 change 4): what you price, must meet, compares, not known yet. */}
-            <BriefShort
-              title="What you price"
-              groups={[
-                { icon: "success", lines: t.price.covers },
-                { icon: "plus", lines: t.price.optional },
-                { icon: "minus", lines: t.price.excluded },
-              ]}
-            />
-            {t.choose.must.length > 0 && (
-              <div className="mt-2 flex flex-col gap-2">
-                <span className="h8 text-text-title">Every offer must meet</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {t.choose.must.map((l) => (
-                    <Chip key={l.text}>{l.text}</Chip>
-                  ))}
-                </div>
-              </div>
-            )}
-            {t.choose.compares.length > 0 && (
-              <div className="mt-2 flex flex-col gap-2">
-                <span className="h8 text-text-title">The customer compares</span>
-                <ol className="flex flex-col gap-1.5">
-                  {t.choose.compares.slice(0, 3).map((l, i) => (
-                    <li key={l.text} className="grid grid-cols-[20px_minmax(0,1fr)] items-start gap-2 p6 text-text-primary">
-                      <span className="flex size-5 items-center justify-center rounded-full border border-border-dark bg-bg-container h9 text-text-secondary">{i + 1}</span>
-                      {l.text}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            <BriefShort
-              title="Not known yet"
-              groups={[
-                { icon: "pending", lines: t.open.finding },
-                { icon: "location", lines: t.open.visit },
-                { icon: "alert", lines: t.open.risks },
-              ]}
-            />
             <Button type="link" className="self-start" onClick={onFullBrief}>
               Full brief
             </Button>
@@ -1754,32 +1725,6 @@ function OfferWindowBody({ t, offer, find, onFullBrief }: { t: Tender; offer: Of
         </aside>
       </div>
 
-    </div>
-  );
-}
-
-/** Short brief lines for the offer window's brief panel: up to two lines per group, one icon per group, "and n more". */
-function BriefShort({ title, groups }: { title: string; groups: Array<{ icon: string; lines: BriefLine[] }> }) {
-  const present = groups.filter((g) => g.lines.length);
-  if (!present.length) return null;
-  return (
-    <div className="mt-2 flex flex-col gap-2">
-      <span className="h8 text-text-title">{title}</span>
-      <ul className="flex flex-col gap-1.5">
-        {present.map((g) =>
-          g.lines.slice(0, 2).map((l) => (
-            <li key={g.icon + l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2 p6 text-text-primary">
-              <Icon name={g.icon} size={16} className="mt-0.5 text-icon-default" />
-              {l.text}
-            </li>
-          )),
-        )}
-      </ul>
-      {present.some((g) => g.lines.length > 2) && (
-        <span className="pl-6 p7 text-text-secondary">
-          and {present.reduce((n, g) => n + Math.max(g.lines.length - 2, 0), 0)} more in the brief
-        </span>
-      )}
     </div>
   );
 }

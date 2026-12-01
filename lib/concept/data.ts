@@ -446,6 +446,21 @@ const halvering: Account = {
       ],
       lead: 'Rich Amos',
     },
+    // Estimates finished: both assets at Decision, ready for Ops to move on to Tender (1 Dec).
+    {
+      id: 'led-paris-est', batchId: 'offices', name: 'LED · Paris offices', service: 'indicative',
+      phases: route(['indicative', 'tender', 'delivery'], 'indicative', '1 Sep 2026'),
+      solution: 'led',
+      owner: 'cquel', now: '', startedOn: '1 Sep 2026',
+      needs: [],
+      projects: o(7, 8).map((id) => p(id, 3, { estimate: [18, 24], paybackYears: 4, decision: 'go', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
+      activity: [
+        { date: '14 Oct', title: 'Decision: go ahead', text: 'Both assets go on to Tender.' },
+        { date: '2 Oct', title: 'Estimates presented', text: '2 assets.' },
+        { date: '1 Sep', title: 'Package started', text: '2 assets from Offices DE, FR and BE.' },
+      ],
+      lead: 'Rich Amos',
+    },
     {
       id: 'hp-be', batchId: 'offices', name: 'Heat pumps · BE offices', service: 'scope',
       phases: route(['scope', 'tender', 'delivery'], 'scope', '4 Aug 2026'),

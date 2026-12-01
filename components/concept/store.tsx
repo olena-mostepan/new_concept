@@ -98,6 +98,11 @@ interface Store {
   ) => void;
   setPlanState: (batchId: string, state: Batch["planState"]) => void;
   agreePlan: (batchId: string) => void;
+  /** Ops: move assets that finished a service on to the next one. Returns the new package's id. */
+  movePackageOn: (
+    workstreamId: string,
+    move: { to: ServiceId; buildingIds: string[]; note?: string },
+  ) => string | undefined;
   decide: (
     workstreamId: string,
     buildingId: string,
@@ -434,6 +439,64 @@ export function ConceptStoreProvider({ children }: { children: ReactNode }) {
         if (on && !list.includes(buildingId)) list.push(buildingId);
         if (!on) a.opsUpdatedAssets[packageId] = list.filter((id) => id !== buildingId);
       }),
+    movePackageOn: (workstreamId, { to, buildingIds, note }) => {
+      const id = `ws-${Date.now().toString(36)}-${to}`;
+      const chosen = new Set(buildingIds);
+      update((a) => {
+        const w = a.workstreams.find((x) => x.id === workstreamId);
+        if (!w || !chosen.size) return;
+        const reason = note?.trim() || undefined;
+        const all = w.projects.filter((p) => !p.left && !p.dropped).every((p) => chosen.has(p.buildingId));
+        // The new package: same name and solution, the next service now, earlier ones done.
+        const order = SERVICES.map((s) => s.id);
+        const next: Workstream = {
+          id,
+          batchId: w.batchId,
+          name: w.name,
+          service: to,
+          solution: w.solution,
+          owner: "cquel",
+          now: "",
+          startedOn: TODAY,
+          needs: [],
+          documents: [],
+          lead: w.lead,
+          from: { workstreamId: w.id, kind: "continued", on: TODAY, ...(reason ? { reason } : {}) },
+          phases: w.phases.map((ph) => {
+            const i = order.indexOf(ph.service);
+            if (ph.service === to) return { service: ph.service, state: "now" as const, startedOn: TODAY };
+            if (i < order.indexOf(to)) return { ...ph, state: "done" as const, completedOn: ph.completedOn ?? TODAY };
+            return { service: ph.service, state: "planned" as const };
+          }),
+          projects: w.projects
+            .filter((p) => chosen.has(p.buildingId))
+            .map((p) => ({ buildingId: p.buildingId, step: 0, joined: { on: TODAY, from: w.id } })),
+          activity: [
+            { date: today, title: `Moved on from ${service(w.service).label}`, text: reason ?? `${chosen.size} ${chosen.size === 1 ? "asset" : "assets"}` },
+          ],
+        };
+        a.workstreams.push(next);
+        // The source: moved assets leave for the new package; when all went, the package ends as "continued".
+        w.projects = w.projects.map((p) =>
+          chosen.has(p.buildingId) ? { ...p, left: { kind: "continued" as const, to: id, on: TODAY, ...(reason ? { reason } : {}) } } : p,
+        );
+        if (all) {
+          w.ending = { kind: "continued", to: id, on: TODAY, ...(reason ? { reason } : {}) };
+          w.owner = "done";
+          w.completedOn = TODAY;
+          const ph = w.phases.find((x) => x.service === w.service);
+          if (ph) {
+            ph.state = "done";
+            ph.completedOn = TODAY;
+          }
+        }
+        w.activity = [
+          { date: today, title: `Moved on to ${service(to).label}`, text: reason ?? `${chosen.size} ${chosen.size === 1 ? "asset" : "assets"}` },
+          ...(w.activity ?? []),
+        ];
+      });
+      return id;
+    },
     agreePlan: (batchId) =>
       update((a) => {
         const b = a.batches.find((x) => x.id === batchId)!;

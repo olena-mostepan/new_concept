@@ -36,7 +36,8 @@ import {
   DocumentList,
   type FactItem,
 } from "./ui";
-import { useHrefs } from "./useHrefs";
+import { useConceptMode, useHrefs } from "./useHrefs";
+import { MovePackageOnButton, nextServiceOf, readyToMoveOn } from "./MovePackageOn";
 import { useConcept } from "./store";
 import { useConceptI18n } from "./useConceptI18n";
 import { formatDate } from "@/lib/concept/i18n/format";
@@ -101,6 +102,10 @@ export function PackageStatusCard({
     ? `${hrefs.opsPackage(w.id)}?tab=estimates`
     : `${hrefs.workstream(w.id)}?${qs}`;
   const showFix = fix && fix.count > 0;
+  // Ops: once assets finish this service, the card's action is to move them on (Move to Tender).
+  const mode = useConceptMode();
+  const canMoveOn =
+    (ops || mode === "ops") && !closed && !complete && Boolean(nextServiceOf(w)) && readyToMoveOn(w).length > 0;
   // Only offer "See …" when the package page has that tab (customer: Estimates shows once there are estimates).
   const ctaTabExists = ops || tabsFor(w, account).some((item) => item.id === cta.tab);
 
@@ -150,7 +155,8 @@ export function PackageStatusCard({
             {fixAssetsAction(fix.count, lang)}
           </Button>
         )}
-        {!closed && !complete && !showFix && ctaTabExists && (
+        {canMoveOn && !showFix && <MovePackageOnButton w={w} />}
+        {!closed && !complete && !showFix && !canMoveOn && ctaTabExists && (
           <Button
             type="strong"
             size="large"

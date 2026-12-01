@@ -789,7 +789,7 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
         <p className="p6 text-text-primary">{t.open.lead}</p>
         {/* Same list style as What you price: one column per list, empty lists left out (C23 A). */}
         <div
-          className="mt-1 grid items-start gap-3"
+          className="mt-1 grid gap-3"
           style={{ gridTemplateColumns: `repeat(${[t.open.finding, t.open.visit, t.open.risks].filter((l) => l.length).length}, minmax(0, 1fr))` }}
         >
           <BriefList title="CQuel is finding out" icon="pending" lines={t.open.finding} boxed />

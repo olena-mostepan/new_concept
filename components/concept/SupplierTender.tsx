@@ -645,7 +645,7 @@ function PriceList({ title, icon, lines, more }: { title: string; icon: string; 
           <li key={l.text} className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 border-b border-border-light py-2">
             <Icon name={icon} size={16} className="mt-0.5 text-icon-default" />
             <div className="flex flex-col">
-              <span className="h8 text-text-primary">{l.text}</span>
+              <span className="p6 text-text-primary">{l.text}</span>
               {l.note && <span className="p7 text-text-secondary">{l.note}</span>}
             </div>
           </li>
@@ -681,7 +681,7 @@ function WhatYouPrice({ t }: { t: Tender }) {
                 </Tag>
               )}
             </span>
-            <span className="h8 text-text-primary">{c.value}</span>
+            <span className="p6 text-text-primary">{c.value}</span>
           </div>
         ))}
       </div>
@@ -708,7 +708,16 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
     <div className="flex flex-col gap-4">
       <Find t={t} onTab={onTab} onAsk={onAsk} />
 
-      <Chapter n={1} id="c-job" title="The job">
+      <Chapter
+        n={1}
+        id="c-job"
+        title="The job"
+        action={
+          <Button type="secondary" size="default" icon="chevron-right" iconPosition="right" onClick={() => onTab("sites")}>
+            {`View ${assetsOf(t).length} assets and documents`}
+          </Button>
+        }
+      >
         {/* Job column and customer card share one height; the map takes what is left. The button sits under the job. */}
         <div className={cn("grid gap-4", about ? "grid-cols-[minmax(0,1fr)_300px] items-stretch" : "items-start")}>
           <div className="flex min-w-0 flex-col gap-3">
@@ -723,13 +732,6 @@ function Overview({ t, onTab, onAsk, offer }: { t: Tender; onTab: (id: TabId) =>
           {about && <CustomerCard c={about} />}
         </div>
         {sent && <YouSaid value={saidJob(t, offer)} />}
-        <div>
-          <Button type="secondary" size="default" icon="chevron-right" iconPosition="right" onClick={() => onTab("sites")}>
-            {t.unitWord === "building"
-              ? `Assets & documents · ${new Set(t.sites.map((x) => x.group)).size} assets, ${t.sites.length} buildings`
-              : `Assets & documents · ${t.sites.length} assets, ${t.fileCount} files`}
-          </Button>
-        </div>
       </Chapter>
 
       <Chapter

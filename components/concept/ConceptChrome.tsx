@@ -228,8 +228,9 @@ function AppHeader({
           >
             {account.customer[0]}
           </span>
-          <span className="shrink-0 rounded-full border border-border-dark bg-bg-container-grey px-2.5 py-1 p7 text-text-secondary">
-            {t("Powered by CQuel")}
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-border-dark bg-bg-container-grey px-2.5 py-1 p7 text-text-secondary">
+            {t("Powered by")}
+            <img src="/site elements/g12.svg" alt="CQuel" className="h-3 w-auto" />
           </span>
           <span className="truncate text-text-primary h5">
             {account.customer}

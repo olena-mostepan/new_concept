@@ -41,7 +41,7 @@ export interface FilterFieldProps { label: string; children: ReactNode }
 export interface SearchFieldProps { label?: string; placeholder?: string; value?: string; defaultValue?: string; width?: number; onChange?: (e: any) => void }
 export interface FilterSelectProps { label: string; allLabel?: string; options: (string | { value: string; label: string })[]; value?: string; defaultValue?: string; onChange?: (e: { target: { value: string } }) => void; onValueChange?: (value: string) => void }
 export interface FilterBarProps { children: ReactNode; onClear?: () => void; aside?: ReactNode }
-/** The batch page's service filter: All, then each service with projects. */
+/** The programme page's service filter: All, then each service with projects. */
 export interface ServiceCardsProps { options: { id: string; label: string; count: number; done?: number }[]; value?: string; onChange?: (id: string) => void; label?: string }
 export interface TabsProps { /** current: the package's/asset's current service (orange dot, 'Current service'). isNew: something unseen (orange dot, 'New'). Never both. */ tabs: { id: string; label: ReactNode; current?: boolean; isNew?: boolean }[]; value?: string; onChange?: (id: string) => void }
 export interface InfoDrawerProps { /** the asset name, h6 (no '· info') */ title: string; /** header on the info ground (supplier asset window) */ band?: boolean; /** s3 text-tertiary, 'Asset 1 of 4' */ eyebrow?: string; /** the address, p6 text-secondary */ subtitle?: string; onPrev?: () => void; onNext?: () => void; /** label left p6 text-secondary, value right h8 */ items: { label: string; value: ReactNode }[]; /** DrawerSections: Buildings, Files */ children?: ReactNode; /** one strong Button, 'Open asset page ›' */ footer?: ReactNode; open?: boolean; inline?: boolean; onClose?: () => void }
@@ -50,7 +50,7 @@ export interface FilterChip { /** '' is the All chip */ id: string; label: strin
 export interface FilterChipsProps { options: FilterChip[]; value?: string; onChange?: (id: string) => void; label?: string }
 /** Retired: use PageHeader kind 'asset'. */
 export interface AssetFact { label: string; value: ReactNode }
-export interface AssetHeaderProps { title: string; /** "<postcode> <city> · <batch>" */ meta?: ReactNode; /** at most 6 shown */ facts?: AssetFact[]; /** site photo we hold; omit for none (no placeholder) */ photo?: { src: string; alt?: string } }
+export interface AssetHeaderProps { title: string; /** "<postcode> <city> · <programme>" */ meta?: ReactNode; /** at most 6 shown */ facts?: AssetFact[]; /** site photo we hold; omit for none (no placeholder) */ photo?: { src: string; alt?: string } }
 /** One per project on the asset page: the package, its services as display chips, the strong Open package button, and this asset's own data for the current service as children. */
 /** Retired: use PackageCard. */
 export interface PackageStripProps { name: string; service?: ServiceId; completed?: boolean; services?: { label: string; lead: 'done' | 'now' }[]; href?: string; onOpen?: () => void; title?: string; aside?: string; children?: ReactNode }
@@ -62,10 +62,11 @@ export type IconName = 'access-cap' | 'add-building' | 'alert' | 'arrow-left' | 
 export interface IconProps { name: IconName; size?: 16 | 20 | 24; /** icon role token: 'strong' | 'default' | 'disabled' | 'white' | 'active' */ role?: string; /** give a label only when the icon carries meaning on its own */ label?: string; src?: string; className?: string }
 export interface Crumb { label: string; href?: string }
 export interface BreadcrumbsProps { items: Crumb[] }
-/** Batch, package and asset pages. Gaps fixed: crumbs 24 · type label 4 · title 16 · facts; 24 below. Facts with no value are dropped. */
-export interface PageHeaderProps { crumbs?: Crumb[]; /** right of the breadcrumbs, e.g. a Pager */ crumbAside?: ReactNode; kind?: 'batch' | 'package' | 'asset'; title?: ReactNode; facts?: ({ label: string; value: ReactNode } | { label: string; select: FactSelectProps })[]; /** package: StatusCard; asset: the site photo; batch: none */ aside?: ReactNode }
-export interface TypeLabelProps { kind: 'batch' | 'package' | 'asset' }
-export type ServiceId = 'indicative' | 'scope' | 'tender' | 'pricing' | 'delivery';
+/** Programme, package and asset pages. Gaps fixed: crumbs 24 · type label 4 · title 16 · facts; 24 below. Facts with no value are dropped. */
+export interface PageHeaderProps { crumbs?: Crumb[]; /** right of the breadcrumbs, e.g. a Pager */ crumbAside?: ReactNode; kind?: 'programme' | 'package' | 'asset'; title?: ReactNode; facts?: ({ label: string; value: ReactNode } | { label: string; select: FactSelectProps })[]; /** package: StatusCard; asset: the site photo; programme: none */ aside?: ReactNode }
+export interface TypeLabelProps { kind: 'programme' | 'package' | 'asset' }
+/** 11 Dec 2026: the backend's ids. The old ids ('indicative' | 'scope' | 'tender' | 'pricing') still work as aliases. */
+export type ServiceId = 'assessing' | 'scoping' | 'tendering' | 'contracting' | 'delivery';
 /** 3D service illustration. Only in StatusCard (116) and PackageCard (72). */
 export interface ServiceIconProps { service: ServiceId | 'cash' | 'projects-in-delivery' | 'invoices-ready'; /** 116 (StatusCard, Cash picture), 72 (PackageCard), 64 (Overview figure cards) */ size?: number; /** the Overview's trimmed copies (one visual area): cash, projects-in-delivery, invoices-ready, pricing, tender */ trimmed?: boolean; /** no drop shadow (on a tinted card or in a circle) */ flat?: boolean }
 /** Package page aside: 'This package is in <service>' and the strong 'See …' button. */
@@ -105,7 +106,7 @@ export interface RequirementRowProps { /** OfferWindow nav target */ id?: string
 /** s3 header with a count: "Blocking the next step · 1" */
 export interface RequirementGroupProps { label: string; count?: number; /** after the count: 'open', 'missing', or ['file', 'files'] */ countLabel?: string | [string, string]; /** pill text instead of the count */ pill?: string; /** Blocking group: accent pill while count > 0 */ urgent?: boolean; children: ReactNode }
 /** The drop row only. List files with DocumentList. */
-export interface UploadRowProps { onUpload?: () => void; label?: string; /** wording variant, e.g. New batch: 'Drop a site list or plans here' */ title?: string; hint?: string; /** the button's icon, e.g. 'upload' */ icon?: IconName }
+export interface UploadRowProps { onUpload?: () => void; label?: string; /** wording variant, e.g. New programme: 'Drop a site list or plans here' */ title?: string; hint?: string; /** the button's icon, e.g. 'upload' */ icon?: IconName }
 /** Fix assets / Edit asset data: a full-screen workspace (side list 280/240 · checklist max 880 · Documents 340). Below 1180 Documents slides in; below 760 one column with an asset picker. dirty: asks before closing. */
 export interface AssetWindowProps { open?: boolean; /** preview: draw in place, not full screen */ inline?: boolean; height?: number; mode?: 'fix' | 'edit'; title: string; subtitle?: string; groups: { label: string; count?: number; items: { id: string; name: string; line?: string; toFix?: boolean }[] }[]; value?: string; onSelect?: (id: string) => void; showAll?: { count: number; href?: string; onClick?: () => void }; asset: { name: string; meta?: string; link?: { label: string; href?: string; onClick?: () => void } }; documents?: { items: DocumentListProps['items']; onUpload?: () => void; /** a file open in the Documents column */ preview?: DocPreviewProps }; dirty?: boolean; /** preview states */ confirming?: boolean; docsOpen?: boolean; onDone?: () => void; onClose?: () => void; children: ReactNode }
 /** A file open in the Documents column. highlight: only when opened from a FoundValue. */

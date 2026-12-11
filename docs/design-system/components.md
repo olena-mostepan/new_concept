@@ -1,4 +1,4 @@
-<!-- Exported from the CQuel design system artifact (version 67, 26 Nov 2026).
+<!-- Exported from the CQuel design system artifact (version 69, 11 Dec 2026).
 Source of truth: https://claude.ai/artifact/5TNiRyXkn3UDAK9GfsWRgZ — re-export after design-system changes; don't edit by hand.
 In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
 
@@ -133,7 +133,7 @@ One section per component: its rules and what the consumer provides. The prototy
 
 ### Rules
 - In a flush Card titled "Recent activity", with "See all" as a link on the right. Five items at most.
-- Each item: what happened in `h8` text-title, the detail in `p7` text-secondary, and on the right the date in `p7` text-tertiary, with the batch under it when the list spans batches.
+- Each item: what happened in `h8` text-title, the detail in `p7` text-secondary, and on the right the date in `p7` text-tertiary, with the programme under it when the list spans programmes.
 - Short facts, no full stops, " · " between parts. Dates as "15 Oct".
 - Empty: "Nothing here yet".
 
@@ -144,13 +144,13 @@ One section per component: its rules and what the consumer provides. The prototy
 
 ## AssetHeader (retired)
 
-Retired on 5 Nov 2026. The asset page uses **PageHeader** with `kind: 'asset'`: breadcrumb, type label, title, the facts row (Batch · Solution · Buildings · City) and the site photo as the aside. The bundle keeps `AssetHeader` as a thin alias to PageHeader so old code still renders; don't use it in new work.
+Retired on 5 Nov 2026. The asset page uses **PageHeader** with `kind: 'asset'`: breadcrumb, type label, title, the facts row (Programme · Solution · Buildings · City) and the site photo as the aside. The bundle keeps `AssetHeader` as a thin alias to PageHeader so old code still renders; don't use it in new work.
 
 ---
 
 ## AssetList
 
-The batch's assets in the PilotRail. (26 Nov 2026.)
+The programme's assets in the PilotRail. (26 Nov 2026.)
 
 ### Anatomy
 - One row per asset, the whole row links to the asset page; `black-1` hover, `black-2` on keyboard focus, `radius-md`, padding 8 (bleeding 8 each side so the text lines up with the column).
@@ -169,11 +169,11 @@ Asset names are addresses ("Industriestraße 12"); the type line says what the b
 
 ## AssetPicker
 
-A list for choosing assets from many, in the create workspace (New batch: Search and From files).
+A list for choosing assets from many, in the create workspace (New programme: Search and From files).
 
 ### Anatomy
 - **Box:** white, `border-dark`, `radius-md`. The list scrolls inside it, at most about 56vh (520).
-- **Header row:** the count in `s3` text-tertiary ("36 assets · 2 in the batch"), and the link Button at the right end: "Add all 36", or "Remove all" when every row is in. A `border-light` rule under it.
+- **Header row:** the count in `s3` text-tertiary ("36 assets · 2 in the programme"), and the link Button at the right end: "Add all 36", or "Remove all" when every row is in. A `border-light` rule under it.
 - **Row:** at least 56 high, a `border-light` rule between rows. Columns `16px | 1fr | auto`, gap 12, padding 10/16:
   - the square checkbox: 16, `border-dark`, `radius-sm`; checked `black-7` with a white 12px `check`;
   - the name in `h8` text-title, with the place under it in `p7` text-secondary (address, postcode and city);
@@ -188,7 +188,7 @@ A list for choosing assets from many, in the create workspace (New batch: Search
 A `p6` text-secondary line in the box that says what to do next: "No assets match “Leeds”. Add it manually if it isn't in CQuel yet."
 
 ### The consumer provides
-`items: [{id, name, place, type}]`, `selected` (ids), `onToggle(id)`, `onAll(on)`, `empty`; optional `noun` (['asset', 'assets']) and `inLabel` ("in the batch").
+`items: [{id, name, place, type}]`, `selected` (ids), `onToggle(id)`, `onAll(on)`, `empty`; optional `noun` (['asset', 'assets']) and `inLabel` ("in the programme").
 
 ---
 
@@ -205,7 +205,7 @@ The Fix assets and Edit asset data workspace on Ops screens: a full-screen view 
 ### Frame
 - Full screen: `role=dialog`, `aria-modal`, `inset: 0`, white. **No scrim, no radius.** It locks the page's scroll while open; Esc closes (with the unsaved-change check below).
 - **Top bar:** at least 64 high, padding 8/16, a `border-dark` rule under it.
-  - left: Close (IconButton `cross`), then the title in `h6` ("Fix 3 assets", "Edit asset data") over the subtitle in `p7` text-secondary ("Solar PV · Estimates");
+  - left: Close (IconButton `cross`), then the title in `h6` ("Fix 3 assets", "Edit asset data") over the subtitle in `p7` text-secondary ("Solar PV · Assessing");
   - right end: Done, `primary`, size large.
 - **Unsaved change:** closing with an edit open (Close, Esc) turns the top bar's right side into "You have an unsaved change. Close without saving it?" (`p6`) and two `secondary` buttons, "Keep editing" and "Close without saving". Pass `dirty` while an edit is open.
 
@@ -296,9 +296,9 @@ Where a page sits, above its title.
 ### Rules
 - `p6` text-secondary, a 14px chevron between items in text-tertiary. The last item is the current page in text-primary and isn't a link.
 - **Follow the levels:**
-  - Batch: "Overview › <batch>".
-  - Package: always "Overview › <batch> › <package>", wherever it was opened from.
-  - Asset: from a package, "Overview › <batch> › <package> › <asset>", with the Pager on the right of the same row. From the Assets list, "Assets › <asset>".
+  - Programme: "Overview › <programme>".
+  - Package: always "Overview › <programme> › <package>", wherever it was opened from.
+  - Asset: from a package, "Overview › <programme> › <package> › <asset>", with the Pager on the right of the same row. From the Assets list, "Assets › <asset>".
 - On detail pages the breadcrumb sits under the DetailBar. Back returns to where you came from; the breadcrumb shows where the page sits.
 
 ### The consumer provides
@@ -325,7 +325,7 @@ Buttons for actions and for the one way on from a page. Orange `primary` means t
 ### Icons
 - `icon` adds a 16px icon (14px on `small`), 8 from the label (6 on `small`). The padding on the icon side drops by 4 so the button stays balanced.
 - **Left** (default): actions — Download, Upload, Add, Edit, Remove.
-- **Right** (`iconPosition="right"`): only `chevron-right`, on a button that goes to another page ("Open package", "View batch", "See all"). Never type "›" in a label.
+- **Right** (`iconPosition="right"`): only `chevron-right`, on a button that goes to another page ("Open package", "View programme", "See all"). Never type "›" in a label.
 - One icon per button. Never on a `link` button. Never a chevron on an action.
 - Icon-only buttons are IconButton.
 
@@ -380,7 +380,7 @@ A 6px `brand-6` dot that marks something changed or new for the customer.
 - **On a row:** it means the package, asset or project changed in the last 7 days. It's centred on the first line, 16px to the left of the name, inside the row's 32px left padding. Nothing else on the row changes. Its accessible label is "Changed in the last 7 days".
 - **On a navigation tab or page tab:** something inside changed or is new, 6px after the label (see Tabs). Its accessible label is "New".
 - **The key** ("• Changed in the last 7 days", `p7` text-secondary, the dot 6 before the words) explains the dot once per page, only when the page has rows that can carry it. It sits in the **top right corner** of the page:
-  - detail pages (batch, package): on the breadcrumb row, right-aligned (PageHeader's `crumbAside`); the asset page has the Pager there and no key;
+  - detail pages (programme, package): on the breadcrumb row, right-aligned (PageHeader's `crumbAside`); the asset page has the Pager there and no key;
   - section pages (Assets, service lists): on the title row, right-aligned.
   Never under the facts, above a table, or inside a card.
 - It's derived from dates; there's no last-seen tracking.
@@ -465,7 +465,7 @@ A small pill that marks where something is (display) or chooses what a list show
 
 ## ChosenList
 
-What's in the thing being made, in the create workspace's side column ("Assets" in New batch).
+What's in the thing being made, in the create workspace's side column ("Assets" in New programme).
 
 ### Anatomy
 - **Title row:** the title in `h7` with the white count pill at the right end: the same pill as RequirementGroup (`border-dark`, `h9`, 24 high), "3 assets", "1 asset".
@@ -520,7 +520,7 @@ The job's stages on the supplier's delivery job page, in a Card "Delivery phases
 The slim top bar on detail pages: Back on the left, the account tools on the right. It replaces the app header and section nav there.
 
 ### Where it goes
-- **Detail pages:** batch, package and asset pages, and anything else you open from a list (ops batch pages too).
+- **Detail pages:** programme, package and asset pages, and anything else you open from a list (ops programme pages too).
 - **Section pages** (Overview, Assets, the five service lists, ops Portfolio and Workstreams) keep the app header with the customer logo and the section nav.
 
 ### Rules
@@ -528,7 +528,7 @@ The slim top bar on detail pages: Back on the left, the account tools on the rig
 - **Ops package and asset pages:** the AssistantButton (`inline`: 36 high, no shadow) sits first in the tools, before Questions.
 - **Back:** the `arrow-left` icon (16) and "Back" in `h8` text-primary, 6 apart. Hover underlines it; focus is the black focus ring.
 - **Where Back goes:** to the page the person came from (a list, a service page, the package). If they landed on the page directly (a link, a refresh), to the parent level in the breadcrumb.
-- **Right:** the same tools as the app header, in the same order: Questions, the Customer/Ops switch (prototype only), the avatar. On ops, no "Create batch" here.
+- **Right:** the same tools as the app header, in the same order: Questions, the Customer/Ops switch (prototype only), the avatar. On ops, no "Create programme" here.
 - **No** customer logo, account name, section nav or page actions in the bar. Page actions belong in the page.
 - Under it, the page starts with PageHeader: the breadcrumb says where the page sits and lets you jump up any level. Back means "return"; the breadcrumb means "where am I". Keep both.
 
@@ -550,7 +550,7 @@ Label-over-value facts inside a card: contract details, this asset's figures on 
 - Optional third line inside cards only: `detail`, in `p7` text-secondary, 2 below the value ("from the site check"). Never in page headers.
 - Facts sit in a row: each at least 160 wide, 40 between facts (measured from the end of the wider line), 16 between rows when they wrap. Short facts therefore start on a 200 rhythm, so facts line up from card to card and with the page header.
 - A fact with no value is left out; with none left, nothing renders.
-- Links (batch, package) are underlined.
+- Links (programme, package) are underlined.
 - In page headers, PageHeader draws the same row itself; don't put a DetailsGrid there.
 
 ### The consumer provides
@@ -588,7 +588,7 @@ A document opened inside the AssetWindow's Documents column, so Ops can read the
 
 ## DocumentList
 
-"Documents": the files on a package, batch or asset.
+"Documents": the files on a package, programme or asset.
 
 ### Rules
 - In a flush Card titled "Documents", with "See all" on the right. 5 rows at most.
@@ -638,7 +638,7 @@ A fact whose value switches what the page shows. Today only the asset's Package:
 - **Earlier:** packages the asset has left, and closed packages, under an "Earlier" label (`p7` text-tertiary) and a `border-light` line, in text-secondary. Their line uses the move wording ("Left 28 Aug · dropped", "Closed"); never a reason. Picking one opens it read-only.
 - **Keyboard:** listbox behaviour. Arrow keys move, Enter picks, Esc closes and returns focus to the value; a click outside closes it.
 - Screen-reader name: "Package: <name>. <i> of <n>. Change package".
-- Picking a package switches the facts that follow it (In package, Batch), the tab row and the PackageCard. History and Documents stay for the whole asset.
+- Picking a package switches the facts that follow it (In package, Programme), the tab row and the PackageCard. History and Documents stay for the whole asset.
 
 ### The consumer provides
 `options: [{id, name, line, earlier}]`, `value`, `onChange(id)`, `label`.
@@ -667,9 +667,9 @@ Projects in delivery (`projects-in-delivery`) · To invoice, next 90 days (`pric
 The row of search and filters above a list.
 
 ### Anatomy
-- Order, left to right: SearchField, then FilterSelects in a fixed order (Batch, Service, Solution, any service-specific filter).
+- Order, left to right: SearchField, then FilterSelects in a fixed order (Programme, Service, Solution, any service-specific filter).
 - Responsibility: on customer screens a YourActionOnly checkbox after the selects; on ops screens a Responsibility FilterSelect, last.
-- On Assets, solution is FilterChips above the bar instead of a select, so the bar is Search · Batch · Service.
+- On Assets, solution is FilterChips above the bar instead of a select, so the bar is Search · Programme · Service.
 - Then the "Clear filters" link, and on the far right the aside, e.g. the ChangedDot key "Changed in the last 7 days".
 - One grid that spans the content width: search 1.5fr, each select 1fr, then an auto column for Your action only and one for Clear filters. 16 between fields, aligned to the bottom so the labels sit on one line. Every control is 40 tall.
 - The key ("Changed in the last 7 days") sits on its own line, right-aligned, 12 under the row and 8 above the table.
@@ -693,7 +693,7 @@ The row of search and filters above a list.
 A row of pill chips with counts that filters a list by one value at a time; on Assets it filters by solution.
 
 ### Rules
-- **Placement:** between the page header and the FilterBar, 12 above the filters. The chips replace that filter's select, so the FilterBar on Assets is Search · Batch · Service.
+- **Placement:** between the page header and the FilterBar, 12 above the filters. The chips replace that filter's select, so the FilterBar on Assets is Search · Programme · Service.
 - **Chips:** "All <n>" first, then one chip per value present, by count high to low, then A–Z. Hide a chip whose count is 0 unless it's selected.
 - **Counts:** the rows that chip would show with the other filters applied, so counts stay honest while filtering. An asset with two solutions counts once in each.
 - **Style:** 32 high, 12 side padding, `radius-full`, `p6`. Unselected: white, `border-dark`, count in text-tertiary. Selected: `black-7` fill, label `h8` and count in white. FilterChips renders filter Chips (see Chip).
@@ -709,7 +709,7 @@ A row of pill chips with counts that filters a list by one value at a time; on A
 
 ## FilterSelect
 
-A labelled dropdown that filters a list (Batch, Service, Solution, Responsibility).
+A labelled dropdown that filters a list (Programme, Service, Solution, Responsibility).
 
 ### Anatomy
 - Label above in `h9` text-title, 4 above the control.
@@ -717,7 +717,7 @@ A labelled dropdown that filters a list (Batch, Service, Solution, Responsibilit
 - In a FilterBar it fills its grid column, so the row spans the same width as the table below.
 
 ### Values
-- The first option is the "all" value, named after the field ("All batches", "All services", "All solutions"; "All" for Responsibility).
+- The first option is the "all" value, named after the field ("All programmes", "All services", "All solutions"; "All" for Responsibility).
 - Options are sentence case and in a stable order. Responsibility reads Your action / CQuel's action / Suppliers' action / Done.
 
 ### States
@@ -937,7 +937,7 @@ A right-side panel with an item's details. First use (26 Nov 2026): **the suppli
 
 ## InlineForm
 
-A small form that adds an item to a list, inside a page or workspace (New batch: Add manually).
+A small form that adds an item to a list, inside a page or workspace (New programme: Add manually).
 
 ### Anatomy
 - The form sits in a white box: `border-dark`, `radius-md`, padding 16, 16 between parts.
@@ -945,7 +945,7 @@ A small form that adds an item to a list, inside a page or workspace (New batch:
 - Fields in two columns (one on narrow screens); wrap a field in `cq-iform__wide` to span both (Name).
 - **Footer:** a `border-light` rule above it, the action at the right end (`secondary`, `plus` icon: "Add asset"). Left of the action:
   - while the action is disabled, what's needed: "Name and city are needed" (`p7` text-tertiary);
-  - after adding, the confirmation with a 16px `check` icon: "Hotel Bull Ring is in the batch" (`p7` text-secondary, `role="status"`). It clears as soon as Ops type again.
+  - after adding, the confirmation with a 16px `check` icon: "Hotel Bull Ring is in the programme" (`p7` text-secondary, `role="status"`). It clears as soon as Ops type again.
 - Enter in a field submits.
 
 ### The consumer provides
@@ -1083,7 +1083,7 @@ The "Needs your decision" card on the customer Overview: the three newest packag
 - **Placement:** a flush Card under "Find an asset" (or under the title when search is hidden), above the Services bar.
 - **Header:** "Needs your decision", with "<n> packages" in text-tertiary on the right.
 - **Columns:** PACKAGE · NEXT STEP · pill · chevron.
-  - Package: the name in `h8` text-title, then "<batch> · <n> assets" in `p7` text-tertiary. The ChangedDot sits in the 32 left padding.
+  - Package: the name in `h8` text-title, then "<programme> · <n> assets" in `p7` text-tertiary. The ChangedDot sits in the 32 left padding.
   - Next step: the main part in `h8`, the detail under it in `p7` text-secondary ("Choose a supplier" / "results sent 13 Oct"). No detail, no second line.
   - The "Your action" pill, then the chevron. The whole row links to the package.
 - **Rows:** newest change first, then A–Z. Three at most, and no expand in the card.
@@ -1276,7 +1276,7 @@ On the asset page's Overview tab: the selected package at this asset. Where this
 
 ### Rules
 - White, 1px `border-dark`, `radius-lg`, padding 16/20/20. 16 under the tab row.
-- **Head row:** the package's services as big display Chips (32px, 8 apart): every service it went through, done ones as done chips and the current one as the now chip ("Estimates ✓ · • Tender"). Never only the current one. **Display only: chips never switch anything**; the tabs do.
+- **Head row:** the package's services as big display Chips (32px, 8 apart): every service it went through, done ones as done chips and the current one as the now chip ("Assessing ✓ · • Tendering"). Never only the current one. **Display only: chips never switch anything**; the tabs do.
 - **Right, vertically centred:** ServiceIcon at 72 (inline), 12 gap, "This asset is in" in `p7` text-tertiary over the service in `h4`, then the large `strong` Button "Open package" with the chevron on the right. Its screen-reader name is "Open <package> package".
 - No "Package" label and no package name in the card: the header names the package.
 - **Panel:** a `bg-container-grey` box 16 under the chips, `radius-md`, padding 12/16/16, titled "<Service> at this asset" in `h8`, with an aside in `p7` text-tertiary (the date, or "Voltreny · contract €26k" on Delivery). It holds that service's **steps for this asset**:
@@ -1323,7 +1323,7 @@ The pilot's packages as tiles inside the Card "Packages" (right meta "<n> packag
 
 ## PageHeader
 
-One header for the batch, package and asset pages: breadcrumb, type label, title, facts, and one thing on the right. The component owns the spacing, so the three pages can't drift.
+One header for the programme, package and asset pages: breadcrumb, type label, title, facts, and one thing on the right. The component owns the spacing, so the three pages can't drift.
 
 ### Order and spacing (fixed by the component)
 | From | To | Gap |
@@ -1334,19 +1334,19 @@ One header for the batch, package and asset pages: breadcrumb, type label, title
 | Header | Whatever comes next (tabs, strips, service cards) | 24 |
 
 ### Rules
-- **Type label:** TypeLabel for `kind` 'batch', 'package' or 'asset'. Its "i" never makes the row taller.
+- **Type label:** TypeLabel for `kind` 'programme', 'package' or 'asset'. Its "i" never makes the row taller.
 - **Facts row:** each fact is a label in `p7` text-tertiary, 2 above a value in `p6` text-primary. Each fact is at least 160 wide; 40 between facts (from the end of the wider line), 16 between rows when they wrap. The same rule as DetailsGrid, so facts line up on every page. Two lines only: no source line. A fact with no value is left out; with no facts, the row is left out.
 - **Facts per page:**
-  - Batch: Goal · Solution · Assets · Packages · Target (only when set, "Dec 2027", never shown as late).
-  - Package: Batch · Solution · Assets · Supplier (once chosen).
-  - Asset: Package · In package · Batch · City · Use (the building type, "Retail unit"; added 26 Nov), on one row. Package is a FactSelect when the asset has more than one package (or earlier ones); the other facts follow the selected package. In package uses the move wording (see the README's Moves): "Since 1 Sep", "Joined 4 Nov", "On hold since 2 Oct", "Left 28 Aug · dropped". No Solution (the batch has one) and no Buildings (an asset is always 1).
+  - Programme: Goal · Solution · Assets · Packages · Target (only when set, "Dec 2027", never shown as late).
+  - Package: Programme · Solution · Assets · Supplier (once chosen).
+  - Asset: Package · In package · Programme · City · Use (the building type, "Retail unit"; added 26 Nov), on one row. Package is a FactSelect when the asset has more than one package (or earlier ones); the other facts follow the selected package. In package uses the move wording (see the README's Moves): "Since 1 Sep", "Joined 4 Nov", "On hold since 2 Oct", "Left 28 Aug · dropped". No Solution (the programme has one) and no Buildings (an asset is always 1).
 - **Aside:** on the right, top-aligned with the type label, 32 from the left block, which takes the remaining width.
   - Package: StatusCard.
   - Asset: the site photo, 260×164, `radius-lg`, cropped to fill, only when we hold one. No placeholder.
-  - Batch: none.
-- No meta line, no "city · batch" line, no "See info", no details grid.
+  - Programme: none.
+- No meta line, no "city · programme" line, no "See info", no details grid.
 - Pages with the section nav (Overview, Assets, service lists) use the same component without `kind` and `facts`: breadcrumb (if any) and title.
-- Detail pages (batch, package, asset) sit under a DetailBar, not the section nav.
+- Detail pages (programme, package, asset) sit under a DetailBar, not the section nav.
 
 ### The consumer provides
 `crumbs`, `crumbAside` (the Pager), `kind`, `title`, `facts: [{label, value} | {label, select: {options, value, onChange}}]`, `aside`.
@@ -1358,7 +1358,7 @@ One header for the batch, package and asset pages: breadcrumb, type label, title
 Previous and next between the assets of one package, on the breadcrumb row of an asset page.
 
 ### Rules
-- **When:** only when the asset page was opened from a package. From the Assets list, search, a batch or a service there's no pager. With one asset in the package there's none either.
+- **When:** only when the asset page was opened from a package. From the Assets list, search, a programme or a service there's no pager. With one asset in the package there's none either.
 - **Order:** the order of the package page's Assets card. It doesn't wrap around.
 - **Placement:** the breadcrumb row, aligned right, in `p6`: "‹ <previous asset>   2 of 6 in this package   <next asset> ›".
 - Previous and next are links in text-primary that keep the package context, so the breadcrumb and the pager stay. Long names truncate at 200.
@@ -1420,11 +1420,11 @@ Delivery phases, Start → Complete, as display Chips on a track, each date with
 
 ## PilotRail
 
-The left column of the Pilot dashboard: the batch, at the page edge. The same family as the supplier TenderRail. (26 Nov 2026, after Philippa's test.)
+The left column of the Pilot dashboard: the programme, at the page edge. The same family as the supplier TenderRail. (26 Nov 2026, after Philippa's test.)
 
 ### Anatomy
 - 360 wide, white, a `border-dark` line on the right only. The white runs to the window's left edge. No radius, no box.
-- **Header band:** `status-info-bg` with a `status-info-border` line under it, padding 24/32/20. `s3` "BATCH" with the TypeLabel "i", the batch name in `h6`, then `p7` text-secondary "<city> · <n> assets · <n> in a package" (the last part only when not all assets are in a package). No 3D icon.
+- **Header band:** `status-info-bg` with a `status-info-border` line under it, padding 24/32/20. `s3` "PROGRAMME" with the TypeLabel "i", the programme name in `h6`, then `p7` text-secondary "<city> · <n> assets · <n> in a package" (the last part only when not all assets are in a package). No 3D icon.
 - **Body,** padding 20/32/24, 24 between blocks:
   1. Goal: `s3` label, `p6` text.
   2. Facts rows (SpecList `facts`: label `p6` text-secondary left, value `h8` right, `border-light` between): Solution · Packages · Plan proposed.
@@ -1447,13 +1447,13 @@ White, `border-dark`, `radius-lg`, padding 20/24, 20 between parts. The text on 
 - A 4px `brand-6` top bar.
 - Top row: ResponsibilityPill "Your action", then `s3` "PROPOSED 13 OCT".
 - Title `h6`: "Agree the plan for <included packages>" ("Agree the plan for Roof + Solar PV").
-- One `p6` text-secondary line with the cost and the next decision: "Estimates cost €48,500. After the business case, you decide whether to go on."
+- One `p6` text-secondary line with the cost and the next decision: "Assessing costs €48,500. After the business case, you decide whether to go on."
 - Right: `primary` large "Agree plan"; under it `p6` "Not sure? Ask a question" (link `h8`).
 
 ### Agreed (nothing waits on the customer here)
 - No top bar, no pill. `s3` "AGREED 19 OCT".
-- Title `h6`: "Estimates under way for <packages>". Line: "We'll send you the business case. Then you decide whether to go on."
-- Right: `strong` large "Open Estimates ›" (to the package). Dark means go there; the orange moves to "What we need from you".
+- Title `h6`: "Assessing under way for <packages>". Line: "We'll send you the business case. Then you decide whether to go on."
+- Right: `strong` large "Open Assessing ›" (to the package). Dark means go there; the orange moves to "What we need from you".
 
 ### Rules
 - The Overview normally has no `primary`. Exception for the pilot: agreeing the plan is the customer's first and only action, so the PlanCard carries it.
@@ -1584,7 +1584,7 @@ A 16px round choice; checked is a 5px `black-7` ring. (24 Nov 2026: matches `ui.
 One check on one asset, as a checklist row: "Usable roof area", "Consumption data". Used in the AssetWindow under RequirementGroup sections.
 
 ### Checks
-Each service has a list of checks per solution. A **Required** check blocks the asset's next step; a **Recommended** one helps but never blocks. Estimates · Solar PV: Required are address and usable roof area; Recommended are consumption data, site or floor plans, roof drawings and roof covering. An asset is blocked while any required item isn't Done.
+Each service has a list of checks per solution. A **Required** check blocks the asset's next step; a **Recommended** one helps but never blocks. Assessing · Solar PV: Required are address and usable roof area; Recommended are consumption data, site or floor plans, roof drawings and roof covering. An asset is blocked while any required item isn't Done.
 
 ### Anatomy
 - A grid: the 20px mark, 16 gap, the text, and the actions at the right end. 16 above and below, a `border-light` rule under each row.
@@ -1663,7 +1663,7 @@ Marks a package or project that needs the customer: "Your action". On customer s
 The pilot route: what happens, in order. CQuel's services and the customer's decisions between them. Services and decisions are different kinds of mark, so they are never the same chip. (26 Nov 2026, option A.)
 
 ### Anatomy
-- **Columns:** You agree the plan · Estimates · You decide: go on or stop · Planning · Tender · Delivery (skipped services left out). All columns equal width; one 2px `border-dark` line from the first centre to the last.
+- **Columns:** You agree the plan · Assessing · You decide: go on or stop · Scoping · Tendering · Contracting · Delivery (skipped services left out). All columns equal width; one 2px `border-dark` line from the first centre to the last.
 - **Services:** display Chips. `next` (dashed) until under way; the service under way is `now`.
 - **Decisions (gates):** StageList dots on the line. Current: 12px `brand-6` with a 3px `bg-accent` ring. Later: 12px white with a 2px `black-4` border. Done: the done chip's tick (RoundTick 14).
 - **Labels:** one line under every mark, all `p7` text-secondary: for a service what it does ("Cost and payback from your data"), for a gate what the customer does. Only the current gate is `h9` text-primary. Never a bigger label for a gate than for a service.
@@ -1760,10 +1760,10 @@ Above a Table while rows are selected: the count, Clear and one bulk action.
 
 ## ServiceCards
 
-Service filter cards on a batch page: they choose which assets the list below shows.
+Service filter cards on a programme page: they choose which assets the list below shows.
 
 ### Rules
-- **Cards:** "All" first with the batch's asset count, then one card per service that has assets in the batch now, in service order. No card for a service with 0.
+- **Cards:** "All" first with the programme's asset count, then one card per service that has assets in the programme now, in service order. No card for a service with 0.
 - **Content:** the service name in `h8`, the asset count in `h4` with tabular figures, and optionally "+<n> done" in `p7` text-tertiary when assets passed through that service. Nothing else.
 - **Shape:** `radius-md`, 12/16 padding, equal columns 8 apart.
 - **States:**
@@ -1774,8 +1774,8 @@ Service filter cards on a batch page: they choose which assets the list below sh
 - Borders never turn dark. Never fill a card with orange or black.
 - **Behaviour:** single select. Each card writes `?service=<id>`; "All" clears it. The Assets table below shows assets with a project in that service.
 
-### On the batch page
-- The batch page has two tabs under its header: "Assets (<n>)" and "Packages (<n>)". Recent activity sits under the tabs, on both.
+### On the programme page
+- The programme page has two tabs under its header: "Assets (<n>)" and "Packages (<n>)". Recent activity sits under the tabs, on both.
 - ServiceCards count **assets**, sit on the Assets tab only, and filter only that tab's table.
 - "Dropped" and "Moved out" cards appear only when there are any, after the services, with label and count in text-tertiary.
 - On the Packages tab, closed packages fold into one "<n> closed" row at the end.
@@ -1791,7 +1791,7 @@ Service filter cards on a batch page: they choose which assets the list below sh
 The 3D illustration for a service, and (since 26 Nov) a few supplier figures. It shows where a package or asset is, or what a supplier figure counts; nothing else.
 
 ### Rules
-- **Service icons:** `indicative` (Estimates), `scope` (Planning), `tender`, `pricing`, `delivery`. **Supplier figures (26 Nov):** `cash` (the piggy bank), `projects-in-delivery`, `invoices-ready`.
+- **Service icons** (11 Dec: the backend's service ids): `assessing`, `scoping`, `tendering`, `contracting`, `delivery`. The old ids still work (`indicative`, `scope`, `tender`, `pricing`). Contracting uses the old Pricing illustration for now; it needs its own. **Supplier figures (26 Nov):** `cash` (the piggy bank), `projects-in-delivery`, `invoices-ready`.
 - Files are 234×234 PNG (2× their largest use), about 30–55 KB, transparent. The Overview uses trimmed copies (`trimmed`, asset group "Overview"; `public/icons/overview/` in the prototype) of `cash`, `projects-in-delivery`, `invoices-ready`, `pricing` and `tender`, scaled to the same visual area so tall and flat icons read as one size.
 - An `<img>` with `alt=""` and `aria-hidden`: the name always sits next to it in text.
 - `object-fit: contain`, `filter: drop-shadow(0 10px 14px rgba(30,40,50,.12))`; `flat` drops the shadow (on a tinted card, in a circle).
@@ -1915,10 +1915,10 @@ On the package page, in PageHeader's aside: which service the package is in, and
 
 | Service | Button |
 |---|---|
-| Estimates | See estimates |
-| Planning | See surveys |
-| Tender | See offers |
-| Pricing | See prices |
+| Assessing | See estimates |
+| Scoping | See scope |
+| Tendering | See offers |
+| Contracting | See contract |
 | Delivery | See delivery |
 
 - **Ops, assets to fix** (`fix`): a third line in `p7` text-secondary, "3 assets need fixing first", and the button becomes "Fix 3 assets" (large `strong`, `chevron-right`). It opens the AssetWindow at the first blocked asset. With no blocked assets, the card is the customer one.
@@ -1940,7 +1940,7 @@ A package's or an asset's steps within one service, as display Chips on a track.
 - **Done step:** `lead: 'done'`.
 - **Step with work under way:** `lead: 'now'` with the count in the label ("Info requested · 3"). Several steps can be "now" at once. Under it, one `p7` text-secondary line with when it started ("asked 16 Oct", "started 14 Oct") when we hold the date.
 - **Later step:** `lead: 'next'`.
-- **Delivery:** assets that haven't started sit on a plain Start chip with "3 awaiting start" under it; Complete with assets is a done chip with its count ("Complete · 2") and "last 7 Oct" under it.
+- **Delivery:** assets that haven't started sit on a plain Setup chip with "3 awaiting start" under it; Complete with assets is a done chip with its count ("Complete · 2") and "last 7 Oct" under it.
 - **On a package Overview:** no descriptions, no needs panels and no buttons.
 
 ### Step lists
@@ -1948,15 +1948,22 @@ The product uses one list per service (from `lib/concept/model.ts`):
 
 | Service | Steps |
 |---|---|
-| Estimates | Data collected · Estimate · Presented · Decision |
-| Planning | Gap found · Info requested · Survey booked · Survey done · Scope agreed |
-| Tender | Brief ready · Shortlisted · Invited · Responses in · Results · Supplier chosen |
-| Pricing | Supplier set · Price requested · Price received · Analysed · Decision · Contracting |
-| Delivery | Start · Design & survey · Installation · Commissioning · Handover · Complete (PhaseStepper) |
+| Assessing | Collecting inputs · Estimating · Issued |
+| Scoping | Finding gaps · Info requested · Checking info · Scope agreed |
+| Tendering | Preparation · Live · Analysis · Supplier chosen |
+| Contracting | Introductions · … (the rest to confirm) |
+| Delivery | Setup · Design & survey · Installation · Commissioning · Handover · Complete (PhaseStepper) |
+
+The new services and steps went live on backend staging on 11 Dec 2026 (old → new: Estimates → Assessing, Planning → Scoping, Tender → Tendering, Pricing → Contracting). Notes:
+- **Assessing:** "Presented" and "Decision" are one step, Issued. The customer's go-on-or-stop decision sits between services (RouteGates), not in the steps.
+- **Scoping:** surveys are activities now, not steps (Survey booked and Survey done are gone). Building the brief is part of Scoping.
+- **Tendering:** Preparation covers setting up and shortlisting; Live is while suppliers price; Analysis covers responses and results.
+- **Contracting:** after a supplier is chosen; it starts with Introductions. A firm price from one supplier (old Pricing) is Tendering with one supplier.
+- **Delivery:** Setup is the first step (was Start, and the backend's old "Contracting" step).
 
 ### For one asset
 - **States:** steps before the current one are done, the current one is now, the rest are next. When the asset has finished the service, every step is done.
-- **The line under a step** comes only from data we hold: the estimate ("€80–95k"), the presented date, a decision ("No · 28 Aug"), the open gap, the survey date. Otherwise it's blank. Never write a line the data can't back.
+- **The line under a step** comes only from data we hold: the estimate ("€80–95k"), the presented date, a decision ("No · 28 Aug"), the open gap. Otherwise it's blank. Never write a line the data can't back.
 - No counts for one asset.
 
 ### The consumer provides
@@ -2022,7 +2029,7 @@ Package, asset and project lists: a group header, column labels and light rows.
   - Everything else is `p6`. Second columns and second lines are text-secondary.
   - Numbers are right-aligned in tabular figures.
 - **ChangedDot:** sits in the 32 left padding. Rows with a dot sort first, then oldest change first.
-- **Row action:** the whole row is clickable (`href`) and ends in a chevron column (`type: 'chevron'`). The link is the name in the first column, stretched over the row, so a screen reader reads a table of rows and cells, and the row reads as one link only once. Never put another link in a row (no linked batch names). On the batch Assets table, the PACKAGE column is plain text; the package is reached from the asset page. There are no View buttons and no action buttons in rows on customer screens; a pending step reads as text ("Waiting for your decision", "Date to confirm").
+- **Row action:** the whole row is clickable (`href`) and ends in a chevron column (`type: 'chevron'`). The link is the name in the first column, stretched over the row, so a screen reader reads a table of rows and cells, and the row reads as one link only once. Never put another link in a row (no linked programme names). On the programme Assets table, the PACKAGE column is plain text; the package is reached from the asset page. There are no View buttons and no action buttons in rows on customer screens; a pending step reads as text ("Waiting for your decision", "Date to confirm").
 - **Next step:** a "main — detail" pair whose detail ends with a date ("Choose a supplier" / "results sent 13 Oct"). No "waiting N days".
 - **Responsibility column:** the `owner` column shows only "Your action" on customer screens.
 - **Card:** put the table in a `flush` Card.
@@ -2266,18 +2273,18 @@ Momentum: how many services have started and finished over time, as two cumulati
 Says what kind of thing a page is, above its title, with a definition one hover away.
 
 ### Rules
-- "BATCH", "PACKAGE" or "ASSET" in `h9` text-tertiary, 0.06em tracking, then an `info` icon button (tertiary, small, 14px icon), 8 apart.
+- "PROGRAMME", "PACKAGE" or "ASSET" in `h9` text-tertiary, 0.06em tracking, then an `info` icon button (tertiary, small, 14px icon), 8 apart.
 - **The row is 20 high.** The 24px button overhangs by 2 above and below; it must never make the row taller.
 - Hover or keyboard focus shows the definition in a Tooltip, `definition` variant.
-- The button's accessible name: "What is a batch?" / "What is a package?" / "What is an asset?".
+- The button's accessible name: "What is a programme?" / "What is a package?" / "What is an asset?".
 - **Definitions:**
-  - Batch: "Assets grouped around one goal. A batch can hold several packages."
+  - Programme: "Assets grouped around one goal. A programme can hold several packages."
   - Package: "Assets that go through the services together. One service at a time."
   - Asset: "A building or site you own."
 - Only in PageHeader.
 
 ### The consumer provides
-`kind`: 'batch' | 'package' | 'asset'.
+`kind`: 'programme' | 'package' | 'asset'.
 
 ---
 
@@ -2295,8 +2302,8 @@ The drop row: where documents come in.
 - Dropping anywhere on the row uploads. Files can also come in through an item's own upload, Upload documents on the asset page, or the assistant.
 - **The file list** isn't part of UploadRow any more: list files with DocumentList (it takes `state: 'reading' | 'unknown'`). UploadRow's `files` is retired.
 
-### Wording variant: New batch (12 Nov 2026)
-- In the New batch workspace (From files) the row reads "Drop a site list or plans here" / "We find the assets in them. You check before they're added." The button is "Upload files" (`secondary`, `upload` icon).
+### Wording variant: New programme (12 Nov 2026)
+- In the New programme workspace (From files) the row reads "Drop a site list or plans here" / "We find the assets in them. You check before they're added." The button is "Upload files" (`secondary`, `upload` icon).
 - The layout doesn't change: grey `black-2` surface, dashed `black-3` border, the 36px white icon box.
 
 ### Wording variant: the supplier's offer (24 Nov 2026)
@@ -2339,15 +2346,15 @@ Inside a multi-building asset the word for one property isn't agreed; Hamm uses 
 
 ## Workspace
 
-The full-screen workspace: one pattern, two layouts. Use it for a job that needs the whole screen and ends in one action (fix assets, create a batch), never for a short task (that's a Modal).
+The full-screen workspace: one pattern, two layouts. Use it for a job that needs the whole screen and ends in one action (fix assets, create a programme), never for a short task (that's a Modal).
 
 ### Frame (both layouts)
 - `role=dialog`, `aria-modal`, `inset: 0`, white. No scrim, no radius. It locks the page's scroll while open; Esc closes, with the close check below.
 - **Top bar:** at least 64 high, padding 8/16, a `border-dark` rule under it. In this order:
   - Close (IconButton `cross`);
   - the title in `h6`, the subtitle in `p7` text-secondary under it;
-  - the main action at the right end, `primary`, size large ("Done", "Create batch", "Save assets").
-- **Missing hint:** while the action is disabled, a hint sits just before it: the 16px `info` icon and a `p7` text-secondary line saying what's missing, one thing at a time ("Add at least one asset", then "Give the batch a name").
+  - the main action at the right end, `primary`, size large ("Done", "Create programme", "Save assets").
+- **Missing hint:** while the action is disabled, a hint sits just before it: the 16px `info` icon and a `p7` text-secondary line saying what's missing, one thing at a time ("Add at least one asset", then "Give the programme a name").
 - **Close check:** closing with unsaved input turns the right side into a question (`p6`) with two `secondary` buttons: "Keep editing", then the close action ("Close without saving", "Close without creating").
 - **Below 640:** the close check wraps to its own row under the title (question, then the buttons at the right end), and the missing hint hides.
 
@@ -2355,21 +2362,21 @@ The full-screen workspace: one pattern, two layouts. Use it for a job that needs
 Side list | content | Documents. This is the AssetWindow; see its README.
 
 ### Layout 2: create
-For creating something from a set of items: New batch now, later a package.
+For creating something from a set of items: New programme now, later a package.
 - **Content:** fluid, at most 880 wide, aligned to the left edge of the column (not centred), padding 24/32. It holds the ways to find items (Tabs: Search, From files, Add manually) with the AssetPicker, the UploadRow and the InlineForm.
 - **Side column:** 380 wide, `black-1`, a `border-dark` rule on its left, padding 20, 20 between blocks. It holds the thing being made: first its fields (Name, Goal), then what's in it (ChosenList), then a `p7` line on what comes next.
 - Content and side column scroll on their own.
 - **Below 1024:** one column. The side column moves under the content (a `border-dark` rule above it) and the body scrolls as one.
 
-### New batch
-- Title "New batch", subtitle "<customer> · only Ops sees it until you share the plan". Action "Create batch"; hint "Add at least one asset", then "Give the batch a name".
+### New programme
+- Title "New programme", subtitle "<customer> · only Ops sees it until you share the plan". Action "Create programme"; hint "Add at least one asset", then "Give the programme a name".
 - Content: "Find assets" (`h7`) and a `p6` line, then Tabs Search · From files · Add manually.
-- Side column: "This batch" (`h7`), Name, Goal (optional, "In the customer's words. It shows at the top of the batch."), the ChosenList "Assets", then "Next, on the batch page: add packages. Each runs services for one solution on some of these assets."
-- Close check: "Close without creating the batch?" / "Keep editing" / "Close without creating".
-- Editing a batch's assets uses the same workspace without the fields: title "Assets in <batch>", action "Save assets", close "Close without saving".
+- Side column: "This programme" (`h7`), Name, Goal (optional, "In the customer's words. It shows at the top of the programme."), the ChosenList "Assets", then "Next, on the programme page: add packages. Each runs services for one solution on some of these assets."
+- Close check: "Close without creating the programme?" / "Keep editing" / "Close without creating".
+- Editing a programme's assets uses the same workspace without the fields: title "Assets in <programme>", action "Save assets", close "Close without saving".
 
 ### Retired
-- The two-step Stepper for creating a batch (Assets → Goal). Creating happens on one screen. Use a stepper only where the order matters and earlier choices change later steps.
+- The two-step Stepper for creating a programme (Assets → Goal). Creating happens on one screen. Use a stepper only where the order matters and earlier choices change later steps.
 - The page footer bar with Continue / Back on creation flows. The action lives in the top bar.
 
 ### The consumer provides

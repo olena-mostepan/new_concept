@@ -1,4 +1,4 @@
-<!-- Exported from the CQuel design system artifact (version 67, 26 Nov 2026).
+<!-- Exported from the CQuel design system artifact (version 69, 11 Dec 2026).
 Source of truth: https://claude.ai/artifact/5TNiRyXkn3UDAK9GfsWRgZ — re-export after design-system changes; don't edit by hand.
 In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
 
@@ -16,7 +16,7 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
   - the ChangedDot (changed in 7 days);
   - the tab dot: the current service on the package and asset pages, or something new in a tab elsewhere;
   - the active tab underline;
-  - the selected service filter card on a batch page (4px top bar);
+  - the selected service filter card on a programme page (4px top bar);
   - the `now` display Chip: the step, phase or service where work is under way (light accent, darker border, orange dot);
   - the History dot of an event that still waits on the customer.
 - **On Ops data screens:** the 6px dot on a blocked asset (its row in the Assets table and under "To fix" in the AssetWindow); the light accent on the Blocking group's pill while it has open items ("1 open") and on the SelectionBar ("2 selected" in `accent-hover`). StateMarks, the assistant mark and the UPDATED highlight are ink and grey. Found values are light yellow (`bg-warning`): waiting for Ops.
@@ -24,21 +24,21 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
 - **The one black pill** is the selected filter Chip. Tag `strong` stays retired.
 - **Dark means go there; orange means do this.** The `strong` Button (`black-7` fill) is the one way on from a page; the `primary` Button is the one action that moves the work on.
 - At most one `primary` Button per screen or panel.
-- **Orientation pages** (Overview, assets, batches, services, an asset page, a package Overview) carry no action buttons in rows; rows are links that end in a chevron. They have no `primary` Button: at most one `strong` Button takes its place ("Open EV charging · Voltreny package ›"). Exception: the Pilot dashboard's PlanCard carries `primary` "Agree plan" (the customer's first and only action; 26 Nov).
+- **Orientation pages** (Overview, assets, programmes, services, an asset page, a package Overview) carry no action buttons in rows; rows are links that end in a chevron. They have no `primary` Button: at most one `strong` Button takes its place ("Open EV charging · Voltreny package ›"). Exception: the Pilot dashboard's PlanCard carries `primary` "Agree plan" (the customer's first and only action; 26 Nov).
 - Status colours (`status-*`) are for state, never for who something is with, and never a solid fill.
 
 ## Content fundamentals
 
-- **Sentence case** everywhere: buttons, pills, headings ("View batch", "Suppliers' action", "Needs your decision"). Capitals only for `s3` column labels.
+- **Sentence case** everywhere: buttons, pills, headings ("View programme", "Suppliers' action", "Needs your decision"). Capitals only for `s3` column labels.
 - **British English**, € or £ in the account's currency, dates as "13 Oct", no weekdays.
-- **Services are the customer's language.** Headlines count projects in services and batches ("137 projects in progress across 2 batches"). A package goes through its own services, as phases; a service it finished is "passed through", and only a package with every service done is "completed".
+- **Services are the customer's language.** Headlines count projects in services and programmes ("137 projects in progress across 2 programmes"). A package goes through its own services, as phases; a service it finished is "passed through", and only a package with every service done is "completed".
 - **Words on customer screens:**
   - **asset**: a building or site in the portfolio ("Find an asset", "Assets › Kervelstraat 14", "36 assets"). Never "building" in the UI.
-  - **package**: a group of projects bought and delivered together, what the code calls a workstream ("Open EV charging · Voltreny package", "Your action: 3 packages"). Never "workstream" in the UI.
+  - **package**: a group of projects bought and delivered together, the backend's name too since 11 Dec ("Open EV charging · Voltreny package", "Your action: 3 packages"). Never "workstream" in the UI.
   - **project**: one asset × one solution.
-  - **batch**: unchanged for now. "Programme" may replace it later.
-  - **Services**, in route order: Estimates, Planning, Tender, Pricing, Delivery. A service a project skips is "Not required".
-- **Ops screens say package and asset too** (10 Nov): the Ops package page, the Ops asset page, the Fix assets and Edit asset data windows, and every data screen use **package** and **asset**, the same as the customer screens. The old ops words (**property**, **workstream**) stay only where an existing Ops tool still shows them (the ops nav, "Choose properties", "Add workstream"), until that tool is reworked.
+  - **programme** (11 Dec 2026, was "batch"): assets grouped around one goal; it holds one or more packages ("View programme", "137 projects in progress across 2 programmes"). German: "Programme" too, as "Asset" stays "Asset". The old Ops "Programmes" and "Programme batches" are now "Legacy programme" and "Legacy programme batch" in Django, read-only; they never show in the UI.
+  - **Services**, in route order (11 Dec 2026, the backend's names): **Assessing › Scoping › Tendering › Contracting › Delivery**. The route is one line: Contracting always comes after a supplier is chosen. A service a project skips is "Not required" (a package whose supplier is already selected goes straight to Contracting and shows Tendering as not required). Pricing is gone: a firm price from one supplier is Tendering with one supplier, a quick price is Assessing. Surveys are activities now, not steps. Steps per service: see Steps. Still to confirm: Contracting's steps after Introductions, the German service names, and a 3D illustration for Contracting (it borrows Pricing's).
+- **Ops screens say package and asset too** (10 Nov): the Ops package page, the Ops asset page, the Fix assets and Edit asset data windows, and every data screen use **package** and **asset**, the same as the customer screens. The old ops words (**property**, **workstream**) stay only where an existing Ops tool still shows them, until that tool moves to the backend's new names (11 Dec 2026: Property → Asset, Workstream → Package, Portfolio batch → Programme).
 - **Ops data words** are fixed. Use them exactly:
   - **Required**: a check that blocks the asset's next step. **Recommended**: a check that helps but never blocks.
   - **Blocking the next step** and **Recommended, missing**: the two group headers, with a count ("Blocking the next step · 1").
@@ -51,7 +51,7 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
 - **Missing information is taken care of, not broken.** Say who is getting it ("CQuel's action · asked 16 Oct"), not "Missing".
 - No emoji and no exclamation marks.
 - **Search finds assets:** the placeholder is "Address or city" on Assets and on every service page.
-- **Every control has a visible label.** Search fields, dropdowns and inputs carry a label above them (FormField, SearchField, FilterSelect). A placeholder is a hint, never the label. A filter's default value names what it covers: "All batches", "All services".
+- **Every control has a visible label.** Search fields, dropdowns and inputs carry a label above them (FormField, SearchField, FilterSelect). A placeholder is a hint, never the label. A filter's default value names what it covers: "All programmes", "All services".
 - **Orange is a mark, never a strong fill.** On progress bars and summaries it's a 6px dot or the Your action pill, never a bar, a band or a block of orange text. The only orange grounds are the light accent (`bg-accent`) on the Your action pill and the `now` chip, and the 4px bar on the selected service filter card.
 
 ## Colour
@@ -76,7 +76,7 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
 | --- | --- | --- |
 | `h4` | 24/32 | Page title |
 | `h5` | 20/28 | Section |
-| `h6` | 18/26 | Batch or group name |
+| `h6` | 18/26 | Programme or group name |
 | `h7` | 16/20 | Card title, table group header |
 | `h8` | 14/20 | Row titles, values, labels, buttons |
 | `p6` | 14/20 | Body and cells; stepper labels (the current one in `h8`) |
@@ -124,11 +124,11 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
   - **Display** (24px, not clickable) marks where something is: done (white, grey border, round black tick), now (light accent, darker border, orange dot) and later (dashed outline). One look on white and on grey: a later chip's fill is the surface it sits on (`--cq-surface`), so the track line stops at its edge. Two sizes: 24px for steps and delivery phases, `big` 32px (`h8`) for a package's services (PackageCard, package Overview card), so the services read as the level above the steps. A display chip is never clickable.
   - **Filter** (32px, a button): white with a grey count; black with white text when selected. Used for Assets by solution (FilterChips).
 - **Package tabs** (Tabs): one row is the package page's whole navigation: Overview, then the content tabs that have data, in service order. Never two tab rows on a page.
-- **Service filter cards** (ServiceCards, batch page): All, then each service with projects, with its count. They filter the Assets table below. White; the selected card has a 4px orange top bar; borders never turn dark.
+- **Service filter cards** (ServiceCards, programme page): All, then each service with projects, with its count. They filter the Assets table below. White; the selected card has a 4px orange top bar; borders never turn dark.
 - **Steps** (one service of a package, or of one asset; the step lists are in the Steps README): chips on a track. Done steps are done chips, steps with work under way are now chips with the count ("Installation · 1") and when it started under them, later steps are dashed. A 2px `border-dark` line joins them. Assets that haven't started sit on a plain chip with "3 awaiting start". On a package Overview there are no descriptions, needs panels or buttons.
-- **Page headers** (PageHeader) are one component for batch, package and asset pages: breadcrumb, TypeLabel ("BATCH", "PACKAGE", "ASSET" with an "i" that shows the definition), the title in `h4`, then a facts row (label over value, two lines only). The gaps are fixed: 24 · 4 · 16, and 24 below. No meta line, no "See info", no details grid, no staff names on customer screens.
-  - Facts: Batch: Goal · Solution · Assets · Packages · Target. Package: Batch · Solution · Assets · Supplier. Asset: Package · In package · Batch · City · Use (the building type), where Package is a FactSelect that picks which package the page shows. A fact with no value is left out.
-  - Aside: the package page's StatusCard ("This package is in Delivery" with the 3D service icon and "See delivery ›"); the asset's site photo (260×164, only when we hold one); nothing on a batch.
+- **Page headers** (PageHeader) are one component for programme, package and asset pages: breadcrumb, TypeLabel ("PROGRAMME", "PACKAGE", "ASSET" with an "i" that shows the definition), the title in `h4`, then a facts row (label over value, two lines only). The gaps are fixed: 24 · 4 · 16, and 24 below. No meta line, no "See info", no details grid, no staff names on customer screens.
+  - Facts: Programme: Goal · Solution · Assets · Packages · Target. Package: Programme · Solution · Assets · Supplier. Asset: Package · In package · Programme · City · Use (the building type), where Package is a FactSelect that picks which package the page shows. A fact with no value is left out.
+  - Aside: the package page's StatusCard ("This package is in Delivery" with the 3D service icon and "See delivery ›"); the asset's site photo (260×164, only when we hold one); nothing on a programme.
   - On the breadcrumb row, a Pager steps through the package's assets ("‹ name · 1 of 6 in this package · name ›") when the asset page was opened from a package.
   - InfoDrawer has one use: the supplier asset window (26 Nov; see Supplier screens).
 - **Service icons** (ServiceIcon): five 3D illustrations, one per service, plus three supplier figures (`cash`, `projects-in-delivery`, `invoices-ready`; 26 Nov). In StatusCard (116), PackageCard (72), and on supplier pages: the Overview figure cards (FigureCard, 64), "Won through CQuel" and the Delivery "Cash picture" (HighlightCard, `cash`). Never in tabs, chips, tables, filters or nav.
@@ -152,16 +152,16 @@ An asset joins or leaves a package (split, moved to another package, continued, 
 | <how> | split · moved · continued · tendered again · not chosen · dropped |
 | Second line (package table only) | the other package's name; never a reason |
 | History (Timeline) events | "Joined package", "Left package · <how>", "On hold"; detail line: the package name |
-| Batch Packages tab, HOW IT CAME | "From <package> · <how>", or "Started <date>"; a closed package: "Closed · <n> at the start" |
+| Programme Packages tab, HOW IT CAME | "From <package> · <how>", or "Started <date>"; a closed package: "Closed · <n> at the start" |
 
 - **No reasons on screen.** A reason only appears if someone has recorded one, and the demo data has none.
 - **Never** "migrated", "transferred", "reallocated" or "removed".
-- **Batch page:** two tabs, "Assets (<n>)" and "Packages (<n>)". ServiceCards count assets and filter only the Assets tab; "Dropped" and "Moved out" cards appear only when there are any, in text-tertiary. Closed packages fold into one "<n> closed" row on the Packages tab. Recent activity sits under the tabs.
+- **Programme page:** two tabs, "Assets (<n>)" and "Packages (<n>)". ServiceCards count assets and filter only the Assets tab; "Dropped" and "Moved out" cards appear only when there are any, in text-tertiary. Closed packages fold into one "<n> closed" row on the Packages tab. Recent activity sits under the tabs.
 - **A closed package's StatusCard:** "This package is / Closed · <date>", grey icon, no button.
 
 ## Ops asset setup and editing
 
-The Ops package page, the Ops asset page, the AssetWindow (Fix assets, Edit asset data) and the assistant. They keep the customer pages' structure and add the pieces below. Example throughout: package Solar PV · Estimates, Flagship sites, 6 assets.
+The Ops package page, the Ops asset page, the AssetWindow (Fix assets, Edit asset data) and the assistant. They keep the customer pages' structure and add the pieces below. Example throughout: package Solar PV · Assessing, Flagship sites, 6 assets.
 
 - **Checks:** each service has a list of checks per solution. **Required** blocks the asset's next step; **Recommended** helps and never blocks. An asset is **blocked** while any required item isn't Done; **Blocked since** is the date the oldest required item became open. Item states: Done, to confirm, files disagree, no file, Not available (RequirementRow).
 - **Pieces:** StatusCard with `fix` ("3 assets need fixing first", "Fix 3 assets"); the **OpsAssetsTable** (status, Required and Recommended tallies, rows that open in place, FilterChips opening on All, selection with the SelectionBar); the **AssetWindow**, a full-screen workspace (side list · checklist · Documents column) with RequirementGroup and RequirementRow (FoundValue inside), the drop zone, DocumentList and **DocPreview**; the asset page's Data card (a read-only Table); AssistantPanel, AssistantButton and UpdatedHighlight.
@@ -182,7 +182,7 @@ The Ops package page, the Ops asset page, the AssetWindow (Fix assets, Edit asse
 - **Editing:** while an item is open for editing it still counts as Done; the asset doesn't turn blocked, and the side list and table don't change until Save or Cancel. A value item (address, usable roof area, roof covering) opens the edit box; a file item (consumption data, plans, roof drawings) opens its upload with Cancel. After saving a change on an asset that had moved on, its Estimate step line reads "Roof area changed · check the estimate".
 - **History:** every saved change becomes a Timeline event with the old value ("Usable roof area changed · 820 m² · from Kervelstraat_roof_2026.pdf · was 860 m²", "Usable roof area added · 1,150 m² · from Roof_layout_HH.pdf"), whoever made it, the assistant included.
 - **Side list lines:** the first blocking item ("Roof area · to confirm"); "Nothing blocking" for an asset with nothing open; "Ready for Estimate" for a ready asset in Fix assets.
-- **Workspace, create layout (12 Nov 2026):** New batch uses the same full-screen frame as Fix assets: content (at most 880, aligned left) | side column 380 on `black-1` with the batch's fields and its ChosenList. The action ("Create batch") is in the top bar; while it's disabled a hint before it says what's missing, one thing at a time. Finding assets: AssetPicker (Search, From files), UploadRow with the site-list wording, InlineForm (Add manually). Below 1024 one column; below 640 the close check wraps under the title and the hint hides. No Stepper and no Continue / Back footer on creation flows.
+- **Workspace, create layout (12 Nov 2026):** New programme uses the same full-screen frame as Fix assets: content (at most 880, aligned left) | side column 380 on `black-1` with the programme's fields and its ChosenList. The action ("Create programme") is in the top bar; while it's disabled a hint before it says what's missing, one thing at a time. Finding assets: AssetPicker (Search, From files), UploadRow with the site-list wording, InlineForm (Add manually). Below 1024 one column; below 640 the close check wraps under the title and the hint hides. No Stepper and no Continue / Back footer on creation flows.
 - **Assistant button:** on Ops package and asset pages it sits in the DetailBar before Questions (inline, 36 high, no shadow). The assistant keeps the ink colours; no blue in the system.
 - **Documents** on the asset page list the files, with no drop zone. Files come in through Upload documents, an item's own upload, the drop zone in the AssetWindow's Documents column, or the assistant.
 
@@ -190,22 +190,22 @@ The Ops package page, the Ops asset page, the AssetWindow (Fix assets, Edit asse
 
 The customer dashboard for a pilot, built in the prototype's customer version (Pilot account, Dashboard → Pilot), reworked after Philippa's test (`claude/research-philippa-pilot-test-2026-11-26.md`).
 
-- **When:** a customer with one batch whose plan is proposed or just agreed. It lasts while the batch has one active package, or all its packages sit in the same service. When packages split across services, or a second batch arrives, the customer gets the Mature dashboard.
+- **When:** a customer with one programme whose plan is proposed or just agreed. It lasts while the programme has one active package, or all its packages sit in the same service. When packages split across services, or a second programme arrives, the customer gets the Mature dashboard.
 - **Layout:** two columns on the same left and right edges as the app header (`max-w-screen-2xl`, 40 each side on large screens), 32 between them. Below 1024 the left column moves on top.
-  - **Left:** the batch, PilotRail (360, white, a `border-dark` line on the right; the white runs to the window's left edge): header band, Goal, facts (Solution · Packages · Plan proposed), Assets (AssetList).
+  - **Left:** the programme, PilotRail (360, white, a `border-dark` line on the right; the white runs to the window's left edge): header band, Goal, facts (Solution · Packages · Plan proposed), Assets (AssetList).
   - **Right:** the page title "Welcome back, <name>" (`h4`), then the work, cards 16 apart, in this order: **PlanCard** (with RouteGates) → **Packages** (Card with PackageTiles) → **What we still need** | **Documents** (two columns, one below 1024).
   - Not on this page: Recent activity, a map, "What we have" (now Documents).
-- **PlanCard** is the one card that needs you: proposed has the 4px `brand-6` bar, "Your action", `primary` "Agree plan"; agreed has no bar or pill and a `strong` "Open Estimates ›".
+- **PlanCard** is the one card that needs you: proposed has the 4px `brand-6` bar, "Your action", `primary` "Agree plan"; agreed has no bar or pill and a `strong` "Open Assessing ›".
 - **RouteGates:** services as display chips, the customer's decisions ("You agree the plan", "You decide: go on or stop") as StageList dots; every label `p7`, only the current gate `h9`.
-- **Packages:** tiles, solid for included, dashed for optional; the `s3` label says which ("IN THIS PLAN", "OPTIONAL · YOU DECIDE LATER", after agreeing "ESTIMATES · STARTED 19 OCT"). Optional packages don't start on Agree plan.
+- **Packages:** tiles, solid for included, dashed for optional; the `s3` label says which ("IN THIS PLAN", "OPTIONAL · YOU DECIDE LATER", after agreeing "ASSESSING · STARTED 19 OCT"). Optional packages don't start on Agree plan.
 - **What we still need** (proposed; right meta "After you agree the plan") / **What we need from you** (agreed; right the "Your action" pill): NeedsPanel `bare`, "<asset> · <why> · asked 19 Oct" (the date only once agreed). Only the included packages' needs.
 - **Documents:** TickList, "from CQuel · 13 Oct" or "received 6 Oct", newest first, right meta "<n> files"; past five, the newest five and "See all" (not built yet).
 - **Small rules:**
   - Dates on received files carry a verb: "received 6 Oct".
-  - The batch page of a proposed plan sends the customer to the dashboard.
+  - The programme page of a proposed plan sends the customer to the dashboard.
   - Asset page header facts: Use (the building type) after City.
   - Asset names are addresses; the type line says what the building is.
-- **German:** "Plan freigeben" (Agree plan), "Plan für {0} freigeben", "Sie geben den Plan frei" (You agree the plan), "Sie entscheiden: weiter oder Stopp", "IN DIESEM PLAN", "OPTIONAL · ENTSCHEIDUNG SPÄTER", "erhalten am {0}", "von CQuel · {0}", "Kostenschätzung öffnen" (Open Estimates).
+- **German:** "Plan freigeben" (Agree plan), "Plan für {0} freigeben", "Sie geben den Plan frei" (You agree the plan), "Sie entscheiden: weiter oder Stopp", "IN DIESEM PLAN", "OPTIONAL · ENTSCHEIDUNG SPÄTER", "erhalten am {0}", "von CQuel · {0}", "<Service> öffnen" (Open Assessing; the German service names are still to confirm).
 
 ## Supplier screens
 
@@ -283,7 +283,7 @@ What an invited or working supplier sees: the **Overview** (their home), the **T
 
 ### Words (C3)
 - One name per thing: **indicative offer** (the stage), **your quote** (the file), **Commission Form** (the document: "Read the Commission Form", never "See the terms"). Never "first price".
-- Tender, **asset** (24 Nov: supplier screens say asset wherever they said site: labels, columns, "View asset", "Assets & documents"; a supplier never sees "package" or "batch"), final offer, site visit, commission. British English; the currency follows the tender (€ for Hamm).
+- Tender, **asset** (24 Nov: supplier screens say asset wherever they said site: labels, columns, "View asset", "Assets & documents"; a supplier never sees "package" or "programme"), final offer, site visit, commission. British English; the currency follows the tender (€ for Hamm).
 - Inside a multi-building asset the word for one property is **not agreed**; Hamm uses "building" as a placeholder.
 - **Each fact once on a page:** the rail holds the headline facts, the job chapter holds what is special about this job, the OfferCard holds the deadline.
 - Write for any number of assets: "every asset", not "the three assets".
@@ -321,8 +321,8 @@ What an invited or working supplier sees: the **Overview** (their home), the **T
   - **Section pages** (Overview, Assets, the five service lists; ops Portfolio and Workstreams): the app header and the section nav.
     - **Header:** the customer's own logo when we hold it, otherwise their initial on a black-7 square with white text, never orange. Then "Powered by CQuel" and the account name. On the right: Questions, the avatar.
     - **Nav:** Overview · Assets | SERVICES · the five services. The active item has the 2px `brand-6` underline; a dot after a service shows something in it changed.
-  - **Detail pages** (batch, package, asset, ops batch: anything opened from a list): the **DetailBar** instead. Back on the left, the same tools on the right, no logo and no section nav. Back returns to where you came from (or up one level if you landed there directly); the breadcrumb under it shows where the page sits. Never both bars on one page.
-- **Breadcrumbs follow the levels:** "Overview › <batch>", "Overview › <batch> › <package>" (wherever it was opened from), "Overview › <batch> › <package> › <asset>" from a package or "Assets › <asset>" from the Assets list.
+  - **Detail pages** (programme, package, asset, ops programme: anything opened from a list): the **DetailBar** instead. Back on the left, the same tools on the right, no logo and no section nav. Back returns to where you came from (or up one level if you landed there directly); the breadcrumb under it shows where the page sits. Never both bars on one page.
+- **Breadcrumbs follow the levels:** "Overview › <programme>", "Overview › <programme> › <package>" (wherever it was opened from), "Overview › <programme> › <package> › <asset>" from a package or "Assets › <asset>" from the Assets list.
 - **PageHeader** with **Breadcrumbs**, then the page's cards 16 apart. (The header's 24 bottom gap sits above the first tab row or card.) Lists of more than 10 end in a **ListFooter**.
 - **SummaryCard** for counts at the top of a list; **ServicesBar** for the Overview's Services card.
 - **ActivityList**, **DocumentList** and, on asset pages, **Timeline** ("History"): date first, newest first, an orange dot only on an event that still waits on the customer.

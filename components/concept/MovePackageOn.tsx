@@ -21,7 +21,7 @@ export function nextServiceOf(w: Workstream): ServiceId | undefined {
     .sort((a, b) => order.indexOf(a.service) - order.indexOf(b.service))[0]?.service;
 }
 
-/** Live assets on the service's last step (e.g. Estimates · Decision): they can move on. */
+/** Live assets on the service's last step (e.g. Assessing · Issued): they can move on. */
 export function readyToMoveOn(w: Workstream) {
   const last = service(w.service).steps.length - 1;
   return w.projects.filter((p) => !p.left && !p.dropped && p.step >= last && p.decision !== "no");

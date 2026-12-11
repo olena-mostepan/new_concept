@@ -42,7 +42,7 @@ export function OpsBatch({ id }: { id: string }) {
   if (!batch) {
     return (
       <Page>
-        <PageHeader crumbs={[{ label: "Overview", href: hrefs.ops }]} title="Batch not found" />
+        <PageHeader crumbs={[{ label: "Overview", href: hrefs.ops }]} title="Programme not found" />
       </Page>
     );
   }
@@ -137,7 +137,7 @@ export function OpsBatch({ id }: { id: string }) {
               <div>
                 <p className="h8 text-text-primary">No packages yet</p>
                 <p className="mt-0.5 p6 text-text-secondary">
-                  A package runs services for one solution on some of the batch&apos;s assets.
+                  A package runs services for one solution on some of the programme&apos;s assets.
                 </p>
               </div>
               <Button type="secondary" icon="plus" onClick={addPackage}>
@@ -357,7 +357,7 @@ function PlanCard({
     >
       {/* Draft: the plan illustration in light grey (not started). Full grey stays for closed packages. */}
       <ServiceIcon
-        service={batch.planState === "draft" || !service ? "indicative" : service}
+        service={batch.planState === "draft" || !service ? "assessing" : service}
         size={116}
         grayscale={batch.planState === "draft" || !service}
         className={cn(

@@ -3,8 +3,9 @@ import { OPS_ESTIMATES_PACKAGE_ID, seedOpsEstimatesAssets } from './checks'
 
 /**
  * Two example accounts.
- *  - Halvering Estates (mature): the staging demo customer — two batches, eight workstreams.
- *  - Showcase Cinemas (pilot): one new batch at kickoff, two proposed workstreams.
+ *  - Halvering Estates (mature): the staging demo customer — two programmes and their packages.
+ *  - Showcase Cinemas (pilot): one new programme at kickoff, two proposed packages.
+ * Services and steps follow the 11 Dec 2026 names: Assessing › Scoping › Tendering › Contracting › Delivery.
  * Dates are past events or estimates the platform already holds. Nothing is scheduled ahead.
  */
 
@@ -16,7 +17,7 @@ const f = (...n: number[]) => n.map((i) => `f${i}`)
 const o = (...n: number[]) => n.map((i) => `o${i}`)
 const p = (buildingId: string, step: number, extra: Partial<ProjectRow> = {}): ProjectRow => ({ buildingId, step, ...extra })
 
-/** Current service is now; the other services on this workstream's route are planned. */
+/** Current service is now; the other services on this package's route are planned. */
 const route = (services: ServiceId[], now: ServiceId, startedOn?: string): Phase[] =>
   services.map((service) => (service === now ? { service, state: 'now', ...(startedOn ? { startedOn } : {}) } : { service, state: 'planned' }))
 
@@ -85,7 +86,7 @@ const halvering: Account = {
       goal: 'Cut energy use at the 12 flagship sites',
       target: 'Dec 2027',
       buildingIds: FLAGSHIP.map((x) => x.id),
-      route: ['indicative', 'scope', 'tender', 'pricing', 'delivery'],
+      route: ['assessing', 'scoping', 'tendering', 'contracting', 'delivery'],
       planState: 'live',
       planProposed: '12 May 2026',
       planAgreed: '20 May 2026',
@@ -97,7 +98,7 @@ const halvering: Account = {
       name: 'Offices DE, FR and BE',
       goal: 'Replace gas heating and add EV charging in the office portfolio',
       buildingIds: OFFICES.map((x) => x.id),
-      route: ['indicative', 'scope', 'tender', 'pricing', 'delivery'],
+      route: ['assessing', 'scoping', 'tendering', 'contracting', 'delivery'],
       planState: 'live',
       planProposed: '28 Jul 2026',
       planAgreed: '4 Aug 2026',
@@ -108,30 +109,30 @@ const halvering: Account = {
   workstreams: [
     // Flagship
     {
-      id: 'solar-est', batchId: 'flagship', name: 'Solar PV · Estimates', service: 'indicative',
+      id: 'solar-est', batchId: 'flagship', name: 'Solar PV · Assessing', service: 'assessing',
       phases: [
         {
-          service: 'indicative', state: 'done', startedOn: '20 May 2026', completedOn: '28 Aug 2026',
+          service: 'assessing', state: 'done', startedOn: '20 May 2026', completedOn: '28 Aug 2026',
           projects: [
             ...['f1', 'f5', 'f7', 'f12'].map((id) =>
-              p(id, 3, {
+              p(id, 2, {
                 estimate: [115, 140],
                 decision: 'go',
-                destination: 'tender',
+                destination: 'tendering',
                 decidedOn: '28 Aug 2026',
                 left: { kind: 'split', to: 'solar-de', on: '1 Sep 2026' },
               }),
             ),
             ...['f2', 'f8', 'f9'].map((id) =>
-              p(id, 3, {
+              p(id, 2, {
                 estimate: [120, 145],
                 decision: 'scope',
-                destination: 'scope',
+                destination: 'scoping',
                 decidedOn: '28 Aug 2026',
                 left: { kind: 'split', to: 'solar-roof', on: '1 Sep 2026' },
               }),
             ),
-            p('f6', 3, {
+            p('f6', 2, {
               estimate: [80, 95],
               decision: 'no',
               decidedOn: '28 Aug 2026',
@@ -150,24 +151,24 @@ const halvering: Account = {
       needs: [],
       projects: [
         ...['f1', 'f5', 'f7', 'f12'].map((id) =>
-          p(id, 3, {
+          p(id, 2, {
             estimate: [115, 140],
             decision: 'go',
-            destination: 'tender',
+            destination: 'tendering',
             decidedOn: '28 Aug 2026',
             left: { kind: 'split', to: 'solar-de', on: '1 Sep 2026' },
           }),
         ),
         ...['f2', 'f8', 'f9'].map((id) =>
-          p(id, 3, {
+          p(id, 2, {
             estimate: [120, 145],
             decision: 'scope',
-            destination: 'scope',
+            destination: 'scoping',
             decidedOn: '28 Aug 2026',
             left: { kind: 'split', to: 'solar-roof', on: '1 Sep 2026' },
           }),
         ),
-        p('f6', 3, {
+        p('f6', 2, {
           estimate: [80, 95],
           decision: 'no',
           decidedOn: '28 Aug 2026',
@@ -180,39 +181,40 @@ const halvering: Account = {
     {
       id: OPS_ESTIMATES_PACKAGE_ID,
       batchId: 'flagship',
-      name: 'Solar PV · Estimates',
-      service: 'indicative',
+      name: 'Solar PV · Assessing',
+      service: 'assessing',
       solution: 'solar',
       owner: 'cquel',
       now: '3 assets need data before estimates',
       startedOn: '20 May 2026',
       phases: route(
-        ['indicative', 'scope', 'tender', 'pricing', 'delivery'],
-        'indicative',
+        ['assessing', 'scoping', 'tendering', 'contracting', 'delivery'],
+        'assessing',
         '20 May 2026',
       ),
       projects: (['f6', 'f2', 'f8', 'f3', 'f1', 'f5'] as const).map((buildingId) => ({
         buildingId,
         step: buildingId === 'f3' ? 1 : 0,
         joined: { on: '1 Sep 2026', from: 'solar-est' },
-        ...(buildingId === 'f3' ? { note: 'Estimate' } : {}),
+        ...(buildingId === 'f3' ? { note: 'Estimating' } : {}),
       })),
       needs: [],
       documents: [],
       lead: 'Tamsin Quarrell',
     },
     {
-      id: 'solar-de', batchId: 'flagship', name: 'Solar PV DE', service: 'tender',
+      id: 'solar-de', batchId: 'flagship', name: 'Solar PV DE', service: 'tendering',
       from: { workstreamId: 'solar-est', kind: 'split', on: '1 Sep 2026' },
       phases: [
         {
-          service: 'indicative', state: 'done', startedOn: '20 May 2026', completedOn: '28 Aug 2026',
+          service: 'assessing', state: 'done', startedOn: '20 May 2026', completedOn: '28 Aug 2026',
           projects: [
-            ...['f1', 'f5', 'f7', 'f12'].map((id) => p(id, 3, { estimate: [115, 140], decision: 'go', destination: 'tender', decidedOn: '28 Aug 2026' })),
-            p('f9', 3, { estimate: [120, 145], decision: 'scope', destination: 'scope', decidedOn: '28 Aug 2026' }),
+            ...['f1', 'f5', 'f7', 'f12'].map((id) => p(id, 2, { estimate: [115, 140], decision: 'go', destination: 'tendering', decidedOn: '28 Aug 2026' })),
+            p('f9', 2, { estimate: [120, 145], decision: 'scope', destination: 'scoping', decidedOn: '28 Aug 2026' }),
           ],
         },
-        { service: 'tender', state: 'now', startedOn: '1 Sep 2026' },
+        { service: 'tendering', state: 'now', startedOn: '1 Sep 2026' },
+        { service: 'contracting', state: 'planned' },
         { service: 'delivery', state: 'planned' },
       ],
       solution: 'solar',
@@ -230,13 +232,13 @@ const halvering: Account = {
         invitedOn: '15 Sep 2026',
         matchedOn: '12 Sep 2026',
         offersDue: '24 Oct 2026',
-        brief: 'Workstream brief + 1 addition',
+        brief: 'Package brief + 1 addition',
         briefAgreedOn: '10 Sep 2026',
         criteria: ['Low risk appetite', 'Company financial stability', 'PPA or capex', 'In-house personnel', 'In-house AC/DC installation', 'Zero downtime', 'Under 25 kg/m²', 'Grid connection experience', 'On time, on budget'],
         offers: { received: 6, partial: 2, noResponse: 3, summary: '8 of 11 in. The last 3 were chased on 12 Oct. Partial offers cover some projects only.' },
       },
       projects: [
-        p('f1', 2, {
+        p('f1', 1, {
           note: 'Survey confirmed the roof can take panels',
           sizeKwp: 180,
           briefLabel: 'Own · 1 addition',
@@ -244,26 +246,26 @@ const halvering: Account = {
           briefNote: 'Roof access by internal stairs only',
           visit: { state: 'done', on: '8 Oct 2026', note: 'roof can take panels', detail: 'The roof can take the panels' },
           basedOn: [
-            { label: 'Size', value: '180 kWp', source: 'Estimates' },
+            { label: 'Size', value: '180 kWp', source: 'Assessing' },
             { label: 'Roof', value: 'Flat, 1,400 m² usable', source: 'Site check, 8 Oct' },
             { label: 'Electricity use', value: '410 MWh a year', source: '12 months of bills' },
-            { label: 'Indicative estimate', value: '€115–140k · 7–9 yr payback', source: 'Estimates, 28 Aug' },
+            { label: 'Estimate', value: '€115–140k · 7–9 yr payback', source: 'Assessing, 28 Aug' },
           ],
           history: [
             { event: 'Brief addition sent', detail: 'Roof access by internal stairs only — sent to the 11 suppliers.', date: '9 Oct' },
             { event: 'Site check done', detail: 'The roof can take the panels.', date: '8 Oct' },
             { event: 'Invited to tender', detail: '11 suppliers in Solar PV DE.', date: '15 Sep' },
-            { event: 'Moved to Tender', detail: 'You decided to go ahead on 28 Aug; roof data was complete, so no scope needed.', date: '1 Sep' },
-            { event: 'Estimate presented', detail: '€115–140k, 7–9 year payback.', date: '28 Aug' },
+            { event: 'Moved to Tendering', detail: 'You decided to go ahead on 28 Aug; roof data was complete, so no scoping needed.', date: '1 Sep' },
+            { event: 'Estimate issued', detail: '€115–140k, 7–9 year payback.', date: '28 Aug' },
             { event: 'Joined Solar PV', detail: 'Allocated from Flagship sites.', date: '20 May' },
           ],
         }),
-        p('f5', 2, { sizeKwp: 220, briefLabel: 'Workstream brief', visit: { state: 'skip' } }),
-        p('f7', 2, { sizeKwp: 260, briefLabel: 'Workstream brief', visit: { state: 'skip' } }),
-        p('f12', 2, { sizeKwp: 190, briefLabel: 'Workstream brief', visit: { state: 'skip' } }),
-        p('f9', 2, {
+        p('f5', 1, { sizeKwp: 220, briefLabel: 'Package brief', visit: { state: 'skip' } }),
+        p('f7', 1, { sizeKwp: 260, briefLabel: 'Package brief', visit: { state: 'skip' } }),
+        p('f12', 1, { sizeKwp: 190, briefLabel: 'Package brief', visit: { state: 'skip' } }),
+        p('f9', 1, {
           joined: { on: '4 Nov 2026', from: 'solar-roof' },
-          briefLabel: 'Workstream brief',
+          briefLabel: 'Package brief',
           visit: { state: 'skip' },
           sizeKwp: 200,
         }),
@@ -274,36 +276,37 @@ const halvering: Account = {
         { date: '9 Oct', title: 'Brief addition sent to suppliers', text: 'Halverkamp 19: roof access by internal stairs only.' },
         { date: '8 Oct', title: 'Site check at Halverkamp 19', text: 'The roof can take the panels.' },
         { date: '15 Sep', title: '11 suppliers invited', text: 'Matched to the brief from 57 approached.' },
-        { date: '1 Sep', title: 'Package started', text: '4 projects from Solar PV · Estimates — you decided to go ahead, 28 Aug.' },
+        { date: '1 Sep', title: 'Package started', text: '4 projects from Solar PV · Assessing — you decided to go ahead, 28 Aug.' },
       ],
       documents: [
         { name: 'Site check — Halverkamp 19', type: 'PDF', meta: '8 Oct', action: 'Download' },
         { name: 'Brief — Solar PV DE', type: 'PDF', meta: 'agreed 10 Sep', action: 'Download' },
-        { name: 'Indicative estimates — Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Estimates · 28 Aug', action: 'Download' },
+        { name: 'Estimates — Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Assessing · 28 Aug', action: 'Download' },
         { name: 'Results', meta: 'After all offers are in', muted: true },
       ],
       lead: 'Tamsin Quarrell',
     },
     {
-      id: 'solar-roof', batchId: 'flagship', name: 'Solar PV · Missing roof data', service: 'scope',
+      id: 'solar-roof', batchId: 'flagship', name: 'Solar PV · Missing roof data', service: 'scoping',
       from: { workstreamId: 'solar-est', kind: 'split', on: '1 Sep 2026' },
       phases: [
         {
-          service: 'indicative', state: 'done', startedOn: '20 May 2026', completedOn: '28 Aug 2026',
+          service: 'assessing', state: 'done', startedOn: '20 May 2026', completedOn: '28 Aug 2026',
           projects: [
-            ...['f2'].map((id) => p(id, 3, { estimate: [115, 140], decision: 'scope', destination: 'scope', decidedOn: '28 Aug 2026' })),
-            ...['f8', 'f9'].map((id) => p(id, 3, { estimate: [120, 145], decision: 'scope', destination: 'scope', decidedOn: '28 Aug 2026' })),
+            ...['f2'].map((id) => p(id, 2, { estimate: [115, 140], decision: 'scope', destination: 'scoping', decidedOn: '28 Aug 2026' })),
+            ...['f8', 'f9'].map((id) => p(id, 2, { estimate: [120, 145], decision: 'scope', destination: 'scoping', decidedOn: '28 Aug 2026' })),
           ],
         },
-        { service: 'scope', state: 'now', startedOn: '1 Sep 2026' },
-        { service: 'tender', state: 'planned' },
+        { service: 'scoping', state: 'now', startedOn: '1 Sep 2026' },
+        { service: 'tendering', state: 'planned' },
+        { service: 'contracting', state: 'planned' },
         { service: 'delivery', state: 'planned' },
       ],
       solution: 'solar',
       owner: 'you', now: '', startedOn: '1 Sep 2026',
       next: { kind: 'roof', since: '2 Oct 2026' },
       surveyNote: 'once drawings are in',
-      found: 'No roof drawings for 3 projects — Found in Estimates, 28 Aug',
+      found: 'No roof drawings for 3 projects — Found in Assessing, 28 Aug',
       needs: [
         { label: 'Roof drawings', why: 'Shows whether each roof can take panels', owner: 'you', since: '2 Oct 2026' },
         { label: 'Roof surveys', why: 'CQuel books them once drawings are in', owner: 'cquel' },
@@ -325,10 +328,10 @@ const halvering: Account = {
       activity: [
         { date: '4 Nov', title: 'Marktplatz 2 moved', text: 'To Solar PV DE.' },
         { date: '2 Oct', title: 'Roof drawings requested', text: 'For 3 assets, by email to you.' },
-        { date: '1 Sep', title: 'Package started', text: '3 projects moved from Estimates — no roof drawings; survey needed before tender.' },
+        { date: '1 Sep', title: 'Package started', text: '3 projects moved from Assessing — no roof drawings; a site visit is needed before tendering.' },
       ],
       documents: [
-        { name: 'Indicative estimates — Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Estimates · 28 Aug', action: 'Download' },
+        { name: 'Estimates — Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Assessing · 28 Aug', action: 'Download' },
         { name: 'Files you sent', meta: 'you sent · site photos, 12 months of bills', action: 'View' },
       ],
       lead: 'Tamsin Quarrell',
@@ -337,16 +340,20 @@ const halvering: Account = {
       id: 'ev-voltreny', batchId: 'flagship', name: 'EV charging · Voltreny', service: 'delivery',
       phases: [
         {
-          service: 'indicative', state: 'done', startedOn: '20 May 2026', completedOn: '30 May 2026',
+          service: 'assessing', state: 'done', startedOn: '20 May 2026', completedOn: '30 May 2026',
           projects: [
-            ...['f1', 'f3', 'f4', 'f6'].map((id) => p(id, 3, { estimate: [23, 28], paybackYears: 6, decision: 'go', destination: 'tender', decidedOn: '30 May 2026' })),
-            ...['f10', 'f11'].map((id) => p(id, 3, { estimate: [24, 29], paybackYears: 6, decision: 'go', destination: 'tender', decidedOn: '30 May 2026' })),
+            ...['f1', 'f3', 'f4', 'f6'].map((id) => p(id, 2, { estimate: [23, 28], paybackYears: 6, decision: 'go', destination: 'tendering', decidedOn: '30 May 2026' })),
+            ...['f10', 'f11'].map((id) => p(id, 2, { estimate: [24, 29], paybackYears: 6, decision: 'go', destination: 'tendering', decidedOn: '30 May 2026' })),
           ],
         },
         {
-          service: 'tender', state: 'done', startedOn: '2 Jun 2026', completedOn: '5 Aug 2026', outcome: 'Voltreny chosen',
+          service: 'tendering', state: 'done', startedOn: '2 Jun 2026', completedOn: '5 Aug 2026', outcome: 'Voltreny chosen',
           tender: { invited: 10, offers: { received: 7 } },
-          projects: rows(f(1, 3, 4, 6, 10, 11), 5),
+          projects: rows(f(1, 3, 4, 6, 10, 11), 3),
+        },
+        {
+          service: 'contracting', state: 'done', startedOn: '5 Aug 2026', completedOn: '6 Aug 2026', outcome: 'Contract signed',
+          projects: rows(f(1, 3, 4, 6, 10, 11), 0),
         },
         { service: 'delivery', state: 'now', startedOn: '6 Aug 2026' },
       ],
@@ -375,10 +382,10 @@ const halvering: Account = {
           history: [
             { event: 'Installing started', detail: "From Voltreny's invoice — waiting for you to confirm the date.", date: '14 Oct' },
             { event: 'Site check done', detail: 'Car park can take 4 chargers.', date: '20 Aug' },
-            { event: 'Start', detail: 'Contract start date', date: '12 Aug' },
+            { event: 'Setup', detail: 'Contract start date', date: '12 Aug' },
             { event: 'Contract signed', detail: 'Voltreny · €26k', date: '6 Aug' },
             { event: 'Moved to Delivery', detail: 'Voltreny: best price and earliest start.', date: '6 Aug' },
-            { event: 'Estimate presented', detail: '€23–28k.', date: '30 May' },
+            { event: 'Estimate issued', detail: '€23–28k.', date: '30 May' },
             { event: 'Joined EV charging', detail: 'Allocated from Flagship sites.', date: '20 May' },
           ],
         }),
@@ -419,7 +426,7 @@ const halvering: Account = {
         { date: '7 Oct', title: 'Speicherallee 7 complete', text: "From Voltreny's invoice, confirm the date." },
         { date: '30 Sep', title: 'Halverkamp 19 complete', text: 'Handed over.' },
         { date: '20 Aug', title: 'Site checks done', text: 'Halverkamp 19, Kervelstraat 14, Speicherallee 7.' },
-        { date: '6 Aug', title: 'Package started', text: '6 projects from EV charging · Tender; Voltreny: best price and earliest start.' },
+        { date: '6 Aug', title: 'Package started', text: '6 projects from EV charging · Tendering; Voltreny: best price and earliest start.' },
       ],
       documents: [
         { name: 'Handover pack — Halverkamp 19', type: 'PDF', meta: '30 Sep', action: 'Download' },
@@ -431,8 +438,8 @@ const halvering: Account = {
     },
     // Offices
     {
-      id: 'hp-ind', batchId: 'offices', name: 'Heat pumps', service: 'indicative',
-      phases: route(['indicative', 'scope', 'tender', 'delivery'], 'indicative', '4 Aug 2026'),
+      id: 'hp-ind', batchId: 'offices', name: 'Heat pumps', service: 'assessing',
+      phases: route(['assessing', 'scoping', 'tendering', 'contracting', 'delivery'], 'assessing', '4 Aug 2026'),
       solution: 'ashp',
       owner: 'cquel', now: '', startedOn: '4 Aug 2026',
       next: { kind: 'landing' },
@@ -446,54 +453,54 @@ const halvering: Account = {
       ],
       lead: 'Rich Amos',
     },
-    // Estimates finished: both assets at Decision, ready for Ops to move on to Tender (1 Dec).
+    // Assessing finished: assets at Issued, ready for Ops to move on to Tendering (1 Dec).
     {
-      id: 'led-paris-est', batchId: 'offices', name: 'LED · Paris offices', service: 'indicative',
-      phases: route(['indicative', 'tender', 'delivery'], 'indicative', '1 Sep 2026'),
+      id: 'led-paris-est', batchId: 'offices', name: 'LED · Paris offices', service: 'assessing',
+      phases: route(['assessing', 'tendering', 'contracting', 'delivery'], 'assessing', '1 Sep 2026'),
       solution: 'led',
       owner: 'cquel', now: '', startedOn: '1 Sep 2026',
       needs: [],
       // 10 assets: 7 the customer said go to, 2 not going ahead, 1 still waiting for its estimate.
       projects: [
-        ...o(3, 4, 5, 6, 7, 8, 9).map((id) => p(id, 3, { estimate: [18, 24], paybackYears: 4, decision: 'go', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
-        ...o(10, 11).map((id) => p(id, 3, { estimate: [31, 38], paybackYears: 'over12', decision: 'no', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
+        ...o(3, 4, 5, 6, 7, 8, 9).map((id) => p(id, 2, { estimate: [18, 24], paybackYears: 4, decision: 'go', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
+        ...o(10, 11).map((id) => p(id, 2, { estimate: [31, 38], paybackYears: 'over12', decision: 'no', presentedOn: '2 Oct 2026', decidedOn: '14 Oct 2026' })),
         p('o12', 1),
       ],
       activity: [
         { date: '14 Oct', title: 'Decisions', text: '7 assets go ahead, 2 not going ahead.' },
-        { date: '2 Oct', title: 'Estimates presented', text: '9 assets.' },
+        { date: '2 Oct', title: 'Estimates issued', text: '9 assets.' },
         { date: '1 Sep', title: 'Package started', text: '10 assets from Offices DE, FR and BE.' },
       ],
       lead: 'Rich Amos',
     },
     {
-      id: 'hp-be', batchId: 'offices', name: 'Heat pumps · BE offices', service: 'scope',
-      phases: route(['scope', 'tender', 'delivery'], 'scope', '4 Aug 2026'),
+      id: 'hp-be', batchId: 'offices', name: 'Heat pumps · BE offices', service: 'scoping',
+      phases: route(['scoping', 'tendering', 'contracting', 'delivery'], 'scoping', '4 Aug 2026'),
       solution: 'ashp',
       owner: 'cquel', now: '', startedOn: '4 Aug 2026',
       next: { kind: 'writing' },
       surveyNote: 'date to confirm',
       needs: [{ label: 'Last survey', why: 'Scope is written after it', owner: 'cquel' }],
       projects: [
-        p('o1', 3, { visit: { state: 'done', on: '7 Oct 2026' } }),
-        p('o23', 3, { visit: { state: 'done', on: '7 Oct 2026' } }),
-        p('o24', 2, { visit: { state: 'booked', note: 'date to confirm' } }),
+        p('o1', 2, { visit: { state: 'done', on: '7 Oct 2026' } }),
+        p('o23', 2, { visit: { state: 'done', on: '7 Oct 2026' } }),
+        p('o24', 1, { visit: { state: 'booked', note: 'date to confirm' } }),
       ],
       activity: [
-        { date: '7 Oct', title: 'Surveys done', text: 'Rue Belvaux 22 and Grand-Place 3.' },
+        { date: '7 Oct', title: 'Site visits done', text: 'Rue Belvaux 22 and Grand-Place 3.' },
         { date: '4 Aug', title: 'Package started', text: '3 projects allocated from Offices DE, FR and BE.' },
       ],
       lead: 'Rich Amos',
     },
     {
-      id: 'ev-ladewerk', batchId: 'offices', name: 'EV charging · Ladewerk', service: 'pricing',
-      phases: route(['pricing', 'delivery'], 'pricing', '8 Sep 2026'),
+      id: 'ev-ladewerk', batchId: 'offices', name: 'EV charging · Ladewerk', service: 'contracting',
+      phases: route(['contracting', 'delivery'], 'contracting', '8 Sep 2026'),
       solution: 'ev', supplier: 'Ladewerk',
       owner: 'you', now: '', startedOn: '8 Sep 2026', lead: 'Rich Amos',
       next: { kind: 'sign', since: '15 Oct 2026' },
       pricing: { source: 'Incumbent', total: 196, setOn: '8 Sep 2026', setNote: 'runs your existing chargers', agreedOn: '6 Oct 2026', contractOn: '15 Oct 2026' },
       needs: [{ label: 'Contract to sign', why: 'Sent 15 Oct', owner: 'you', since: '15 Oct 2026' }],
-      projects: o(13, 14, 15, 16, 17, 18).map((id) => p(id, 5, { decision: 'go', decidedOn: '6 Oct 2026' })),
+      projects: o(13, 14, 15, 16, 17, 18).map((id) => p(id, 0, { decision: 'go', decidedOn: '6 Oct 2026' })),
       activity: [
         { date: '15 Oct', title: 'Contract sent to you', text: 'Contract sent to you.' },
         { date: '6 Oct', title: 'Price agreed — €196k for 6 projects', text: '€196k for 6 projects.' },
@@ -501,18 +508,19 @@ const halvering: Account = {
       ],
     },
     {
-      id: 'ev-chargeo', batchId: 'offices', name: 'EV charging · Chargeo', service: 'pricing',
-      phases: route(['pricing', 'delivery'], 'pricing', '22 Sep 2026'),
+      // A firm price from one supplier is Tendering with one supplier (was Pricing, 11 Dec).
+      id: 'ev-chargeo', batchId: 'offices', name: 'EV charging · Chargeo', service: 'tendering',
+      phases: route(['tendering', 'contracting', 'delivery'], 'tendering', '22 Sep 2026'),
       solution: 'ev', supplier: 'Chargeo',
       owner: 'you', now: '', startedOn: '22 Sep 2026', lead: 'Rich Amos',
       next: { kind: 'agreePrice', since: '9 Oct 2026' },
-      pricing: {
-        priced: 'Per project', source: 'Incumbent', setOn: '22 Sep 2026', setNote: 'runs your existing chargers',
-        requestedOn: '24 Sep 2026', receivedOn: '2 Oct 2026', analysedOn: '9 Oct 2026', analysisNote: '3 match, 1 above on groundworks',
+      tender: {
+        source: 'Incumbent', invited: 1, invitedOn: '24 Sep 2026',
+        offers: { received: 1, summary: 'Chargeo sent a price for each project on 2 Oct. 3 match your contract rates, 1 is above on groundworks.' },
       },
       needs: [{ label: 'Agree the price for 4 projects', why: 'Analysis sent 9 Oct', owner: 'you', since: '9 Oct 2026' }],
       projects: [
-        p('o19', 4, {
+        p('o19', 2, {
           price: 38, analysis: 'Matches contract rates', decision: 'waiting',
           basedOn: [
             { label: 'Chargers', value: '6 × 22 kW', source: 'Site plan' },
@@ -526,9 +534,9 @@ const halvering: Account = {
             { event: 'Joined EV charging · Chargeo', detail: 'Allocated from Offices DE, FR and BE — Chargeo runs the existing chargers.', date: '22 Sep' },
           ],
         }),
-        p('o20', 4, { price: 31, analysis: 'Matches contract rates', decision: 'waiting' }),
-        p('o21', 4, { price: 34, analysis: 'Groundworks €4k above contract rate', analysisStrong: true, decision: 'waiting' }),
-        p('o22', 4, { price: 29, analysis: 'Matches contract rates', decision: 'waiting' }),
+        p('o20', 2, { price: 31, analysis: 'Matches contract rates', decision: 'waiting' }),
+        p('o21', 2, { price: 34, analysis: 'Groundworks €4k above contract rate', analysisStrong: true, decision: 'waiting' }),
+        p('o22', 2, { price: 29, analysis: 'Matches contract rates', decision: 'waiting' }),
       ],
       activity: [
         { date: '9 Oct', title: 'Analysis sent to you', text: '3 prices match your contract rates; Kaiserstraße 44 is €4k above on groundworks.' },
@@ -544,11 +552,11 @@ const halvering: Account = {
     },
     // Offices · packages that ended or continued (part 36)
     {
-      id: 'led-offices', batchId: 'offices', name: 'LED · Offices DE', service: 'tender',
+      id: 'led-offices', batchId: 'offices', name: 'LED · Offices DE', service: 'tendering',
       phases: [
         {
-          service: 'tender', state: 'done', startedOn: '2 Sep 2026', completedOn: '9 Oct 2026',
-          projects: o(13, 14, 15).map((id) => p(id, 5)),
+          service: 'tendering', state: 'done', startedOn: '2 Sep 2026', completedOn: '9 Oct 2026',
+          projects: o(13, 14, 15).map((id) => p(id, 3)),
         },
       ],
       solution: 'led', supplier: 'Lumatec',
@@ -556,14 +564,14 @@ const halvering: Account = {
       ending: { kind: 'continued', to: 'led-offices-pricing', on: '9 Oct 2026' },
       tender: {
         source: 'CQuel network', approached: 24, invited: 6, invitedOn: '9 Sep 2026', matchedOn: '7 Sep 2026',
-        brief: 'Workstream brief', briefAgreedOn: '6 Sep 2026',
+        brief: 'Package brief', briefAgreedOn: '6 Sep 2026',
         offers: { received: 3, partial: 0, noResponse: 3, summary: '3 of 6 in. Lumatec chosen on 9 Oct.' },
       },
       needs: [],
       projects: [
-        p('o13', 5, { left: { kind: 'continued', to: 'led-offices-pricing', on: '9 Oct 2026' } }),
+        p('o13', 3, { left: { kind: 'continued', to: 'led-offices-pricing', on: '9 Oct 2026' } }),
         ...o(14, 15).map((id) =>
-          p(id, 5, {
+          p(id, 3, {
             left: {
               kind: 'not_going_ahead', on: '9 Oct 2026',
               reason: 'Lease ends in 2027. The customer won’t refit before then.',
@@ -572,7 +580,7 @@ const halvering: Account = {
         ),
       ],
       activity: [
-        { date: '9 Oct', title: '1 of 3 assets continued in Pricing', text: 'Lumatec chosen. Friedrichstraße 200 carries on in Pricing. The other 2 aren’t going ahead. Their leases end in 2027.' },
+        { date: '9 Oct', title: '1 of 3 assets continued in Contracting', text: 'Lumatec chosen. Friedrichstraße 200 carries on in Contracting. The other 2 aren’t going ahead. Their leases end in 2027.' },
         { date: '29 Sep', title: 'Offers in', text: '3 of 6 suppliers sent an offer.' },
         { date: '9 Sep', title: '6 suppliers invited', text: 'Matched to the brief from 24 approached.' },
         { date: '2 Sep', title: 'Package started', text: '3 projects allocated from Offices DE, FR and BE.' },
@@ -580,37 +588,38 @@ const halvering: Account = {
       lead: 'Rich Amos',
     },
     {
-      id: 'led-offices-pricing', batchId: 'offices', name: 'LED · Offices DE', service: 'pricing',
+      id: 'led-offices-pricing', batchId: 'offices', name: 'LED · Offices DE', service: 'contracting',
       from: { workstreamId: 'led-offices', kind: 'continued', on: '9 Oct 2026' },
       phases: [
         {
-          service: 'tender', state: 'done', startedOn: '2 Sep 2026', completedOn: '9 Oct 2026',
-          projects: [p('o13', 5)],
+          service: 'tendering', state: 'done', startedOn: '2 Sep 2026', completedOn: '9 Oct 2026', outcome: 'Lumatec chosen',
+          projects: [p('o13', 3)],
           tender: {
             source: 'CQuel network', approached: 24, invited: 6, invitedOn: '9 Sep 2026', matchedOn: '7 Sep 2026',
-            brief: 'Workstream brief', briefAgreedOn: '6 Sep 2026',
+            brief: 'Package brief', briefAgreedOn: '6 Sep 2026',
             offers: { received: 3, partial: 0, noResponse: 3, summary: '3 of 6 in. Lumatec chosen on 9 Oct.' },
           },
         },
-        { service: 'pricing', state: 'now', startedOn: '9 Oct 2026' },
+        { service: 'contracting', state: 'now', startedOn: '9 Oct 2026' },
         { service: 'delivery', state: 'planned' },
       ],
       solution: 'led', supplier: 'Lumatec',
       owner: 'cquel', now: '', startedOn: '9 Oct 2026',
-      pricing: { priced: 'Per project', source: 'Tender', setOn: '9 Oct 2026', requestedOn: '12 Oct 2026', receivedOn: '16 Oct 2026' },
+      pricing: { priced: 'Per project', source: 'Tendering', setOn: '9 Oct 2026', requestedOn: '12 Oct 2026', receivedOn: '16 Oct 2026' },
       needs: [{ label: 'Price analysis', why: 'Price received 16 Oct', owner: 'cquel', since: '16 Oct 2026' }],
-      projects: [p('o13', 2)],
+      projects: [p('o13', 0)],
       activity: [
         { date: '16 Oct', title: 'Price received from Lumatec', text: 'For 1 project.' },
         { date: '12 Oct', title: 'Price requested', text: 'From Lumatec, for 1 project.' },
-        { date: '9 Oct', title: 'Continued from Tender', text: 'Lumatec chosen in the tender. 1 of 3 assets carried on.' },
+        { date: '9 Oct', title: 'Continued from Tendering', text: 'Lumatec chosen in the tender. 1 of 3 assets carried on.' },
       ],
       lead: 'Rich Amos',
     },
     {
-      id: 'led-fr', batchId: 'offices', name: 'LED · FR offices', service: 'tender',
+      id: 'led-fr', batchId: 'offices', name: 'LED · FR offices', service: 'tendering',
       phases: [
-        { service: 'tender', state: 'done', startedOn: '26 Aug 2026', completedOn: '14 Oct 2026' },
+        { service: 'tendering', state: 'done', startedOn: '26 Aug 2026', completedOn: '14 Oct 2026' },
+        { service: 'contracting', state: 'planned' },
         { service: 'delivery', state: 'planned' },
       ],
       solution: 'led',
@@ -621,11 +630,11 @@ const halvering: Account = {
       },
       tender: {
         source: 'CQuel network', approached: 31, invited: 5, invitedOn: '2 Sep 2026', matchedOn: '30 Sep 2026',
-        brief: 'Workstream brief', briefAgreedOn: '29 Aug 2026',
+        brief: 'Package brief', briefAgreedOn: '29 Aug 2026',
         offers: { received: 4, partial: 0, noResponse: 1, summary: '4 of 5 in.' },
       },
       needs: [],
-      projects: o(5, 6).map((id) => p(id, 5)),
+      projects: o(5, 6).map((id) => p(id, 3)),
       activity: [
         { date: '14 Oct', title: 'Package ended · supplier outside CQuel', text: 'The customer kept its facilities contractor for the lighting.' },
         { date: '30 Sep', title: 'Results sent to you', text: '4 offers compared.' },
@@ -635,9 +644,11 @@ const halvering: Account = {
       lead: 'Rich Amos',
     },
     {
-      id: 'hp-waermewerk', batchId: 'offices', name: 'Heat pumps · Wärmewerk', service: 'pricing',
+      // One supplier asked for a price: Tendering with one supplier (was Pricing, 11 Dec).
+      id: 'hp-waermewerk', batchId: 'offices', name: 'Heat pumps · Wärmewerk', service: 'tendering',
       phases: [
-        { service: 'pricing', state: 'now', startedOn: '6 Oct 2026' },
+        { service: 'tendering', state: 'now', startedOn: '6 Oct 2026' },
+        { service: 'contracting', state: 'planned' },
         { service: 'delivery', state: 'planned' },
       ],
       solution: 'ashp', supplier: 'Wärmewerk Süd',
@@ -646,7 +657,7 @@ const halvering: Account = {
         kind: 'not_going_ahead', on: '13 Oct 2026',
         reason: 'The customer decided not to work with Wärmewerk Süd after reviewing their earlier installations. No prices were received.',
       },
-      pricing: { source: 'Incumbent', setOn: '6 Oct 2026', requestedOn: '8 Oct 2026' },
+      tender: { source: 'Incumbent', invited: 1, invitedOn: '8 Oct 2026' },
       needs: [],
       projects: o(25, 26, 27).map((id) => p(id, 1)),
       activity: [
@@ -684,7 +695,7 @@ const halvering: Account = {
     { date: '2 Oct', title: 'Solar PV · Missing roof data', text: 'Roof drawings requested for 3 assets', batchId: 'flagship' },
     {
       date: '28 Aug',
-      title: 'Solar PV · Estimates split in two',
+      title: 'Solar PV · Assessing split in two',
       text: "4 ready to tender, 3 missing roof data. Am Hafen 12 dropped: roof can't take panels.",
       batchId: 'flagship',
     },
@@ -736,12 +747,12 @@ const showcase: Account = {
       lead: 'Tamsin Quarrell',
       filesSummary: 'Site plan, roof report and electricity bills',
       buildingIds: RHEINPARK.map((x) => x.id),
-      route: ['indicative', 'scope', 'tender', 'delivery'],
+      route: ['assessing', 'scoping', 'tendering', 'contracting', 'delivery'],
       routeNotes: {
-        indicative: 'Cost and payback for roof only and roof with solar, so you can decide before anything is tendered.',
-        scope: 'Structural records and meter data are not complete yet.',
-        tender: 'We invite roofers and PV installers from our network.',
-        pricing: "Not needed: there's no existing supplier.",
+        assessing: 'Cost and payback for roof only and roof with solar, so you can decide before anything is tendered.',
+        scoping: 'Structural records and meter data are not complete yet.',
+        tendering: 'We invite roofers and PV installers from our network.',
+        contracting: 'Contract with the suppliers you choose.',
         delivery: 'Works planned around the tenants.',
       },
       firstDecision: {
@@ -758,7 +769,7 @@ const showcase: Account = {
       ],
       planProposed: '13 Oct 2026',
       upcoming: [
-        { stage: 'scope', label: 'Site visit, main building', why: "We'll book it once the structural records are in", owner: 'cquel' },
+        { stage: 'scoping', label: 'Site visit, main building', why: "We'll book it once the structural records are in", owner: 'cquel' },
       ],
       known: [
         { label: 'Sites', value: '4 buildings, the main building has the largest roof', source: 'Site plan' },
@@ -770,8 +781,8 @@ const showcase: Account = {
   ],
   workstreams: [
     {
-      id: 'pilot-solar', batchId: 'pilot', name: 'Roof + Solar PV', service: 'indicative',
-      phases: (['indicative', 'scope', 'tender', 'delivery'] as ServiceId[]).map((service) => ({ service, state: 'planned' as const })),
+      id: 'pilot-solar', batchId: 'pilot', name: 'Roof + Solar PV', service: 'assessing',
+      phases: (['assessing', 'scoping', 'tendering', 'contracting', 'delivery'] as ServiceId[]).map((service) => ({ service, state: 'planned' as const })),
       solution: 'solar',
       owner: 'you', proposed: true, now: '',
       gives: 'cost and payback for roof only and roof with solar',
@@ -791,8 +802,8 @@ const showcase: Account = {
       lead: 'Tamsin Quarrell',
     },
     {
-      id: 'pilot-ev', batchId: 'pilot', name: 'EV charging (optional)', service: 'indicative', optional: true,
-      phases: (['indicative', 'scope', 'tender', 'delivery'] as ServiceId[]).map((service) => ({ service, state: 'planned' as const })),
+      id: 'pilot-ev', batchId: 'pilot', name: 'EV charging (optional)', service: 'assessing', optional: true,
+      phases: (['assessing', 'scoping', 'tendering', 'contracting', 'delivery'] as ServiceId[]).map((service) => ({ service, state: 'planned' as const })),
       solution: 'ev',
       owner: 'you', proposed: true, now: '',
       gives: 'cost and payback, if you want to add charging',
@@ -805,12 +816,12 @@ const showcase: Account = {
   activity: [
     { date: '13 Oct', title: 'Plan proposed', text: 'Roof + Solar PV · 1 asset, EV charging · optional', batchId: 'pilot' },
     { date: '6 Oct', title: 'Files received', text: '14 files', batchId: 'pilot' },
-    { date: '5 Oct', title: 'Batch set up', text: '4 assets', batchId: 'pilot' },
+    { date: '5 Oct', title: 'Programme set up', text: '4 assets', batchId: 'pilot' },
   ],
   documents: [
     { name: 'Plan', type: 'PDF', meta: '13 Oct', action: 'Download', batchId: 'pilot' },
     { name: 'Your files', type: '14 files', meta: 'you sent · 6 Oct', action: 'View', batchId: 'pilot' },
-    { name: 'Indicative estimates', meta: 'After Estimates', muted: true, batchId: 'pilot' },
+    { name: 'Estimates', meta: 'After Assessing', muted: true, batchId: 'pilot' },
   ],
 }
 

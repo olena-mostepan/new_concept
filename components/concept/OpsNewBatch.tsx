@@ -102,7 +102,7 @@ function AssetPicker({
       <div className="flex items-center justify-between gap-3 border-b border-border-light px-4 py-2">
         <span className="s3 text-text-tertiary">
           {hits.length} {hits.length === 1 ? "asset" : "assets"}
-          {inCount > 0 && ` · ${inCount} in the batch`}
+          {inCount > 0 && ` · ${inCount} in the programme`}
         </span>
         {hits.length > 0 && (
           <Button type="link" onClick={() => onAll(!all)}>
@@ -212,7 +212,7 @@ export function OpsNewBatch() {
       return next;
     });
 
-  const missing = !chosen.length ? "Add at least one asset" : !existing && !name.trim() ? "Give the batch a name" : "";
+  const missing = !chosen.length ? "Add at least one asset" : !existing && !name.trim() ? "Give the programme a name" : "";
 
   const leave = () => router.push(existing ? hrefs.opsBatch(existing.id) : hrefs.ops);
   const tryClose = () => {
@@ -250,10 +250,10 @@ export function OpsNewBatch() {
         buildingIds: ids,
         route: [],
       });
-      if (!id) throw new Error("Could not create the batch");
+      if (!id) throw new Error("Could not create the programme");
       router.push(hrefs.opsBatch(id));
     } catch {
-      setError("We couldn't save the batch. Try again.");
+      setError("We couldn't save the programme. Try again.");
     }
   };
 
@@ -305,7 +305,7 @@ export function OpsNewBatch() {
     setAdded(n);
   };
 
-  const title = existing ? `Assets in ${existing.name}` : "New batch";
+  const title = existing ? `Assets in ${existing.name}` : "New programme";
   const subtitle = existing
     ? `${chosen.length} ${chosen.length === 1 ? "asset" : "assets"}`
     : `${account.customer} · only Ops sees it until you share the plan`;
@@ -328,7 +328,7 @@ export function OpsNewBatch() {
         {confirming ? (
           <div className="flex w-full flex-col gap-2 max-sm:border-t max-sm:border-border-light max-sm:pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:border-0 sm:pt-0">
             <p className="p6 text-text-primary">
-              {existing ? "Close without saving the assets?" : "Close without creating the batch?"}
+              {existing ? "Close without saving the assets?" : "Close without creating the programme?"}
             </p>
             <Button type="secondary" onClick={() => setConfirming(false)}>
               Keep editing
@@ -346,7 +346,7 @@ export function OpsNewBatch() {
               </p>
             )}
             <Button type="primary" size="large" disabled={Boolean(missing)} onClick={submit}>
-              {existing ? "Save assets" : "Create batch"}
+              {existing ? "Save assets" : "Create programme"}
             </Button>
           </div>
         )}
@@ -548,7 +548,7 @@ export function OpsNewBatch() {
                     {added && (
                       <p className="mr-auto flex items-center gap-1.5 p7 text-text-secondary" role="status">
                         <Icon name="check" size={16} className="text-icon-dark" />
-                        {added} is in the batch
+                        {added} is in the programme
                       </p>
                     )}
                     {!added && (!manual.name.trim() || !manual.city.trim()) && (
@@ -565,13 +565,13 @@ export function OpsNewBatch() {
         </main>
 
         <aside
-          aria-label="This batch"
+          aria-label="This programme"
           className="flex flex-col border-t border-border-dark bg-black-1 min-[1024px]:min-h-0 min-[1024px]:w-[380px] min-[1024px]:shrink-0 min-[1024px]:overflow-y-auto min-[1024px]:border-l min-[1024px]:border-t-0"
         >
           <div className="flex flex-col gap-5 p-5">
             {!existing && (
               <div className="space-y-4">
-                <p className="h7 text-text-primary">This batch</p>
+                <p className="h7 text-text-primary">This programme</p>
                 <label className="block">
                   <span className={labelClass}>Name</span>
                   <input
@@ -590,7 +590,7 @@ export function OpsNewBatch() {
                     placeholder="E.g. Cut carbon by 60% by 2030, starting with the shortest payback"
                     onChange={(e) => setGoal(e.target.value)}
                   />
-                  <span className="mt-1 block p7 text-text-secondary">In the customer&apos;s words. It shows at the top of the batch.</span>
+                  <span className="mt-1 block p7 text-text-secondary">In the customer&apos;s words. It shows at the top of the programme.</span>
                 </label>
               </div>
             )}
@@ -634,7 +634,7 @@ export function OpsNewBatch() {
 
             {!existing && (
               <p className="p7 text-text-secondary">
-                Next, on the batch page: add packages. Each runs services for one solution on some of these assets.
+                Next, on the programme page: add packages. Each runs services for one solution on some of these assets.
               </p>
             )}
           </div>

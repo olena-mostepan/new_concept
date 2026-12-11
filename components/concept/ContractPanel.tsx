@@ -9,10 +9,6 @@ function Soon({ label }: { label: string }) {
   );
 }
 
-export function PricingPanel() {
-  return <Soon label="Pricing" />;
-}
-
 export function ContractPanel() {
   return <Soon label="Contract" />;
 }

@@ -72,7 +72,7 @@ function decisionText(row: ProjectRow): {
     };
   if (row.decision === "scope")
     return {
-      text: `To Planning · ${short(row.decidedOn)}`,
+      text: `To Scoping · ${short(row.decidedOn)}`,
       emphasis: false,
       muted: false,
     };
@@ -88,9 +88,18 @@ function decisionText(row: ProjectRow): {
 }
 
 function columnsFor(w: Workstream): Column[] {
-  if (w.service === "tender") return ["step", "size", "brief", "check"];
-  if (w.service === "scope") return ["step", "gap", "survey"];
-  if (w.service === "pricing") {
+  if (w.service === "tendering") {
+    // One supplier pricing (was Pricing): show its prices instead of the brief columns.
+    if (w.projects.some((row) => row.price)) {
+      const columns: Column[] = ["step", "price"];
+      if (w.projects.some((row) => row.analysis)) columns.push("analysis");
+      if (w.projects.some((row) => row.decision)) columns.push("decision");
+      return columns;
+    }
+    return ["step", "size", "brief", "check"];
+  }
+  if (w.service === "scoping") return ["step", "gap", "survey"];
+  if (w.service === "contracting") {
     const columns: Column[] = ["step"];
     if (w.projects.some((row) => row.price)) columns.push("price");
     if (w.projects.some((row) => row.analysis)) columns.push("analysis");

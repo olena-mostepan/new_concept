@@ -23,7 +23,7 @@ export function endingTitle(account: Account, w: Workstream, lang: Lang = 'en'):
   return t(lang, 'Continued in {0}', to ? t(lang, service(to.service).label) : '')
 }
 
-/** Asset row outcome on the batch Assets tab: "Tender · supplier outside CQuel". */
+/** Asset row outcome on the programme Assets tab: "Tendering · supplier outside CQuel". */
 export function endingRowLine(account: Account, w: Workstream, lang: Lang = 'en'): string {
   return `${t(lang, service(w.service).label)} · ${endingWord(account, w, lang)}`
 }

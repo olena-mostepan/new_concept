@@ -19,10 +19,10 @@ function Inner() {
     );
   }
   if (
-    service === "indicative" ||
-    service === "scope" ||
-    service === "tender" ||
-    service === "pricing"
+    service === "assessing" ||
+    service === "scoping" ||
+    service === "tendering" ||
+    service === "contracting"
   ) {
     return (
       <Page>

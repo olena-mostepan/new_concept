@@ -29,8 +29,7 @@ export function ProjectRoute({
     if (!batch.route.includes(s.id))
       return {
         id: s.id,
-        label:
-          s.id === "tender" || s.id === "pricing" ? `or ${s.label}` : s.label,
+        label: s.label,
         state: "skip" as const,
         title: "Not required",
         detail: undefined as string | undefined,
@@ -50,7 +49,7 @@ export function ProjectRoute({
         state: "now" as const,
         title: `Now · in ${workstreamName}`,
         detail: presentedOn
-          ? `Estimate presented ${short(presentedOn)}`
+          ? `Estimates issued ${short(presentedOn)}`
           : undefined,
       };
     return {

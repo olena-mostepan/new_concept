@@ -128,7 +128,7 @@ export function OpsAssetView({ buildingId, packageId: forced }: { buildingId: st
     },
     { label: "In package", value: inPackage },
     {
-      label: "Batch",
+      label: "Programme",
       value: batch?.name ?? "—",
       href: batch ? hrefs.opsBatch(batch.id) : undefined,
     },
@@ -153,7 +153,7 @@ export function OpsAssetView({ buildingId, packageId: forced }: { buildingId: st
         crumbs={[
           { label: "Overview", href: hrefs.ops },
           {
-            label: batch?.name ?? "Batch",
+            label: batch?.name ?? "Programme",
             href: batch ? hrefs.opsBatch(batch.id) : hrefs.ops,
           },
           { label: w.name, href: hrefs.opsPackage(w.id) },

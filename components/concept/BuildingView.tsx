@@ -84,15 +84,15 @@ function assetAtTitle(sid: ServiceId, t: (en: string, ...args: unknown[]) => str
 /** Package page tab → workstream service id for current dot. */
 function packagePrimaryService(w: Workstream): ServiceId {
   const tab = packagePrimaryTab(w);
-  if (tab === "estimates") return "indicative";
-  if (tab === "survey") return "scope";
+  if (tab === "estimates") return "assessing";
+  if (tab === "survey") return "scoping";
   if (
     tab === "brief" ||
     tab === "supplier-matching" ||
     tab === "tender-results"
   )
-    return "tender";
-  if (tab === "contract") return "pricing";
+    return "tendering";
+  if (tab === "contract") return "contracting";
   return tab as ServiceId;
 }
 
@@ -123,7 +123,7 @@ export function BuildingView({ buildingId }: { buildingId: string }) {
   const crumbs = buildingCrumbs(account, buildingId, search, hrefs).map(
     ({ label, href }) => ({
       label:
-        label === "Overview" || label === "Batch" || label === "Assets"
+        label === "Overview" || label === "Programme" || label === "Assets"
           ? t(label)
           : label,
       href,
@@ -321,10 +321,10 @@ function setPackageQuery(
 
 function isServiceId(v: string): v is ServiceId {
   return (
-    v === "indicative" ||
-    v === "scope" ||
-    v === "tender" ||
-    v === "pricing" ||
+    v === "assessing" ||
+    v === "scoping" ||
+    v === "tendering" ||
+    v === "contracting" ||
     v === "delivery"
   );
 }
@@ -463,7 +463,7 @@ function assetHeaderFacts(
     ...(batch?.name
       ? [
           {
-            label: "Batch",
+            label: "Programme",
             value: batch.name,
             href: hrefs.batch(batch.id),
           } as FactItem,
@@ -567,7 +567,7 @@ function OverviewPanel({
         label: entry.label,
         lead: ended
           ? w.ending?.kind === "not_going_ahead" ||
-            (w.ending?.kind === "outside" && w.service !== "tender")
+            (w.ending?.kind === "outside" && w.service !== "tendering")
             ? ("ended" as const)
             : ("done" as const)
           : phase.state === "now"
@@ -710,15 +710,15 @@ function latestFactDate(
   const candidates: string[] = [];
   if (phase?.completedOn) candidates.push(phase.completedOn);
   if (phase?.startedOn) candidates.push(phase.startedOn);
-  if (serviceId === "indicative") {
+  if (serviceId === "assessing") {
     if (row.presentedOn) candidates.push(row.presentedOn);
     if (row.decidedOn) candidates.push(row.decidedOn);
   }
-  if (serviceId === "scope" && row.visit?.on) candidates.push(row.visit.on);
-  if (serviceId === "tender" && row.visit?.state === "done" && row.visit.on) {
+  if (serviceId === "scoping" && row.visit?.on) candidates.push(row.visit.on);
+  if (serviceId === "tendering" && row.visit?.state === "done" && row.visit.on) {
     candidates.push(row.visit.on);
   }
-  if (serviceId === "pricing" && row.decidedOn) candidates.push(row.decidedOn);
+  if (serviceId === "contracting" && row.decidedOn) candidates.push(row.decidedOn);
   if (!candidates.length) return "—";
   return short(candidates.reduce((a, b) => (parse(a) > parse(b) ? a : b)));
 }
@@ -759,31 +759,32 @@ function stepNotes(
   stepLabel: string,
   row: ProjectRow,
 ): string {
-  if (serviceId === "indicative") {
-    if (stepLabel === "Estimate" && row.estimate) return money(row.estimate);
-    if (stepLabel === "Presented" && row.presentedOn)
-      return short(row.presentedOn);
-    if (stepLabel === "Decision" && row.decision && row.decision !== "waiting")
+  if (serviceId === "assessing") {
+    if (stepLabel === "Estimating" && row.estimate) return money(row.estimate);
+    if (stepLabel === "Issued" && row.decision && row.decision !== "waiting")
       return decisionLabel(row);
+    if (stepLabel === "Issued" && row.presentedOn)
+      return short(row.presentedOn);
   }
-  if (serviceId === "scope") {
-    if (stepLabel === "Gap found" && row.gap) return row.gap;
+  if (serviceId === "scoping") {
+    if (stepLabel === "Finding gaps" && row.gap) return row.gap;
     if (
-      stepLabel === "Survey done" &&
+      stepLabel === "Checking info" &&
       row.visit?.state === "done" &&
       row.visit.on
     ) {
       return short(row.visit.on);
     }
   }
-  if (serviceId === "tender") {
+  if (serviceId === "tendering") {
     if (stepLabel === "Supplier chosen" && item.workstream.supplier) {
       return item.workstream.supplier;
     }
   }
-  if (serviceId === "pricing") {
-    if (stepLabel === "Decision" && row.decision && row.decision !== "waiting")
-      return decisionLabel(row);
+  if (serviceId === "contracting") {
+    if (stepLabel === "Introductions" && item.workstream.supplier) {
+      return item.workstream.supplier;
+    }
   }
   return "";
 }
@@ -795,7 +796,7 @@ function assetServiceFactsForTab(
   const { workstream: w } = item;
   const row = rowForService(item, serviceId);
   if (!phaseStarted(w, serviceId)) return [];
-  if (serviceId === "indicative") {
+  if (serviceId === "assessing") {
     const facts: FactItem[] = [];
     if (row.estimate) facts.push({ label: "Cost", value: money(row.estimate) });
     if (row.paybackYears !== undefined) {
@@ -812,7 +813,7 @@ function assetServiceFactsForTab(
     }
     return facts;
   }
-  if (serviceId === "scope") {
+  if (serviceId === "scoping") {
     const facts: FactItem[] = [];
     if (row.gap) facts.push({ label: "Open gap", value: row.gap });
     if (row.visit) {
@@ -822,7 +823,7 @@ function assetServiceFactsForTab(
     if (sc && sc !== "—") facts.push({ label: "Scope", value: sc });
     return facts;
   }
-  if (serviceId === "tender") {
+  if (serviceId === "tendering") {
     const facts: FactItem[] = [];
     if (w.supplier) facts.push({ label: "Supplier", value: w.supplier });
     if (row.price)
@@ -830,6 +831,7 @@ function assetServiceFactsForTab(
         label: "Price for this asset",
         value: moneyOne(row.price),
       });
+    if (row.analysis) facts.push({ label: "Analysis", value: row.analysis });
     if (row.visit?.state === "done") {
       const detail = row.visit.detail
         ? shortFact(row.visit.detail)
@@ -845,19 +847,10 @@ function assetServiceFactsForTab(
     }
     return facts;
   }
-  if (serviceId === "pricing") {
+  if (serviceId === "contracting") {
     const facts: FactItem[] = [];
+    if (w.supplier) facts.push({ label: "Supplier", value: w.supplier });
     if (row.price) facts.push({ label: "Price", value: moneyOne(row.price) });
-    if (row.analysis) facts.push({ label: "Analysis", value: row.analysis });
-    if (row.decision) {
-      facts.push({
-        label: "Your decision",
-        value:
-          row.decision === "waiting"
-            ? "Waiting for your decision"
-            : decisionLabel(row),
-      });
-    }
     return facts;
   }
   return [];

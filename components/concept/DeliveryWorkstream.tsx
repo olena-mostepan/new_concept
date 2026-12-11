@@ -106,47 +106,51 @@ function routeFor(w: Workstream, row: ProjectRow) {
   };
   if (w.id === "ev-voltreny") {
     return {
-      indicative: {
+      assessing: {
         state: "done" as const,
         title: "Done 30 May",
         detail: "€23–28k",
       },
-      scope: {
+      scoping: {
         state: "skip" as const,
         title: "Not required",
         detail: "Car park plans were enough",
       },
-      tender: {
+      tendering: {
         state: "done" as const,
         title: "Done 5 Aug",
         detail: "Voltreny chosen",
       },
-      pricing: {
-        state: "skip" as const,
-        title: "Not required",
-        detail: "The supplier comes from the tender",
+      contracting: {
+        state: "done" as const,
+        title: "Done 6 Aug",
+        detail: "Contract signed",
       },
       delivery: now,
     };
   }
   if (w.id === "ev-be") {
     return {
-      indicative: {
+      assessing: {
         state: "skip" as const,
         title: "Not required",
         detail: "Same Voltreny contract as Flagship",
       },
-      scope: {
+      scoping: {
         state: "skip" as const,
         title: "Not required",
         detail: "Same Voltreny contract as Flagship",
       },
-      tender: {
+      tendering: {
         state: "skip" as const,
         title: "Not required",
         detail: "Same Voltreny contract as Flagship",
       },
-      pricing: { state: "skip" as const, title: "Not required" },
+      contracting: {
+        state: "skip" as const,
+        title: "Not required",
+        detail: "Same Voltreny contract as Flagship",
+      },
       delivery: now,
     };
   }
@@ -216,7 +220,7 @@ export function DeliveryProject({
               icon="chevron-right"
               iconPosition="right"
             >
-              View batch
+              View programme
             </Button>
           </>
         }
@@ -226,7 +230,7 @@ export function DeliveryProject({
           <DetailsGrid
             items={[
               {
-                label: "Batch",
+                label: "Programme",
                 value: (
                   <Link
                     href={hrefs.batch(batch.id)}

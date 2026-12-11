@@ -10,7 +10,6 @@ export type PackageTabId =
   | "brief"
   | "supplier-matching"
   | "tender-results"
-  | "pricing"
   | "contract"
   | "delivery";
 
@@ -36,11 +35,11 @@ function hasOpenVisit(w: Workstream) {
 }
 
 function hasContract(w: Workstream) {
-  if (w.service === "pricing" && w.pricing?.contractOn) return true;
+  if (w.service === "contracting" && w.pricing?.contractOn) return true;
   return w.phases.some(
     (phase) =>
       phase.state !== "planned" &&
-      phase.service === "pricing" &&
+      phase.service === "contracting" &&
       Boolean(phase.pricing?.contractOn),
   );
 }
@@ -53,10 +52,10 @@ export function opsTabsFor(w: Workstream) {
     label: string;
     dot?: boolean;
   }> = [{ id: "overview", label: "Overview" }];
-  const indicative = w.phases.find((p) => p.service === "indicative");
+  const assessing = w.phases.find((p) => p.service === "assessing");
   if (
-    w.service === "indicative" ||
-    (indicative && indicative.state !== "planned")
+    w.service === "assessing" ||
+    (assessing && assessing.state !== "planned")
   ) {
     tabs.push({
       id: "estimates",
@@ -75,8 +74,8 @@ export function tabsFor(w: Workstream, account: Account) {
 
 function tabsForLive(w: Workstream, account: Account) {
   const current = packagePrimaryTab(w);
-  const inheritedEstimates = phaseIsInheritedFrom(w, account, "indicative");
-  const inheritedTender = phaseIsInheritedFrom(w, account, "tender");
+  const inheritedEstimates = phaseIsInheritedFrom(w, account, "assessing");
+  const inheritedTender = phaseIsInheritedFrom(w, account, "tendering");
   const tabs: Array<{
     id: PackageTabId;
     label: string;
@@ -84,7 +83,7 @@ function tabsForLive(w: Workstream, account: Account) {
     from?: boolean;
     service?: ServiceId;
   }> = [{ id: "overview", label: "Overview" }];
-  const estimates = viewFor(w, "indicative");
+  const estimates = viewFor(w, "assessing");
   if (
     estimates &&
     (presentedTotal(estimates).count > 0 ||
@@ -93,7 +92,7 @@ function tabsForLive(w: Workstream, account: Account) {
     tabs.push({
       id: "estimates",
       label: "Estimates",
-      service: "indicative",
+      service: "assessing",
       from: inheritedEstimates,
       dot:
         !inheritedEstimates &&
@@ -101,14 +100,14 @@ function tabsForLive(w: Workstream, account: Account) {
           estimates.projects.some((project) => project.decision === "waiting")),
     });
   }
-  if (started(w, "scope") && hasOpenVisit(w)) {
+  if (started(w, "scoping") && hasOpenVisit(w)) {
     tabs.push({
       id: "survey",
       label: "Survey",
       dot: current === "survey",
     });
   }
-  const tender = viewFor(w, "tender");
+  const tender = viewFor(w, "tendering");
   if (tender) {
     tabs.push({
       id: "brief",
@@ -134,13 +133,12 @@ function tabsForLive(w: Workstream, account: Account) {
       });
     }
   }
-  if (started(w, "pricing"))
+  if (started(w, "contracting") || hasContract(w))
     tabs.push({
-      id: "pricing",
-      label: "Pricing",
-      dot: current === "pricing",
+      id: "contract",
+      label: "Contract",
+      dot: current === "contract",
     });
-  if (hasContract(w)) tabs.push({ id: "contract", label: "Contract" });
   if (started(w, "delivery"))
     tabs.push({
       id: "delivery",
@@ -173,7 +171,6 @@ const SCOPE_SKIP = new Set<PackageTabId>([
 const SCOPE_ORDER: PackageTabId[] = [
   "survey",
   "tender-results",
-  "pricing",
   "contract",
   "delivery",
 ];

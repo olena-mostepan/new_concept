@@ -8,7 +8,6 @@ export type PackageTabId =
   | "survey"
   | "brief"
   | "tender-results"
-  | "pricing"
   | "contract"
   | "delivery";
 
@@ -25,16 +24,16 @@ export function packageStatusService(w: Workstream): ServiceId {
 export function packagePrimaryTab(w: Workstream): PackageTabId {
   if (isCompleted(w)) return "delivery";
   switch (w.service) {
-    case "indicative":
+    case "assessing":
       return "estimates";
-    case "scope":
+    case "scoping":
       return "survey";
-    case "tender": {
+    case "tendering": {
       const received = offersIn(w.tender?.offers);
       return received > 0 ? "tender-results" : "brief";
     }
-    case "pricing":
-      return "pricing";
+    case "contracting":
+      return "contract";
     case "delivery":
       return "delivery";
   }
@@ -44,17 +43,17 @@ const CTA: Record<
   ServiceId,
   { label: string; tab: PackageTabId }
 > = {
-  indicative: { label: "See estimates", tab: "estimates" },
-  scope: { label: "See surveys", tab: "survey" },
-  tender: { label: "See offers", tab: "tender-results" },
-  pricing: { label: "See prices", tab: "pricing" },
+  assessing: { label: "See estimates", tab: "estimates" },
+  scoping: { label: "See scope", tab: "survey" },
+  tendering: { label: "See offers", tab: "tender-results" },
+  contracting: { label: "See contract", tab: "contract" },
   delivery: { label: "See delivery", tab: "delivery" },
 };
 
 export function packageStatusCta(w: Workstream, lang: Lang = "en") {
   const sid = packageStatusService(w);
   const base = CTA[sid];
-  const tab = sid === "tender" ? packagePrimaryTab(w) : base.tab;
+  const tab = sid === "tendering" ? packagePrimaryTab(w) : base.tab;
   return { label: t(lang, base.label), tab };
 }
 

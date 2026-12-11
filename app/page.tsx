@@ -92,7 +92,7 @@ export default function HomePage() {
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--cq-accent)]">New concept</p>
               <p className="mt-1 text-lg font-semibold text-[#1E2832]">Batches, packages and assets — Ops</p>
-              <p className="text-sm text-[#4D5761]">The customer&apos;s pages plus what Ops does: create batches, add packages, fix assets, start estimates.</p>
+              <p className="text-sm text-[#4D5761]">The customer&apos;s pages plus what Ops does: create programmes, add packages, fix assets, start estimates.</p>
             </div>
             <span className="btn-primary self-start">Open concept</span>
           </Link>

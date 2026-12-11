@@ -211,13 +211,13 @@ export function DeliverySection() {
                 placeholder="Address or city"
               />
             </FilterField>
-            <FilterField label="Batch">
+            <FilterField label="Programme">
               <FilterSelect
-                label="Batch"
+                label="Programme"
                 value={batch}
                 onChange={(value) => write({ batch: value })}
               >
-                <option value="">All batches</option>
+                <option value="">All programmes</option>
                 {batches
                   .filter(
                     (b) =>
@@ -307,7 +307,7 @@ export function DeliverySection() {
                         <span className="s3 text-text-tertiary">
                           {WORDS.Package}
                         </span>
-                        <span className="s3 text-text-tertiary">Batch</span>
+                        <span className="s3 text-text-tertiary">Programme</span>
                         <span className="s3 text-text-tertiary">Delivery</span>
                         <span className="s3 text-text-tertiary">
                           {group.outcome ? "Outcome" : "Next step"}

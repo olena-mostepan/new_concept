@@ -71,9 +71,9 @@ const TYPE_LABEL: Record<
   { text: string; tip: string; aria: string }
 > = {
   batch: {
-    text: "BATCH",
-    tip: "Assets grouped around one goal. A batch can hold several packages.",
-    aria: "What is a batch?",
+    text: "PROGRAMME",
+    tip: "Assets grouped around one goal. A programme can hold several packages.",
+    aria: "What is a programme?",
   },
   package: {
     text: "PACKAGE",
@@ -302,7 +302,7 @@ export function workstreamSummary(
   const batches = new Set(list.map((w) => w.batchId)).size;
   const done = list.filter((w) => w.owner === "done").length;
   const live = list.length - done;
-  const batchWord = batches === 1 ? "batch" : "batches";
+  const batchWord = batches === 1 ? "programme" : "programmes";
   return `${nPackages(list.length)} across ${batches} ${batchWord} · ${live} in progress · ${done} done`;
 }
 
@@ -339,8 +339,8 @@ export function SummaryCards({
   const yours = responsibility === "you";
   const batchWord = plural(
     batches,
-    "Batch",
-    "Batches",
+    "Programme",
+    "Programmes",
   );
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -2076,7 +2076,7 @@ export function Route({
         return {
           key: s.service,
           label:
-            s.service === "tender" || s.service === "pricing"
+            s.service === "tendering" || s.service === "contracting"
               ? `or ${label}`
               : label,
           state: "skip",

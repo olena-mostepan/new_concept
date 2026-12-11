@@ -13,7 +13,7 @@ export function detailFallbackHref(
   const hrefs = hrefsForPath(pathname);
   const path = mainPath(pathname);
 
-  if (/^\/concept\/batches\/[^/]+/.test(path)) return hrefs.overview;
+  if (/^\/concept\/programmes\/[^/]+/.test(path)) return hrefs.overview;
 
   const pkg = path.match(/^\/concept\/packages\/([^/]+)/);
   if (pkg) {
@@ -37,17 +37,17 @@ export function detailFallbackHref(
   return hrefs.overview;
 }
 
-/** Full-screen workspaces (new batch) hide app chrome. */
+/** Full-screen workspaces (new programme) hide app chrome. */
 export function isFullscreenWorkspace(pathname: string) {
   const path = mainPath(pathname);
   // The supplier concept has its own portal header.
-  return path === `${BASE}/batches/new` || path.startsWith(`${BASE}/supplier`);
+  return path === `${BASE}/programmes/new` || path.startsWith(`${BASE}/supplier`);
 }
 
 export function isDetail(pathname: string) {
   if (isFullscreenWorkspace(pathname)) return false;
   const path = mainPath(pathname);
-  if (/^\/concept\/batches\/[^/]+/.test(path)) return true;
+  if (/^\/concept\/programmes\/[^/]+/.test(path)) return true;
   if (/^\/concept\/packages\/[^/]+/.test(path)) return true;
   if (/^\/concept\/assets\/[^/]+/.test(path)) return true;
   if (/^\/concept\/projects\/.+/.test(path)) return true;

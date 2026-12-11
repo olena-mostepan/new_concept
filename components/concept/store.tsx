@@ -202,7 +202,7 @@ export function ConceptStoreProvider({ children }: { children: ReactNode }) {
         });
         a.activity.unshift({
           date: today,
-          title: "Batch created",
+          title: "Programme created",
           text: `${buildingIds.length} ${buildingIds.length === 1 ? "property" : "properties"}`,
           batchId: id,
         });
@@ -376,10 +376,9 @@ export function ConceptStoreProvider({ children }: { children: ReactNode }) {
         const w = a.workstreams.find((x) => x.id === workstreamId);
         const row = w?.projects.find((x) => x.buildingId === buildingId);
         if (!w || !row || row.decision !== "waiting") return;
-        const decisionStep = service(w.service).steps.indexOf("Decision");
+        // The decision sits between services: the row stays on its last step (Assessing · Issued).
         row.decision = choice;
         row.decidedOn = TODAY;
-        if (decisionStep >= 0) row.step = decisionStep;
       }),
     agreeScope: (workstreamId, buildingId) =>
       update((a) => {

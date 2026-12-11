@@ -66,7 +66,7 @@ export function SurveysTab({
       if (value) sp.set(key, value);
       else sp.delete(key);
     }
-    router.replace(`${hrefs.service("scope")}?${sp.toString()}`);
+    router.replace(`${hrefs.service("scoping")}?${sp.toString()}`);
   };
 
   const needle = q.trim().toLowerCase();
@@ -99,13 +99,13 @@ export function SurveysTab({
             placeholder="Address or city"
           />
         </FilterField>
-        <FilterField label="Batch" className="min-w-0 flex-1 sm:max-w-[240px]">
+        <FilterField label="Programme" className="min-w-0 flex-1 sm:max-w-[240px]">
           <FilterSelect
-            label="Batch"
+            label="Programme"
             value={batch}
             onChange={(value) => write({ batch: value })}
           >
-            <option value="">All batches</option>
+            <option value="">All programmes</option>
             {batches.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -172,7 +172,7 @@ export function SurveysTab({
                       <thead className="border-b border-border-light">
                         <tr>
                           <th className={th}>{WORDS.Package}</th>
-                          <th className={th}>Batch</th>
+                          <th className={th}>Programme</th>
                           <th className={th}>Service</th>
                           <th className={th}>Visits</th>
                           <th className={th}>Status</th>

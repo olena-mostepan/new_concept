@@ -133,14 +133,14 @@ export function BatchesIndex() {
 
   const batchCountLabel = plural(
     batches.length,
-    "Batch",
-    "Batches",
+    "Programme",
+    "Programmes",
   );
 
   return (
     <div>
       <PageHeader
-        title={t("Batches")}
+        title={t("Programmes")}
         actions={
           <p className="p7 text-text-secondary">
             {t(
@@ -156,7 +156,7 @@ export function BatchesIndex() {
         <FilterField label={t("Search")}>
           <FilterSearch
             value={q}
-            placeholder={t("Batch name")}
+            placeholder={t("Programme name")}
             onChange={(value) => write({ q: value })}
           />
         </FilterField>
@@ -204,7 +204,7 @@ export function BatchesIndex() {
           className="grid items-center gap-x-6 border-b border-border-light px-6 py-2 s3 text-text-tertiary"
           style={{ gridTemplateColumns: columns }}
         >
-          <span>{t("Batch")}</span>
+          <span>{t("Programme")}</span>
           <span>{words.Assets}</span>
           <span>{t("Projects")}</span>
           <span>{t("Where projects are")}</span>
@@ -214,7 +214,7 @@ export function BatchesIndex() {
         </div>
         {shown.length === 0 ? (
           <p className="px-6 py-8 p6 text-text-secondary">
-            {t("No batches match.")}{" "}
+            {t("No programmes match.")}{" "}
             <button
               type="button"
               className="btn-link"

@@ -4,7 +4,7 @@ import { WORDS } from "@/lib/concept/words";
 /**
  * Two versions of the concept, no toggle between them:
  * - Ops (the main prototype) at /concept: the customer's pages plus what Ops does
- *   (create batches, add packages, fix assets, start estimates).
+ *   (create programmes, add packages, fix assets, start estimates).
  * - Customer at /concept/customer: the same pages, read the way the customer sees them.
  */
 export const BASE = "/concept";
@@ -65,23 +65,23 @@ function makeHrefs(base: string) {
     const query = sp.toString();
     return `${base}/packages/${id}${query ? `?${query}` : ""}`;
   };
-  const batch = (id: string) => `${base}/batches/${id}`;
+  const batch = (id: string) => `${base}/programmes/${id}`;
   return {
     overview: base,
     /** Alias of overview, so older links keep working. */
     portfolio: base,
     buildings: `${base}/assets`,
     building,
-    batches: `${base}/batches`,
+    batches: `${base}/programmes`,
     batch,
     workstreams: (s?: ServiceId) => `${base}/packages${s ? `?service=${s}` : ""}`,
     service: (s: ServiceId) => `${base}/services/${s}`,
     workstream,
     project: (workstreamId: string, buildingId: string) => `${base}/assets/${buildingId}?project=${workstreamId}`,
-    newBatch: `${base}/batches/new`,
+    newBatch: `${base}/programmes/new`,
     /* Ops actions live on the main pages now; these names are kept for existing callers. */
     ops: base,
-    opsNewBatch: `${base}/batches/new`,
+    opsNewBatch: `${base}/programmes/new`,
     opsBatch: batch,
     opsPackage: (id: string) => workstream(id),
     opsAsset: (buildingId: string, opts?: { package?: string }) =>

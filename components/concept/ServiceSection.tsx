@@ -57,9 +57,9 @@ const rowGrid = {
 };
 
 function serviceColumn(serviceId: ServiceId, w: Workstream, lang: Lang) {
-  if (serviceId === "scope") return splitLine(surveyLine(w));
-  if (serviceId === "tender") return splitLine(suppliersLine(w));
-  if (serviceId === "pricing") return splitLine(priceLine(w));
+  if (serviceId === "scoping") return splitLine(surveyLine(w));
+  if (serviceId === "tendering") return splitLine(suppliersLine(w));
+  if (serviceId === "contracting") return splitLine(priceLine(w));
   const estimate = presentedTotal(w, lang);
   return {
     main: estimate.count ? estimate.text : "—",
@@ -90,7 +90,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
   const router = useRouter();
   const params = useSearchParams();
   const def = service(serviceId);
-  const surveys = serviceId === "scope" && params.get("tab") === "surveys";
+  const surveys = serviceId === "scoping" && params.get("tab") === "surveys";
   const q = params.get("q") ?? "";
   const batch = params.get("batch") ?? "";
   const solution = params.get("solution") ?? "";
@@ -132,7 +132,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
     responsibility === "you" ? live.filter((w) => w.owner === "you") : live;
   const pastShown = responsibility === "you" ? [] : past;
   const decision =
-    serviceId === "indicative"
+    serviceId === "assessing"
       ? liveShown.filter(
           (w) =>
             w.owner === "you" &&
@@ -150,7 +150,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
     {
       id: "decision",
       title:
-        serviceId === "scope"
+        serviceId === "scoping"
           ? t("Needs your input")
           : t("Needs your decision"),
       rows: byRecentChange(decision),
@@ -197,7 +197,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
         title={t(def.label)}
         changedKey
       />
-      {serviceId === "scope" && (
+      {serviceId === "scoping" && (
         <div className="mt-4 flex gap-6 border-b border-border-light">
           <button
             type="button"
@@ -237,7 +237,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
           </button>
         </div>
       )}
-      {serviceId === "tender" && (
+      {serviceId === "tendering" && (
         <div className="mt-4 flex gap-6 border-b border-border-light">
           <span className="-mb-px border-b-2 border-brand-6 pb-2 p6 text-text-primary">
             {words.Packages} ({listed})
@@ -256,7 +256,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
         </div>
       ) : (
         <>
-          <FilterBar selects={serviceId === "pricing" ? 3 : 2}>
+          <FilterBar selects={serviceId === "contracting" ? 3 : 2}>
             <FilterField label={t("Search")}>
               <FilterSearch
                 value={q}
@@ -264,13 +264,13 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
                 placeholder={t("Address or city")}
               />
             </FilterField>
-            <FilterField label={t("Batch")}>
+            <FilterField label={t("Programme")}>
               <FilterSelect
-                label={t("Batch")}
+                label={t("Programme")}
                 value={batch}
                 onChange={(value) => write({ batch: value })}
               >
-                <option value="">{t("All batches")}</option>
+                <option value="">{t("All programmes")}</option>
                 {batches
                   .filter((b) => optionSource.some((w) => w.batchId === b.id))
                   .map((b) => (
@@ -294,7 +294,7 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
                 ))}
               </FilterSelect>
             </FilterField>
-            {serviceId === "pricing" && (
+            {serviceId === "contracting" && (
               <FilterField label={t("Supplier")}>
                 <FilterSelect
                   label={t("Supplier")}
@@ -360,14 +360,14 @@ export function ServiceSection({ serviceId }: { serviceId: ServiceId }) {
                           {words.Package}
                         </span>
                         <span className="s3 text-text-tertiary">
-                          {t("Batch")}
+                          {t("Programme")}
                         </span>
                         <span className="s3 text-text-tertiary">
-                          {serviceId === "scope"
+                          {serviceId === "scoping"
                             ? t("Surveys")
-                            : serviceId === "tender"
+                            : serviceId === "tendering"
                               ? t("Suppliers")
-                              : serviceId === "pricing"
+                              : serviceId === "contracting"
                                 ? t("Price")
                                 : t("Estimate")}
                         </span>

@@ -34,7 +34,6 @@ import { formatDate } from "@/lib/concept/i18n/format";
 import { t, type Lang } from "@/lib/concept/i18n";
 import { useConceptI18n } from "./useConceptI18n";
 import {
-  pricingNotNeeded,
   service as serviceDef,
   SERVICES,
   SERVICE_LABEL,
@@ -147,7 +146,7 @@ function countEndedAssets(account: Account, batch: Batch): number {
   ).length;
 }
 
-/** "After Tender · 9 Oct" for a package that continued from another one. */
+/** "After Tendering · 9 Oct" for a package that continued from another one. */
 function afterLine(account: Account, w: Workstream, lang: Lang): string | null {
   if (w.from?.kind !== "continued") return null;
   const src = getWorkstream(account, w.from.workstreamId);
@@ -231,7 +230,7 @@ function countMovedOnlyAssets(account: Account, batch: Batch): number {
 }
 
 function closedPackageFootprint(w: Workstream): number {
-  const est = w.phases.find((ph) => ph.service === "indicative");
+  const est = w.phases.find((ph) => ph.service === "assessing");
   const snap = est?.projects;
   if (snap?.length) {
     return new Set(snap.map((p) => p.buildingId)).size;
@@ -292,16 +291,13 @@ function PilotDashboard({
   const needs = all.flatMap((w) =>
     w.needs.filter((need) => need.owner === "you" && !need.received),
   );
-  // Services this batch skips (e.g. Pricing with no existing supplier) are left out of the pilot plan.
+  // Services this programme skips are left out of the pilot plan.
   const stages = routeStages(account, batch)
     .filter((stage) => stage.state !== "skip")
     .map((stage) => ({ ...stage, label: tr(stage.label), caption: tr(stage.caption) }));
   const notes = Object.fromEntries(
     stages.map((stage) => {
-      const skipped = stage.id === "pricing" && stage.state === "skip";
-      const text = skipped
-        ? pricingNotNeeded
-        : SERVICE_LABEL[stage.id as keyof typeof SERVICE_LABEL];
+      const text = SERVICE_LABEL[stage.id as keyof typeof SERVICE_LABEL];
       return [stage.id, { text: tr(text), muted: stage.state === "skip" }];
     }),
   );
@@ -375,11 +371,11 @@ function PilotDashboard({
             <h2 className="h6 text-text-primary">
               {proposed
                 ? tr("Agree the plan for {0}", included.map((w) => tr(w.name)).join(", "))
-                : tr("Estimates under way for {0}", included.map((w) => tr(w.name)).join(", "))}
+                : tr("Assessing under way for {0}", included.map((w) => tr(w.name)).join(", "))}
             </h2>
             {proposed && batch.firstDecision && (
               <p className="p6 text-text-secondary">
-                {tr("Estimates cost {0}. After the business case, you decide whether to go on.", tr(batch.firstDecision.cost))}
+                {tr("Assessing costs {0}. After the business case, you decide whether to go on.", tr(batch.firstDecision.cost))}
               </p>
             )}
             {!proposed && (
@@ -389,10 +385,10 @@ function PilotDashboard({
             )}
           </div>
           {!proposed && included[0] && (
-            /* After agreeing nothing waits on her here: the strong button is the one way on (design system), to the package's Estimates. */
+            /* After agreeing nothing waits on her here: the strong button is the one way on (design system), to the package's Assessing. */
             <div className="flex shrink-0 flex-col items-end gap-2">
               <Button type="strong" size="large" icon="chevron-right" iconPosition="right" href={hrefs.workstream(included[0].id)}>
-                {tr("Open Estimates")}
+                {tr("Open Assessing")}
               </Button>
             </div>
           )}
@@ -443,7 +439,7 @@ function PilotDashboard({
                         ? tr("Optional · you decide later")
                         : proposed
                           ? tr("In this plan")
-                          : tr("Estimates · started {0}", formatDate(batch.planAgreed ?? "", lang))}
+                          : tr("Assessing · started {0}", formatDate(batch.planAgreed ?? "", lang))}
                     </span>
                     <ServiceIcon
                       service={(w.solution === "ev" ? "ev-charging" : "solar-pv") as ServiceId}
@@ -556,7 +552,7 @@ export function PilotRail({ account, batch }: { account: Account; batch: Batch }
           <div className="relative overflow-hidden border-b border-status-info-border bg-status-info-bg px-8 pb-5 pt-6">
             <div className="relative flex flex-col gap-1">
               <span className="flex items-center gap-1 s3 text-text-tertiary">
-                {tr("Batch")}
+                {tr("Programme")}
                 <span className="-my-1">
                   <TypeLabelInfo kind="batch" />
                 </span>

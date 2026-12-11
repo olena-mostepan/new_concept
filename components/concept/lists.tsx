@@ -47,7 +47,7 @@ export function WorkstreamTable({
       <thead className="border-b border-border-light">
         <tr>
           <th className={cn(th, "w-[30%]")}>{words.Package}</th>
-          {showBatch && <th className={cn(th, "w-[16%]")}>{t("Batch")}</th>}
+          {showBatch && <th className={cn(th, "w-[16%]")}>{t("Programme")}</th>}
           <th className={cn(th, "w-36")}>{t("Progress")}</th>
           <th className={th}>{t("Next")}</th>
           <th className={cn(th, "w-36")}>{t("With")}</th>

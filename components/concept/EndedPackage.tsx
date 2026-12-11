@@ -81,7 +81,7 @@ export function EndedSteps({
   // Supplier outside CQuel completes a tender (a supplier was chosen). Anywhere else the work stopped where it was.
   const stopped =
     ending.kind === "not_going_ahead" ||
-    (ending.kind === "outside" && sid !== "tender");
+    (ending.kind === "outside" && sid !== "tendering");
   if (stopped) {
     const reached = reachedStep ?? stepReached(w, sid);
     const done = labels.slice(0, reached + 1).map((label) => ({

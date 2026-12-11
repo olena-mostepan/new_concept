@@ -65,9 +65,9 @@ function CustomerBatchPage() {
       <Page>
         <PageHeader
           crumbs={[{ label: t("Overview"), href: hrefs.overview }]}
-          title={b?.name ?? t("Batch")}
+          title={b?.name ?? t("Programme")}
           meta={t(
-            "This batch isn't shared with the customer yet. It appears here once ops propose the plan.",
+            "This programme isn't shared with the customer yet. It appears here once ops propose the plan.",
           )}
         />
       </Page>

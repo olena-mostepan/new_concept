@@ -44,7 +44,7 @@ export interface AssetCheckBundle {
   items: Record<CheckKey, CheckItemState>;
   files: AssetFile[];
   history: AssetHistoryEvent[];
-  /** Estimates step index on this package: 0 Data collected, 1 Estimate, … */
+  /** Assessing step index on this package: 0 Collecting inputs, 1 Estimating, 2 Issued. */
   projectStep: number;
   estimateStartedOn?: string;
   blockedSince?: string;
@@ -70,7 +70,7 @@ export const CHECKS: Record<
   ServiceId,
   Partial<Record<SolutionId, CheckDef[]>>
 > = {
-  indicative: {
+  assessing: {
     solar: [
       {
         key: "address",
@@ -127,7 +127,7 @@ export const CHECKS: Record<
       },
     ],
   },
-  scope: {
+  scoping: {
     solar: [
       { key: "survey", name: "Site survey", short: "Survey", required: true, icon: "building" },
       { key: "drawings", name: "Roof drawings", short: "drawings", required: true, file: true, uploadLabel: "Upload drawings", icon: "solar" },
@@ -136,13 +136,13 @@ export const CHECKS: Record<
       { key: "survey", name: "Site survey", short: "Survey", required: true, icon: "building" },
     ],
   },
-  tender: {
+  tendering: {
     solar: [
       { key: "brief", name: "Brief signed off", short: "Brief", required: true, icon: "document" },
       { key: "photos", name: "Site photos", short: "photos", required: true, file: true, uploadLabel: "Upload photos", icon: "building" },
     ],
   },
-  pricing: {
+  contracting: {
     solar: [
       { key: "supplier", name: "Supplier on the package", short: "Supplier", required: true, icon: "building" },
       { key: "spec", name: "Specification", short: "spec", required: true, icon: "document" },
@@ -179,7 +179,7 @@ export const STATE_WORD: Record<ItemStateKind, string> = {
   edit: "editing",
 };
 
-/** Seed bundles for Solar PV · Estimates (live), 6 assets. */
+/** Seed bundles for Solar PV · Assessing (live), 6 assets. */
 export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
   return {
     f6: {
@@ -195,7 +195,7 @@ export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
       },
       files: [],
       history: [
-        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Estimates" },
+        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Assessing" },
       ],
     },
     f2: {
@@ -220,7 +220,7 @@ export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
         { name: "Kelmsdorfer_layout.pdf", type: "PDF", what: "Layout" },
       ],
       history: [
-        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Estimates" },
+        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Assessing" },
         { date: "12 Jun", title: "File added", detail: "Kelmsdorfer_roof_A.pdf" },
       ],
     },
@@ -245,7 +245,7 @@ export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
       },
       files: [{ name: "Dachplan_Halle_A.pdf", type: "PDF", what: "Roof plan" }],
       history: [
-        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Estimates" },
+        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Assessing" },
         { date: "28 Oct", title: "File added", detail: "Dachplan_Halle_A.pdf" },
       ],
     },
@@ -265,7 +265,7 @@ export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
         { name: "Bills_2025.zip", type: "ZIP", what: "Bills" },
       ],
       history: [
-        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Estimates" },
+        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Assessing" },
         { date: "30 Oct", title: "Estimate started", detail: "Roof area 860 m²" },
         {
           date: "28 Oct",
@@ -290,7 +290,7 @@ export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
         { name: "Halverkamp_plans.pdf", type: "PDF", what: "Site or floor plans" },
       ],
       history: [
-        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Estimates" },
+        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Assessing" },
         {
           date: "22 Oct",
           title: "Usable roof area added",
@@ -315,7 +315,7 @@ export function seedOpsEstimatesAssets(): Record<string, AssetCheckBundle> {
         { name: "Lindenhof_roof.pdf", type: "PDF", what: "Roof drawings" },
       ],
       history: [
-        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Estimates" },
+        { date: "1 Sep", title: "Added to package", detail: "Solar PV · Assessing" },
       ],
     },
   };

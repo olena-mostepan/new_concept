@@ -51,7 +51,7 @@ export function BatchesCard({ account }: { account: Account }) {
   const batches = account.batches.filter((b) => b.planState !== "draft");
   return (
     <Card
-      title="Batches"
+      title="Programmes"
       bodyClassName="p-0"
     >
       <ul className="divide-y divide-border-light">
@@ -75,7 +75,7 @@ export function BatchesCard({ account }: { account: Account }) {
                   href={hrefs.batch(b.id)}
                   className="h8 shrink-0 text-text-primary underline underline-offset-[3px] decoration-border-dark"
                 >
-                  View batch
+                  View programme
                 </Link>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">

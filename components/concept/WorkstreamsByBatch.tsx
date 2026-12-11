@@ -202,13 +202,13 @@ export function WorkstreamsByBatch({ serviceId }: { serviceId?: ServiceId }) {
         <FilterField label={t("Search")}>
           <FilterSearch value={q} onChange={(value) => write({ q: value })} />
         </FilterField>
-        <FilterField label={t("Batch")}>
+        <FilterField label={t("Programme")}>
           <FilterSelect
-            label={t("Batch")}
+            label={t("Programme")}
             value={batchId}
             onChange={(value) => write({ batch: value })}
           >
-            <option value="">{t("All batches")}</option>
+            <option value="">{t("All programmes")}</option>
             {batches.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -303,7 +303,7 @@ export function WorkstreamsByBatch({ serviceId }: { serviceId?: ServiceId }) {
                     href={hrefs.batch(b.id)}
                     className="h8 text-text-primary underline underline-offset-[3px] decoration-border-dark"
                   >
-                    {t("View batch")}
+                    {t("View programme")}
                   </Link>
                 </div>
               </header>

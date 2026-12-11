@@ -10,10 +10,9 @@ import type { Account, Workstream } from "./model";
 import { parse, short, type StepColumn } from "./derive";
 
 const ESTIMATE_STEP_LABELS = [
-  "Data collected",
-  "Estimate",
-  "Presented",
-  "Decision",
+  "Collecting inputs",
+  "Estimating",
+  "Issued",
 ] as const;
 
 export type AssetGroup = "blocked" | "started" | "ready";
@@ -117,7 +116,7 @@ export function recCell(
 }
 
 export function stepLabel(step: number): string {
-  return ESTIMATE_STEP_LABELS[step] ?? "Data collected";
+  return ESTIMATE_STEP_LABELS[step] ?? "Collecting inputs";
 }
 
 export function opsIndicativeSteps(

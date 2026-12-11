@@ -517,7 +517,7 @@ function FindBuilding({ account }: { account: Account }) {
           ref={input}
           type="search"
           value={q}
-          placeholder={t("Address, city or batch")}
+          placeholder={t("Address, city or programme")}
           onChange={(event) => {
             setQ(event.target.value);
             setOpen(true);
@@ -550,10 +550,10 @@ function FindBuilding({ account }: { account: Account }) {
               />
             ))
           )}
-          <p className="px-4 pb-1 pt-3 s3 text-text-tertiary">{t("Batches")}</p>
+          <p className="px-4 pb-1 pt-3 s3 text-text-tertiary">{t("Programmes")}</p>
           {batchHits.length === 0 ? (
             <p className="px-4 py-2 p6 text-text-secondary">
-              {t('No batches match "{0}"', query)}
+              {t('No programmes match "{0}"', query)}
             </p>
           ) : (
             batchHits.map((batch) => (
@@ -630,7 +630,7 @@ function Batches({ account }: { account: Account }) {
   const batches = customerBatches(account);
   if (batches.length < 2) return null;
   return (
-    <Card title={t("Batches")} bodyClassName="p-0" className="h-full">
+    <Card title={t("Programmes")} bodyClassName="p-0" className="h-full">
       <ul>
         {batches.map((batch, index) => {
           const facts = [

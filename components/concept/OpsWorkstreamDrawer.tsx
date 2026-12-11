@@ -284,7 +284,7 @@ export function OpsAddPackage({
                   <span className="min-w-0">
                     <span className="block h8 text-text-title">{s.label}</span>
                     <span className="block p7 text-text-secondary">{SERVICE_LINES[s.id]}</span>
-                    {!inPlan && <span className="mt-1 block p7 text-text-tertiary">Not in the batch plan yet. Adding it adds it to the plan.</span>}
+                    {!inPlan && <span className="mt-1 block p7 text-text-tertiary">Not in the programme plan yet. Adding it adds it to the plan.</span>}
                   </span>
                 </button>
               </li>
@@ -293,20 +293,20 @@ export function OpsAddPackage({
         </ul>
       </WsSection>
 
-      <WsSection title="Assets" hint="Which of the batch's assets this package covers.">
+      <WsSection title="Assets" hint="Which of the programme's assets this package covers.">
         <AssetPicker
           hits={batchAssets}
           isOn={(bid) => ids.includes(bid)}
           onToggle={toggleAsset}
           onAll={(on) => setIds(on ? batch.buildingIds : [])}
-          empty="This batch has no assets yet."
+          empty="This programme has no assets yet."
           countLabel="selected"
         />
       </WsSection>
 
       <WsSection
         title="What we need from the customer (optional)"
-        hint="Shown on their batch page under this package. They reply by email."
+        hint="Shown on their programme page under this package. They reply by email."
       >
         <div className="space-y-2">
           {needs.map((need, i) => (

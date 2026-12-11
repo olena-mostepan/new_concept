@@ -14,10 +14,10 @@ export const solutionLabel = (id: SolutionId) =>
   SOLUTION_OPTIONS.find((item) => item.id === id)?.label ?? id;
 
 export const SERVICE_LINES: Record<ServiceId, string> = {
-  indicative: "From CQuel data",
-  scope: "Surveys and checks",
-  tender: "Find and compare suppliers",
-  pricing: "Network or incumbent supplier",
+  assessing: "From CQuel data",
+  scoping: "What we need before tendering",
+  tendering: "Find and compare suppliers",
+  contracting: "Contract with the chosen supplier",
   delivery: "Start to handover",
 };
 
@@ -49,12 +49,12 @@ export function Stepper({ step }: { step: 1 | 2 }) {
     {
       n: 1 as const,
       title: "Assets",
-      text: "Choose the assets in the batch",
+      text: "Choose the assets in the programme",
     },
     {
       n: 2 as const,
       title: "Name and goal",
-      text: "Name the batch and set its goal",
+      text: "Name the programme and set its goal",
     },
   ];
   return (

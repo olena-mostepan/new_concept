@@ -44,7 +44,7 @@ export function workstreamCrumbs(
         tab: "overview",
       },
       {
-        label: batch?.name ?? "Batch",
+        label: batch?.name ?? "Programme",
         href: batch ? hrefs.batch(w.batchId) : hrefs.overview,
         tab: "overview",
       },
@@ -58,7 +58,7 @@ export function workstreamCrumbs(
       tab: "overview",
     },
     {
-      label: batch?.name ?? "Batch",
+      label: batch?.name ?? "Programme",
       href: batch ? hrefs.batch(batch.id) : hrefs.overview,
       tab: "overview",
     },
@@ -93,7 +93,7 @@ export function buildingCrumbs(
         tab: "overview",
       },
       {
-        label: batch?.name ?? "Batch",
+        label: batch?.name ?? "Programme",
         href: batch ? hrefs.batch(batch.id) : hrefs.overview,
         tab: "overview",
       },
@@ -126,7 +126,7 @@ export function buildingCrumbs(
           tab: "overview",
         },
         {
-          label: batch?.name ?? "Batch",
+          label: batch?.name ?? "Programme",
           href: batch ? hrefs.batch(batch.id) : hrefs.overview,
           tab: "overview",
         },
@@ -147,7 +147,7 @@ export function buildingCrumbs(
           tab: "overview",
         },
         {
-          label: batch?.name ?? "Batch",
+          label: batch?.name ?? "Programme",
           href: batch ? hrefs.batch(batch.id) : hrefs.overview,
           tab: "overview",
         },
@@ -183,7 +183,7 @@ export function activeCustomerTab(
     pathname.startsWith(hrefs.service(item.id)),
   );
   if (section) return section.id;
-  if (/^\/concept\/batches\/[^/]+/.test(pathname)) return "overview";
+  if (/^\/concept\/programmes\/[^/]+/.test(pathname)) return "overview";
   const workstream = pathname.match(/^\/concept\/packages\/([^/]+)/);
   if (workstream) {
     const w = getWorkstream(account, workstream[1]);

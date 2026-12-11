@@ -13,7 +13,7 @@ import {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 export const DELIVERY_PHASES: Array<{ id: DeliveryPhaseId; label: string; shortLabel: string; step: number }> = [
-  { id: 'start', label: 'Start', shortLabel: 'Start', step: 0 },
+  { id: 'start', label: 'Setup', shortLabel: 'Setup', step: 0 },
   { id: 'phase1', label: 'Design & survey', shortLabel: 'Design & survey', step: 1 },
   { id: 'phase2', label: 'Installation', shortLabel: 'Installation', step: 2 },
   { id: 'phase3', label: 'Commissioning', shortLabel: 'Commissioning', step: 3 },

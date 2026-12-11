@@ -1,12 +1,13 @@
 /**
  * Workstreams concept — data model.
- * Mirrors docs/concept/taxonomy.md: Portfolio → Batches · Workstreams · Projects.
- * Batch = buildings with a goal. Workstream = one solution, one set of projects, and its own route of services.
+ * Mirrors docs/concept/taxonomy.md: Portfolio → Programmes · Packages · Projects.
+ * In code a programme is still `Batch` and a package is still `Workstream` (11 Dec 2026 rename: UI words only).
+ * Programme = assets with a goal. Package = one solution, one set of projects, and its own route of services.
  */
 
 import type { AssetCheckBundle } from './checks'
 
-export type ServiceId = 'indicative' | 'scope' | 'tender' | 'pricing' | 'delivery'
+export type ServiceId = 'assessing' | 'scoping' | 'tendering' | 'contracting' | 'delivery'
 export type SolutionId = 'generic' | 'ev' | 'solar' | 'led' | 'ashp'
 
 /** Who the work is with right now — the one status customers see. */
@@ -24,64 +25,53 @@ export interface ServiceDef {
 
 export const SERVICES: ServiceDef[] = [
   {
-    id: 'indicative',
-    label: 'Estimates',
-    done: 'You have decided',
-    steps: ['Data collected', 'Estimate', 'Presented', 'Decision'],
+    id: 'assessing',
+    label: 'Assessing',
+    done: 'Estimates issued',
+    steps: ['Collecting inputs', 'Estimating', 'Issued'],
     happens: [
-      'We gather floor plans, current lighting and energy use for each project.',
+      'We gather floor plans, current equipment and energy use for each project.',
       'We work out cost and payback for each project.',
-      'We share the estimates with you, project by project.',
-      'You decide which projects go ahead.',
+      'We send you the estimates, project by project.',
     ],
   },
   {
-    id: 'scope',
-    label: 'Planning',
+    id: 'scoping',
+    label: 'Scoping',
     done: 'Scope agreed',
-    steps: ['Gap found', 'Info requested', 'Survey booked', 'Survey done', 'Scope agreed'],
+    steps: ['Finding gaps', 'Info requested', 'Checking info', 'Scope agreed'],
     happens: [
       "We check what's missing before anything can be tendered.",
-      "We ask you for what's missing.",
-      "We book a roof survey where drawings can't answer it.",
-      'The surveyor checks each roof can take panels.',
+      "We ask you, or a surveyor, for what's missing.",
+      'We check what came in and write the brief.',
       "You agree the scope; it's ready to tender.",
     ],
   },
   {
-    id: 'tender',
-    label: 'Tender',
+    id: 'tendering',
+    label: 'Tendering',
     done: 'Supplier chosen',
-    steps: ['Brief ready', 'Shortlisted', 'Invited', 'Responses in', 'Results', 'Supplier chosen'],
+    steps: ['Preparation', 'Live', 'Analysis', 'Supplier chosen'],
     happens: [
-      'We write what suppliers price against; you agree it.',
-      'We match suppliers in the CQuel network to the brief.',
-      'Matched suppliers price the brief.',
-      'We check each offer is complete and comparable.',
-      'We compare the offers and send you the results.',
+      'We agree the brief with you and match suppliers in the CQuel network to it.',
+      'Invited suppliers price the brief.',
+      'We check each offer is complete, compare them and send you the results.',
       'You choose a supplier; projects move on.',
     ],
   },
-  // Contracting sits in Pricing, not Delivery (Rich, round 1)
+  // Contracting always comes after a supplier is chosen. More steps to come after Introductions (11 Dec).
   {
-    id: 'pricing',
-    label: 'Pricing',
-    done: 'Price agreed, contract signed',
-    steps: ['Supplier set', 'Price requested', 'Price received', 'Analysed', 'Decision', 'Contracting'],
-    happens: [
-      'Your incumbent prices the work, so no tender is needed.',
-      'We ask the supplier to price each project.',
-      'The supplier sends a price per project.',
-      'We check each price against your contract rates.',
-      'You agree the price, project by project.',
-      'We draw up the contract; you sign it.',
-    ],
+    id: 'contracting',
+    label: 'Contracting',
+    done: 'Contract signed',
+    steps: ['Introductions'],
+    happens: ['We introduce you to the supplier and the contract is drawn up and signed.'],
   },
   {
     id: 'delivery',
     label: 'Delivery',
     done: 'Installed',
-    steps: ['Start', 'Design & survey', 'Installation', 'Commissioning', 'Handover', 'Complete'],
+    steps: ['Setup', 'Design & survey', 'Installation', 'Commissioning', 'Handover', 'Complete'],
     happens: [
       'Contract signed; the supplier plans the work.',
       'The supplier checks the site and designs the install.',
@@ -104,14 +94,12 @@ export const SOLUTIONS: Record<SolutionId, string> = {
 /** One short line under each stage on the pilot route. */
 export const SERVICE_LABEL: Record<'start' | ServiceId, string> = {
   start: 'Pilot plan',
-  indicative: 'Cost and payback from your data',
-  scope: 'Surveys and site checks',
-  tender: 'Supplier bids from our network',
-  pricing: 'Price from your existing supplier',
+  assessing: 'Cost and payback from your data',
+  scoping: 'What we need before tendering',
+  tendering: 'Supplier bids from our network',
+  contracting: 'Contract with the chosen supplier',
   delivery: 'Installation to handover',
 }
-
-export const pricingNotNeeded = 'No existing supplier'
 
 export const OWNER_LABEL: Record<Owner, string> = {
   you: 'Your action',
@@ -140,7 +128,7 @@ export type NextFact =
   | { kind: 'overdue'; place: string; due: string }
   | { kind: 'design'; n: number; on: string }
 
-/** A decision on one project's estimate. */
+/** A decision on one project's estimate. 'scope' = go on to Scoping first. */
 export type Decision = 'waiting' | 'go' | 'no' | 'scope'
 
 export interface Building {
@@ -189,7 +177,7 @@ export interface Batch {
   /** Only when the platform already holds one */
   target?: string
   buildingIds: string[]
-  /** Services this batch goes through. Tender or Pricing — the other is "Not required". */
+  /** Services this programme goes through, in route order. A service a package skips shows "Not required". */
   route: ServiceId[]
   /** One line per route service, shown in the plan */
   routeNotes?: Partial<Record<ServiceId, string>>
@@ -222,7 +210,7 @@ export interface Basis {
   source: string
 }
 
-/** A visit to a building. Planning calls it a survey; Tender and Delivery call it a site check. */
+/** A visit to a building: an activity, not a step. Scoping calls it a survey; Tendering and Delivery call it a site check. */
 export type VisitState = 'unbooked' | 'booked' | 'done' | 'skip'
 
 export interface Visit {
@@ -275,7 +263,7 @@ export interface ProjectRow {
   presentedOn?: string
   /** Estimate step, ready to present */
   ready?: boolean
-  destination?: 'tender' | 'scope' | 'pricing'
+  destination?: 'tendering' | 'scoping' | 'contracting'
   basedOn?: Basis[]
   /** Open gap still with the customer, e.g. "Roof drawings". */
   gap?: string

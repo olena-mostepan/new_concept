@@ -130,13 +130,13 @@ export function Buildings() {
             placeholder={t("Address or city")}
           />
         </FilterField>
-        <FilterField label={t("Batch")}>
+        <FilterField label={t("Programme")}>
           <FilterSelect
-            label={t("Batch")}
+            label={t("Programme")}
             value={batchId}
             onChange={(value) => write({ batch: value })}
           >
-            <option value="">{t("All batches")}</option>
+            <option value="">{t("All programmes")}</option>
             {batches.map((batch) => (
               <option key={batch.id} value={batch.id}>
                 {batch.name}
@@ -207,7 +207,7 @@ export function BuildingRows({
             style={grid}
           >
             <span className="s3 text-text-tertiary">{words.Asset}</span>
-            {showBatch && <span className="s3 text-text-tertiary">{t("Batch")}</span>}
+            {showBatch && <span className="s3 text-text-tertiary">{t("Programme")}</span>}
             <span className="s3 text-text-tertiary">{t("Solution")}</span>
             <span className="s3 text-text-tertiary">{t("Services")}</span>
             <span />

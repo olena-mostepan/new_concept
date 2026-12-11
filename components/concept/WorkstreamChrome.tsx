@@ -18,7 +18,7 @@ import {
   isClosed,
   moneyOne,
   presentedTotal,
-  pricingTotal,
+  contractTotal,
   short,
   surveyLine,
   totalCapacity,
@@ -102,7 +102,7 @@ export function PackageStatusCard({
     ? `${hrefs.opsPackage(w.id)}?tab=estimates`
     : `${hrefs.workstream(w.id)}?${qs}`;
   const showFix = fix && fix.count > 0;
-  // Ops: once assets finish this service, the card's action is to move them on (Move to Tender).
+  // Ops: once assets finish this service, the card's action is to move them on (Move to Tendering).
   const mode = useConceptMode();
   const canMoveOn =
     (ops || mode === "ops") && !closed && !complete && Boolean(nextServiceOf(w)) && readyToMoveOn(w).length > 0;
@@ -227,7 +227,7 @@ export function WorkstreamHeader({
   const batch = getBatch(account, w.batchId);
   const crumbs = workstreamCrumbs(account, w, searchParams, hrefs).map(({ label, href }) => ({
         label:
-          label === "Overview" || label === "Batch"
+          label === "Overview" || label === "Programme"
             ? t(label)
             : label,
         href,
@@ -237,7 +237,7 @@ export function WorkstreamHeader({
   const fromWs = w.from ? getWorkstream(account, w.from.workstreamId) : undefined;
   const facts: FactItem[] = [
     {
-      label: t("Batch"),
+      label: t("Programme"),
       value: batch?.name ?? "—",
       href: batch ? hrefs.batch(w.batchId) : undefined,
     },
@@ -332,7 +332,7 @@ function infoRows(
   const next = later.map((item) => service(item.service).label);
   const dropped = w.projects.filter((project) => project.dropped).length;
   const rows: Array<{ label: string; value: string }> = [
-    { label: "Batch", value: batchName },
+    { label: "Programme", value: batchName },
     { label: "Solution", value: SOLUTION_NAME[w.solution] },
     { label: "Current service", value: `${service(w.service).label}${since}` },
   ];
@@ -348,14 +348,14 @@ function infoRows(
       ? `${w.projects.length} · ${dropped} not proceeding`
       : String(w.projects.length),
   });
-  if (w.service === "indicative") {
+  if (w.service === "assessing") {
     const total = presentedTotal(w);
     if (total.count)
       rows.push({
         label: "Estimated cost",
         value: `${total.text} · ${total.count} estimated`,
       });
-  } else if (w.service === "tender") {
+  } else if (w.service === "tendering") {
     const size = totalCapacity(w);
     if (size) rows.push({ label: "Total size", value: size });
   } else if (w.service === "delivery" && w.deliveryProfile?.contractValue) {
@@ -363,19 +363,16 @@ function infoRows(
       label: "Contract value",
       value: moneyOne(w.deliveryProfile.contractValue),
     });
-  } else if (w.service === "scope") {
+  } else if (w.service === "scoping") {
     const fact = surveyLine(w).split(" — ")[0];
     if (fact) rows.push({ label: "Surveys", value: fact });
-  } else if (w.service === "pricing") {
-    const total = pricingTotal(w);
+  } else if (w.service === "contracting") {
+    const total = contractTotal(w);
     if (total) rows.push({ label: "Price", value: moneyOne(total) });
   }
   rows.push({
     label: "Done when",
-    value:
-      w.service === "indicative"
-        ? "You have decided on every project"
-        : service(w.service).done,
+    value: service(w.service).done,
   });
   return rows;
 }
@@ -430,7 +427,7 @@ function InfoDrawer({
             href={hrefs.batch(w.batchId)}
             className="mt-2 inline-block py-3 h8 text-text-primary"
           >
-            View batch
+            View programme
           </Link>
         </div>
       </aside>

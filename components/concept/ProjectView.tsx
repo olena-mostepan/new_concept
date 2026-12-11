@@ -50,10 +50,10 @@ export function ProjectView({
     !w ||
     !building ||
     !row ||
-    (w.service !== "indicative" &&
-      w.service !== "scope" &&
-      w.service !== "tender" &&
-      w.service !== "pricing" &&
+    (w.service !== "assessing" &&
+      w.service !== "scoping" &&
+      w.service !== "tendering" &&
+      w.service !== "contracting" &&
       w.service !== "delivery")
   ) {
     return (
@@ -74,7 +74,7 @@ export function ProjectView({
   const scopeCaptions = () => {
     const prior = priorProject(account, w, buildingId);
     const estimate = row.basedOn?.find(
-      (field) => field.label === "Indicative estimate",
+      (field) => field.label === "Estimate",
     );
     const captions: Partial<
       Record<
@@ -89,7 +89,7 @@ export function ProjectView({
       },
     };
     if (prior) {
-      captions.indicative = {
+      captions.assessing = {
         state: "done",
         title: `Done ${short(prior.workstream.completedOn)}`,
         detail:
@@ -102,7 +102,7 @@ export function ProjectView({
   const tenderCaptions = () => {
     const prior = priorProject(account, w, buildingId);
     const estimate = row.basedOn?.find(
-      (field) => field.label === "Indicative estimate",
+      (field) => field.label === "Estimate",
     );
     const captions: Partial<
       Record<
@@ -114,24 +114,20 @@ export function ProjectView({
         }
       >
     > = {
-      tender: {
+      tendering: {
         state: "now",
         title: `Now · ${def.steps[row.step]}`,
         detail: `In ${w.name}`,
       },
-      scope: {
+      scoping: {
         state: "skip",
         title: "Not required",
         detail: "Roof data was complete",
       },
-      pricing: {
-        state: "skip",
-        title: "Not required",
-        detail: "The supplier comes from the tender",
-      },
+      contracting: { state: "planned", title: "Planned" },
     };
     if (prior) {
-      captions.indicative = {
+      captions.assessing = {
         state: "done",
         title: `Done ${short(prior.workstream.completedOn)}`,
         detail:
@@ -143,25 +139,25 @@ export function ProjectView({
     }
     return captions;
   };
-  const pricingCaptions = () => {
+  const contractingCaptions = () => {
     if (w.pricing?.source !== "Incumbent") return undefined;
     return {
-      indicative: {
+      assessing: {
         state: "skip" as const,
         title: "Not required",
-        detail: "Priced by your incumbent",
+        detail: "Your existing supplier",
       },
-      scope: {
+      scoping: {
         state: "skip" as const,
         title: "Not required",
         detail: "Like-for-like with the existing chargers",
       },
-      tender: {
+      tendering: {
         state: "skip" as const,
         title: "Not required",
         detail: `Incumbent: ${w.supplier}`,
       },
-      pricing: {
+      contracting: {
         state: "now" as const,
         title: `Now · ${def.steps[row.step]}`,
         detail: `In ${w.name}`,
@@ -181,7 +177,7 @@ export function ProjectView({
         title={
           <>
             {building.name} ·{" "}
-            {w.service === "indicative" ? w.name : solutionLabel}{" "}
+            {w.service === "assessing" ? w.name : solutionLabel}{" "}
             <span className=" text-text-secondary">{building.city}</span>
           </>
         }
@@ -195,7 +191,7 @@ export function ProjectView({
               icon="chevron-right"
               iconPosition="right"
             >
-              View batch
+              View programme
             </Button>
           </>
         }
@@ -205,7 +201,7 @@ export function ProjectView({
           <DetailsGrid
             items={[
               {
-                label: "Batch",
+                label: "Programme",
                 value: (
                   <Link
                     href={hrefs.batch(batch.id)}
@@ -239,26 +235,26 @@ export function ProjectView({
             workstreamName={w.name}
             presentedOn={row.presentedOn}
             captions={
-              w.service === "scope"
+              w.service === "scoping"
                 ? scopeCaptions()
-                : w.service === "tender"
+                : w.service === "tendering"
                   ? tenderCaptions()
-                  : w.service === "pricing"
-                    ? pricingCaptions()
+                  : w.service === "contracting"
+                    ? contractingCaptions()
                     : undefined
             }
           />
         </Card>
 
-        {(w.service !== "pricing" || row.price || row.basedOn?.length) && (
+        {(w.service !== "contracting" || row.price || row.basedOn?.length) && (
           <div
             className={
-              w.service === "pricing" && !(row.price && row.basedOn?.length)
+              w.service === "contracting" && !(row.price && row.basedOn?.length)
                 ? ""
                 : "grid gap-6 lg:grid-cols-2"
             }
           >
-            {w.service === "pricing" && row.price ? (
+            {w.service === "contracting" && row.price ? (
               <Card title="Price">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between gap-4">
@@ -327,8 +323,8 @@ export function ProjectView({
                   )}
                 </div>
               </Card>
-            ) : w.service === "tender" ? (
-              <Card title="Tender">
+            ) : w.service === "tendering" ? (
+              <Card title="Tendering">
                 <div className="space-y-5">
                   {w.tender?.invited && w.next?.kind === "offers" && (
                     <div className="flex items-start justify-between gap-4">
@@ -397,7 +393,7 @@ export function ProjectView({
                   )}
                 </div>
               </Card>
-            ) : w.service === "scope" ? (
+            ) : w.service === "scoping" ? (
               <Card title="Scope">
                 <div className="space-y-5">
                   {row.gap && w.next && "since" in w.next && (
@@ -442,7 +438,7 @@ export function ProjectView({
                   </div>
                 </div>
               </Card>
-            ) : w.service === "indicative" ? (
+            ) : w.service === "assessing" ? (
               <Card title="Estimate">
                 <dl className="space-y-4">
                   <div>
@@ -485,7 +481,7 @@ export function ProjectView({
                 </dl>
               </Card>
             ) : null}
-            {(w.service !== "pricing" || row.basedOn?.length) && (
+            {(w.service !== "contracting" || row.basedOn?.length) && (
               <Card title="Based on">
                 <ul className="space-y-3">
                   {basis.map((field) => (

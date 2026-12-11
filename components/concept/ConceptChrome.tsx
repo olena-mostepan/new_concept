@@ -250,7 +250,7 @@ function AppHeader({
               size="small"
               icon="plus"
             >
-              {t("Create batch")}
+              {t("Create programme")}
             </Button>
           )}
           {!ops && <LangToggle />}

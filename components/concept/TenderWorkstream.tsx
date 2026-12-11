@@ -114,7 +114,7 @@ export function TenderPanel({
             </p>
           </Card>
         )}
-        {!(invited > 0 && t?.offers) && <Soon label="Tender" noun="tender" />}
+        {!(invited > 0 && t?.offers) && <Soon label="Tender results" noun="tender" />}
       </>
     );
   }

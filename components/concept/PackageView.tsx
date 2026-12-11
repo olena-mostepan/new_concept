@@ -25,7 +25,7 @@ import {
   isCompleted,
   parse,
   phaseIsInheritedFrom,
-  pricingSteps,
+  contractingSteps,
   scopeSteps,
   short,
   tenderSteps,
@@ -61,7 +61,7 @@ import {
 import { EstimatesPanel } from "./IndicativeWorkstream";
 import { SurveysTab } from "./SurveysTab";
 import { TenderPanel } from "./TenderWorkstream";
-import { ContractPanel, PricingPanel } from "./PricingWorkstream";
+import { ContractPanel } from "./ContractPanel";
 import { DeliveryPanel } from "./DeliveryWorkstream";
 import { useConceptMode, useHrefs } from "./useHrefs";
 import { EndPackageButton, EndedSteps, WhyItEnded } from "./EndedPackage";
@@ -77,10 +77,10 @@ const OLD_TAB: Record<string, TabId> = {
 };
 
 const SERVICE_TABS: Record<ServiceId, TabId[]> = {
-  indicative: ["estimates"],
-  scope: ["survey"],
-  tender: ["brief", "supplier-matching", "tender-results"],
-  pricing: ["pricing", "contract"],
+  assessing: ["estimates"],
+  scoping: ["survey"],
+  tendering: ["brief", "supplier-matching", "tender-results"],
+  contracting: ["contract"],
   delivery: ["delivery"],
 };
 
@@ -235,7 +235,7 @@ function StepsCard({
     const chips = packageCardChips(w).map((chip) =>
       chip.id === w.service &&
       (w.ending?.kind === "not_going_ahead" ||
-        (w.ending?.kind === "outside" && w.service !== "tender"))
+        (w.ending?.kind === "outside" && w.service !== "tendering"))
         ? { ...chip, lead: "ended" as const }
         : chip.id === w.service
           ? { ...chip, lead: "done" as const }
@@ -254,14 +254,14 @@ function StepsCard({
   const columns =
     w.service === "delivery"
       ? deliverySteps(account, w)
-      : w.service === "indicative"
+      : w.service === "assessing"
         ? indicativeSteps(account, w)
-        : w.service === "scope"
+        : w.service === "scoping"
           ? scopeSteps(account, w)
-          : w.service === "tender"
+          : w.service === "tendering"
             ? tenderSteps(w)
-            : w.service === "pricing"
-              ? pricingSteps(w)
+            : w.service === "contracting"
+              ? contractingSteps(w)
               : [];
   return <PackageOverviewSteps account={account} w={w} columns={columns} />;
 }
@@ -512,10 +512,10 @@ export function PackageView({ w }: { w: Workstream }) {
     w.from && inheritedEstimates
       ? getWorkstream(account, w.from.workstreamId)
       : null;
-  const estimates = viewFor(w, "indicative");
+  const estimates = viewFor(w, "assessing");
   const estimatesAssetCount =
     estimates?.projects.filter((p) => p.estimate).length ?? 0;
-  const tender = viewFor(w, "tender");
+  const tender = viewFor(w, "tendering");
   const delivery = viewFor(w, "delivery") ?? w;
 
   return (
@@ -583,7 +583,7 @@ export function PackageView({ w }: { w: Workstream }) {
         {tab === "survey" && (
           <SurveysTab
             packageId={w.id}
-            readOnly={phaseIsInheritedFrom(w, account, "scope")}
+            readOnly={phaseIsInheritedFrom(w, account, "scoping")}
           />
         )}
         {tab === "brief" && tender && (
@@ -595,7 +595,6 @@ export function PackageView({ w }: { w: Workstream }) {
         {tab === "tender-results" && tender && (
           <TenderPanel w={tender} tab="tender-results" />
         )}
-        {tab === "pricing" && <PricingPanel />}
         {tab === "contract" && <ContractPanel />}
         {tab === "delivery" && <DeliveryPanel w={delivery} />}
       </WorkstreamFrame>

@@ -1,5 +1,5 @@
-<!-- Exported from the CQuel design system artifact (version 69, 11 Dec 2026).
-Source of truth: https://claude.ai/artifact/5TNiRyXkn3UDAK9GfsWRgZ — re-export after design-system changes; don't edit by hand.
+<!-- Generated from the Obsidian vault (04-design-system), version 69 + vault edits, 21 Dec 2026.
+Source of truth: the vault. Edit the notes there, then run _scripts/export_design_system.py; don't edit by hand.
 In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
 
 # CQuel design system: components
@@ -1951,14 +1951,14 @@ The product uses one list per service (from `lib/concept/model.ts`):
 | Assessing | Collecting inputs · Estimating · Issued |
 | Scoping | Finding gaps · Info requested · Checking info · Scope agreed |
 | Tendering | Preparation · Live · Analysis · Supplier chosen |
-| Contracting | Introductions · … (the rest to confirm) |
+| Contracting | Introductions · Due diligence · Customer approval · Contract negotiation |
 | Delivery | Setup · Design & survey · Installation · Commissioning · Handover · Complete (PhaseStepper) |
 
 The new services and steps went live on backend staging on 11 Dec 2026 (old → new: Estimates → Assessing, Planning → Scoping, Tender → Tendering, Pricing → Contracting). Notes:
 - **Assessing:** "Presented" and "Decision" are one step, Issued. The customer's go-on-or-stop decision sits between services (RouteGates), not in the steps.
 - **Scoping:** surveys are activities now, not steps (Survey booked and Survey done are gone). Building the brief is part of Scoping.
 - **Tendering:** Preparation covers setting up and shortlisting; Live is while suppliers price; Analysis covers responses and results.
-- **Contracting:** after a supplier is chosen; it starts with Introductions. A firm price from one supplier (old Pricing) is Tendering with one supplier.
+- **Contracting:** after a supplier is chosen; it starts with Introductions; the steps can run in parallel and end in a signed contract. A firm price from one supplier (old Pricing) is Tendering with one supplier.
 - **Delivery:** Setup is the first step (was Start, and the backend's old "Contracting" step).
 
 ### For one asset

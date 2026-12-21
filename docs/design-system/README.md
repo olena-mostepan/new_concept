@@ -1,5 +1,5 @@
-<!-- Exported from the CQuel design system artifact (version 69, 11 Dec 2026).
-Source of truth: https://claude.ai/artifact/5TNiRyXkn3UDAK9GfsWRgZ — re-export after design-system changes; don't edit by hand.
+<!-- Generated from the Obsidian vault (04-design-system), version 69 + vault edits, 21 Dec 2026.
+Source of truth: the vault. Edit the notes there, then run _scripts/export_design_system.py; don't edit by hand.
 In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
 
 CQuel helps property portfolios buy and deliver energy projects: solar, heat pumps, EV charging, LED. The product is calm and black-and-white, and has one loud colour. Orange means **this needs you, or this is where you are**. Use these rules for every customer and ops screen. The Figma file "Cquel. V3" is the source: its variables, text styles and components match the tokens and components here.
@@ -33,11 +33,11 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
 - **British English**, € or £ in the account's currency, dates as "13 Oct", no weekdays.
 - **Services are the customer's language.** Headlines count projects in services and programmes ("137 projects in progress across 2 programmes"). A package goes through its own services, as phases; a service it finished is "passed through", and only a package with every service done is "completed".
 - **Words on customer screens:**
-  - **asset**: a building or site in the portfolio ("Find an asset", "Assets › Kervelstraat 14", "36 assets"). Never "building" in the UI.
+  - **asset**: a building or site in the portfolio ("Find an asset", "Assets › Kervelstraat 14", "36 assets"). Never call an asset a "building". "Building" means one building inside an asset (21 Dec 2026).
   - **package**: a group of projects bought and delivered together, the backend's name too since 11 Dec ("Open EV charging · Voltreny package", "Your action: 3 packages"). Never "workstream" in the UI.
   - **project**: one asset × one solution.
   - **programme** (11 Dec 2026, was "batch"): assets grouped around one goal; it holds one or more packages ("View programme", "137 projects in progress across 2 programmes"). German: "Programme" too, as "Asset" stays "Asset". The old Ops "Programmes" and "Programme batches" are now "Legacy programme" and "Legacy programme batch" in Django, read-only; they never show in the UI.
-  - **Services**, in route order (11 Dec 2026, the backend's names): **Assessing › Scoping › Tendering › Contracting › Delivery**. The route is one line: Contracting always comes after a supplier is chosen. A service a project skips is "Not required" (a package whose supplier is already selected goes straight to Contracting and shows Tendering as not required). Pricing is gone: a firm price from one supplier is Tendering with one supplier, a quick price is Assessing. Surveys are activities now, not steps. Steps per service: see Steps. Still to confirm: Contracting's steps after Introductions, the German service names, and a 3D illustration for Contracting (it borrows Pricing's).
+  - **Services**, in route order (11 Dec 2026, the backend's names): **Assessing › Scoping › Tendering › Contracting › Delivery**. The route is one line: Contracting always comes after a supplier is chosen. A service a project skips is "Not required" (a package whose supplier is already selected goes straight to Contracting and shows Tendering as not required). Pricing is gone: a firm price from one supplier is Tendering with one supplier, a quick price is Assessing. Surveys are activities now, not steps. Steps per service: see Steps. Contracting's steps (Product Glossary, 21 Dec 2026): Introductions · Due diligence · Customer approval · Contract negotiation; they can run in parallel, and the end state is a signed contract. Still to confirm: the German service names (in German copy, Scoping is "Leistungsumfang", never "Planung") and a 3D illustration for Contracting (it borrows Pricing's).
 - **Ops screens say package and asset too** (10 Nov): the Ops package page, the Ops asset page, the Fix assets and Edit asset data windows, and every data screen use **package** and **asset**, the same as the customer screens. The old ops words (**property**, **workstream**) stay only where an existing Ops tool still shows them, until that tool moves to the backend's new names (11 Dec 2026: Property → Asset, Workstream → Package, Portfolio batch → Programme).
 - **Ops data words** are fixed. Use them exactly:
   - **Required**: a check that blocks the asset's next step. **Recommended**: a check that helps but never blocks.
@@ -284,7 +284,7 @@ What an invited or working supplier sees: the **Overview** (their home), the **T
 ### Words (C3)
 - One name per thing: **indicative offer** (the stage), **your quote** (the file), **Commission Form** (the document: "Read the Commission Form", never "See the terms"). Never "first price".
 - Tender, **asset** (24 Nov: supplier screens say asset wherever they said site: labels, columns, "View asset", "Assets & documents"; a supplier never sees "package" or "programme"), final offer, site visit, commission. British English; the currency follows the tender (€ for Hamm).
-- Inside a multi-building asset the word for one property is **not agreed**; Hamm uses "building" as a placeholder.
+- Inside a multi-building asset, one property is a **building** (agreed 21 Dec 2026).
 - **Each fact once on a page:** the rail holds the headline facts, the job chapter holds what is special about this job, the OfferCard holds the deadline.
 - Write for any number of assets: "every asset", not "the three assets".
 
@@ -304,7 +304,6 @@ What an invited or working supplier sees: the **Overview** (their home), the **T
 - The StickyActionBar is `aria-hidden` and can't be clicked while it's off screen.
 
 ### Not decided yet
-- The word for one property inside a multi-building asset (Hamm: "building", a placeholder).
 - Should open questions block Send? Today no.
 - Can suppliers see a customer's other open tenders ("What could follow")? Do Ops switch it per customer? Which projects count as "Tenders with CQuel" (from Brief Ready, or Draft too)?
 - `soft` buttons: the DS asks for `soft` on white rows; the concept build has none yet and uses `secondary`.

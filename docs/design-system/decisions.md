@@ -1,3 +1,7 @@
+<!-- Generated from the Obsidian vault (04-design-system), version 69 + vault edits, 21 Dec 2026.
+Source of truth: the vault. Edit the notes there, then run _scripts/export_design_system.py; don't edit by hand.
+In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
+
 # CQuel design system: handoff (4 Nov 2026, updated after version 69)
 
 For the next task on the design system. Read the published artifact first; it is the full, current copy. Version 44 supersedes anything below that it contradicts.

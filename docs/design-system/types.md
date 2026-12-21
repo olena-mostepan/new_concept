@@ -1,3 +1,7 @@
+<!-- Generated from the Obsidian vault (04-design-system), version 69 + vault edits, 21 Dec 2026.
+Source of truth: the vault. Edit the notes there, then run _scripts/export_design_system.py; don't edit by hand.
+In this folder: README.md (rules), components.md (every component), tokens.json, types.md (props), decisions.md (decisions and settled preferences). -->
+
 # CQuel design system: component props
 
 The props each design-system component takes, as TypeScript. Documentation only: kept in a .md file so the repo's TypeScript build ignores it.

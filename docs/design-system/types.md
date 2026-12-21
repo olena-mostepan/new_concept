@@ -7,7 +7,7 @@ In this folder: README.md (rules), components.md (every component), tokens.json,
 The props each design-system component takes, as TypeScript. Documentation only: kept in a .md file so the repo's TypeScript build ignores it.
 
 ```ts
-// CQuel components — window.CQuelDS. Types are documentation.
+// CQuel components: window.CQuelDS. Types are documentation.
 import type { ReactNode } from 'react';
 
 export interface ButtonProps { /** strong: dark fill, the one way on from an orientation page. primary: orange, the one action that moves the work on. */ type?: 'primary' | 'strong' | 'secondary' | 'tertiary' | 'soft' | 'link' | 'danger'; size?: 'large' | 'default' | 'small'; /** 16px (14 on small), 8 from the label. Left for actions; right only 'chevron-right' on a button that goes to another page. Never on 'link'. */ icon?: IconName; iconPosition?: 'left' | 'right'; disabled?: boolean; href?: string; onClick?: () => void; ariaLabel?: string; children: ReactNode; className?: string }

@@ -46,8 +46,8 @@ CQuel helps property portfolios buy and deliver energy projects: solar, heat pum
   - **To fix** and **Done**: the two groups of assets in the Fix assets window ("To fix · 3", "Done · 0").
 - **Ops rows say what is there and what is missing**, never who acts: no "you", "customer" or Your action labels on Ops data rows ("Roof area · to confirm" / "420 m² found in Dachplan_Halle_A.pdf").
 - **Responsibility** on customer screens is only "Your action". Nothing marks CQuel's or suppliers' action; ops screens keep all four labels ("Your action", "CQuel's action", "Suppliers' action", "Done"). With a count, the label comes first: "Your action: 2", never "2 your action".
-- **Every line says something specific.** A next step is one "main — detail" pair that ends with a date: "Choose a supplier" / "results sent 13 Oct". No "waiting N days" counts.
-- **No invented future dates or data.** Estimates are labelled ("Est. Nov"). Things not booked yet say so ("Booked — date to confirm"). Nothing the platform doesn't hold: no benchmarks, no "savings".
+- **Every line says something specific.** A next step is one "main / detail" pair that ends with a date: "Choose a supplier" / "results sent 13 Oct". No "waiting N days" counts.
+- **No invented future dates or data.** Estimates are labelled ("Est. Nov"). Things not booked yet say so ("Booked · date to confirm"). Nothing the platform doesn't hold: no benchmarks, no "savings".
 - **Missing information is taken care of, not broken.** Say who is getting it ("CQuel's action · asked 16 Oct"), not "Missing".
 - No emoji and no exclamation marks.
 - **Search finds assets:** the placeholder is "Address or city" on Assets and on every service page.

@@ -311,20 +311,20 @@ Where a page sits, above its title.
 Buttons for actions and for the one way on from a page. Orange `primary` means the customer acts; dark `strong` means they go somewhere.
 
 ### When to use
-- `primary` — the one action that moves the work on (Agree price, Share plan with customer). Only on pages where the customer acts.
-- `strong` — dark fill (`black-7`, white text): the one way on from an orientation page, such as "Open package" (with the chevron icon) on an asset page. On orientation pages (Overview, asset, package Overview) it takes the place of `primary`, which doesn't appear there.
-- `secondary` — every other action.
-- `tertiary` — Cancel, low-emphasis actions beside a primary.
-- `soft` — grey fill (`black-2`, hover `black-3`, pressed `black-4`), no border. Per-item actions on white rows in Ops checklists ("Upload bills or meter data", "Not available", Save), where many sit on one screen. **Never on a grey or tinted surface** (found values, the edit box, the upload row, grey panels): use `secondary` there.
-- `link` — See all, Show; inline navigation. Ink with an underline, never blue.
-- `danger` — Remove, Delete. Danger text on white, never a red fill.
+- `primary`: the one action that moves the work on (Agree price, Share plan with customer). Only on pages where the customer acts.
+- `strong`: dark fill (`black-7`, white text): the one way on from an orientation page, such as "Open package" (with the chevron icon) on an asset page. On orientation pages (Overview, asset, package Overview) it takes the place of `primary`, which doesn't appear there.
+- `secondary`: every other action.
+- `tertiary`: Cancel, low-emphasis actions beside a primary.
+- `soft`: grey fill (`black-2`, hover `black-3`, pressed `black-4`), no border. Per-item actions on white rows in Ops checklists ("Upload bills or meter data", "Not available", Save), where many sit on one screen. **Never on a grey or tinted surface** (found values, the edit box, the upload row, grey panels): use `secondary` there.
+- `link`: See all, Show; inline navigation. Ink with an underline, never blue.
+- `danger`: Remove, Delete. Danger text on white, never a red fill.
 
 ### Sizes
 `large` 40 (page and form actions, drawers, card footers) · `default` 32 (inside cards and tables) · `small` 24 (inline beside a value: Edit, Remove).
 
 ### Icons
 - `icon` adds a 16px icon (14px on `small`), 8 from the label (6 on `small`). The padding on the icon side drops by 4 so the button stays balanced.
-- **Left** (default): actions — Download, Upload, Add, Edit, Remove.
+- **Left** (default): actions: Download, Upload, Add, Edit, Remove.
 - **Right** (`iconPosition="right"`): only `chevron-right`, on a button that goes to another page ("Open package", "View programme", "See all"). Never type "›" in a label.
 - One icon per button. Never on a `link` button. Never a chevron on an action.
 - Icon-only buttons are IconButton.
@@ -1236,7 +1236,7 @@ The Assets table on the Ops package page: one row per asset with its status and 
 - **Asset:** the name in `h8` over the city in `p7` text-tertiary.
 - **Status:** Tag, size small: Blocked `danger`, Ready `neutral`, In Estimate `neutral`.
 - **Required, Recommended:** the Tally.
-- **Blocked since:** the date in `p6` text-secondary, or "—".
+- **Blocked since:** the date in `p6` text-secondary, or an empty cell.
 - **Chevron:** `chevron-down`, 16, `icon-dark`; turns 180° while the row is open.
 
 ### Tally
@@ -1596,14 +1596,14 @@ Each service has a list of checks per solution. A **Required** check blocks the 
 ### States
 | State | Line | Right | Under the name |
 |---|---|---|---|
-| `done` | value · source | Edit (tertiary, `edit` icon on the left) | — |
-| `confirm` | — | — | a FoundValue with "Use 420 m²" and "Enter another" |
-| `disagree` | "The files disagree. Choose one, or enter another value." | — | one FoundValue per file, each with "Use <value>"; then "Another value" (soft) |
-| `nofile` | what's wanted ("Bills or half-hourly meter data") | the item's upload (soft, `upload` icon: "Upload bills or meter data") and "Not available" (recommended only) | — |
-| `missing` | optional hint | a small Input (240) and Save (soft) | — |
-| `na` | "Not available" (name muted) | Undo (tertiary) | — |
-| `edit` (a value item) | — | — | the edit box |
-| `editfile` (a file item) | value · source | the item's upload and Cancel (soft) | — |
+| `done` | value · source | Edit (tertiary, `edit` icon on the left) | none |
+| `confirm` | none | none | a FoundValue with "Use 420 m²" and "Enter another" |
+| `disagree` | "The files disagree. Choose one, or enter another value." | none | one FoundValue per file, each with "Use <value>"; then "Another value" (soft) |
+| `nofile` | what's wanted ("Bills or half-hourly meter data") | the item's upload (soft, `upload` icon: "Upload bills or meter data") and "Not available" (recommended only) | none |
+| `missing` | optional hint | a small Input (240) and Save (soft) | none |
+| `na` | "Not available" (name muted) | Undo (tertiary) | none |
+| `edit` (a value item) | none | none | the edit box |
+| `editfile` (a file item) | value · source | the item's upload and Cancel (soft) | none |
 
 - **Edit box:** grey (`black-1`, `border-dark`, `radius-md`), not the yellow found-value box: nothing is waiting. Value (with its unit) and Source (a file and page, or "Typed") side by side; "Was 860 m² · from Kervelstraat_plans.pdf, page 1"; if the asset has moved on, a warning Banner: title "This asset's estimate has started", text "It used 860 m². After saving, its Estimate step shows “Roof area changed · check the estimate”."; then "Save 820 m²" (primary, the label follows what is typed) and Cancel (secondary) in one group.
 - **While an item is being edited it still counts as Done:** the mark stays ticked, and the asset, side list and table don't change until Save or Cancel.
@@ -2030,7 +2030,7 @@ Package, asset and project lists: a group header, column labels and light rows.
   - Numbers are right-aligned in tabular figures.
 - **ChangedDot:** sits in the 32 left padding. Rows with a dot sort first, then oldest change first.
 - **Row action:** the whole row is clickable (`href`) and ends in a chevron column (`type: 'chevron'`). The link is the name in the first column, stretched over the row, so a screen reader reads a table of rows and cells, and the row reads as one link only once. Never put another link in a row (no linked programme names). On the programme Assets table, the PACKAGE column is plain text; the package is reached from the asset page. There are no View buttons and no action buttons in rows on customer screens; a pending step reads as text ("Waiting for your decision", "Date to confirm").
-- **Next step:** a "main — detail" pair whose detail ends with a date ("Choose a supplier" / "results sent 13 Oct"). No "waiting N days".
+- **Next step:** a "main / detail" pair whose detail ends with a date ("Choose a supplier" / "results sent 13 Oct"). No "waiting N days".
 - **Responsibility column:** the `owner` column shows only "Your action" on customer screens.
 - **Card:** put the table in a `flush` Card.
 
@@ -2044,8 +2044,8 @@ Package, asset and project lists: a group header, column labels and light rows.
 ### Ops: the package's Assets table
 - **Replaced by OpsAssetsTable (11 Nov 2026).** The rules below stay for reference until the prototype has moved over; don't use BlockingCell or RecommendedCell on new screens.
 - Columns: ASSET · STEP · BLOCKING THE NEXT STEP · RECOMMENDED, MISSING · BLOCKED SINCE · chevron.
-- **BlockingCell** (`type: 'blocking'`): "<item> · <state>" in `h8` after the 6px `brand-6` dot ("Roof area · to confirm"), the detail under it in `p7` ("420 m² found in Dachplan_Halle_A.pdf"). "—" when nothing blocks.
-- **RecommendedCell** (`type: 'recommended'`): the count and the names ("3 · bills, plans, covering"), or "—".
+- **BlockingCell** (`type: 'blocking'`): "<item> · <state>" in `h8` after the 6px `brand-6` dot ("Roof area · to confirm"), the detail under it in `p7` ("420 m² found in Dachplan_Halle_A.pdf"). An empty cell when nothing blocks.
+- **RecommendedCell** (`type: 'recommended'`): the count and the names ("3 · bills, plans, covering"), or an empty cell.
 - **FilterChips** in the group header, on the right (`aside`): Blocked · n (the default), Ready · n, All · n.
 - **Order:** blocked assets first, oldest Blocked since first; started assets next; ready assets last.
 - **Rows:** a blocked row opens the AssetWindow at that asset; any other row opens the asset page.
@@ -2055,7 +2055,7 @@ Package, asset and project lists: a group header, column labels and light rows.
 
 ### Ops: the Data card on the asset page
 - A flush Card titled "Data for <service>", with two secondary buttons on the right: "Upload documents" (`upload` icon) and "Edit data" (opens the AssetWindow in edit mode).
-- A read-only Table: a `check` column (StateMark: a round status mark, ink with a tick when Done, a dashed empty ring when missing, grey with a dash when Not available), then ITEM (title) · REQUIREMENT (Required / Recommended) · VALUE · SOURCE ("Roof_layout_HH.pdf · page 1", "Asset record", "—").
+- A read-only Table: a `check` column (StateMark: a round status mark, ink with a tick when Done, a dashed empty ring when missing, grey with a dash when Not available), then ITEM (title) · REQUIREMENT (Required / Recommended) · VALUE · SOURCE ("Roof_layout_HH.pdf · page 1", "Asset record", or an empty cell).
 - Read-only. Every change goes through Edit data.
 
 ### Heading alignment
@@ -2123,7 +2123,7 @@ The sections inside one page, such as Overview · Estimates · Brief · Tender r
   - Never both on one tab.
 - **On the asset page,** tabs are scoped to the package picked in the header (FactSelect): Overview, then each service of that package the asset went through, in service order. The current service gets the current-service dot. Switching the package rebuilds the row.
   - **Overview:** the PackageCard (with the current service's steps), then History (Timeline) and Documents (DocumentList).
-  - **A service tab:** one Card "<Service> at this asset" with the date on the right, or "From <package> · <date>" for a phase that came from an earlier package. Inside: Steps (PhaseStepper for Delivery), then 20 below a DetailsGrid of the asset's figures — Estimates: Cost · Payback · Your decision; Planning: Open gap · Survey · Scope; Tender: Supplier (once chosen) · Price for this asset · Site check; Pricing: Price · Analysis · Your decision; Delivery: none.
+  - **A service tab:** one Card "<Service> at this asset" with the date on the right, or "From <package> · <date>" for a phase that came from an earlier package. Inside: Steps (PhaseStepper for Delivery), then 20 below a DetailsGrid of the asset's figures, Estimates: Cost · Payback · Your decision; Planning: Open gap · Survey · Scope; Tender: Supplier (once chosen) · Price for this asset · Site check; Pricing: Price · Analysis · Your decision; Delivery: none.
   - Never on the asset page: offer counts, the brief, supplier matching, other assets.
 - Hover (inactive tab): text to `text-primary` and a `black-3` underline.
 - Keyboard focus: the black focus ring, with square corners: never round the tab itself, or the underline curves at its ends. The active tab keeps its straight orange underline inside the ring.
@@ -2141,11 +2141,11 @@ The sections inside one page, such as Overview · Estimates · Brief · Tender r
 Pills for categories and status. Types are named by meaning, never by colour.
 
 ### Types
-- `neutral` — facts and categories: solution, property type, service.
-- `outline` — white with a `border-dark` line and text-title: a scope or a requirement on a supplier row (QuestionRow scope: Building · Once for the tender · Per heat pump model). Always xsmall. (24 Nov)
-- `accent` — a CQuel highlight, and the "Your action" pill.
-- `strong` — retired. Don't use black pills; use `neutral`.
-- `info`, `success`, `warning`, `danger` — status, always with `dot`. Status is never a solid fill.
+- `neutral`: facts and categories: solution, property type, service.
+- `outline`: white with a `border-dark` line and text-title: a scope or a requirement on a supplier row (QuestionRow scope: Building · Once for the tender · Per heat pump model). Always xsmall. (24 Nov)
+- `accent`: a CQuel highlight, and the "Your action" pill.
+- `strong`: retired. Don't use black pills; use `neutral`.
+- `info`, `success`, `warning`, `danger`: status, always with `dot`. Status is never a solid fill.
 
 ### Sizes
 `xsmall` 20 (a detail inside a list row, such as a document's file type) · `small` 24 (lists, tables) · `big` 32 (page headers).

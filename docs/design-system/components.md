@@ -2098,7 +2098,7 @@ Package, asset and project lists: a group header, column labels and light rows.
 The sections inside one page, such as Overview · Estimates · Brief · Tender results.
 
 ### Rules
-- **On the package page,** one tab row is the whole navigation: Overview, then content tabs in service order, each shown only when it has data: Estimates, Survey, Brief, Supplier matching, Tender results, Pricing, Contract, Delivery.
+- **On the package page,** one tab row is the whole navigation: Overview, then content tabs in service order, each shown only when it has data: Estimates, Survey, Brief, Supplier matching, Tender results, Contract, Delivery. Tabs are named after what they hold (Estimates is Assessing's output, Survey is Scoping's, Brief to Tender results are Tendering's, Contract is Contracting's). There is no Pricing tab (21 Dec 2026, matches the code).
 - No tab for a planned or not-required service. Only Supplier matching and Tender results carry a count ("Tender results (8)").
 - Never two tab rows on one page.
 - **The package Overview** holds the Steps of the current service, the Assets table, and Recent activity with Documents side by side, once for the whole package. Service tabs don't repeat them.
@@ -2123,7 +2123,7 @@ The sections inside one page, such as Overview · Estimates · Brief · Tender r
   - Never both on one tab.
 - **On the asset page,** tabs are scoped to the package picked in the header (FactSelect): Overview, then each service of that package the asset went through, in service order. The current service gets the current-service dot. Switching the package rebuilds the row.
   - **Overview:** the PackageCard (with the current service's steps), then History (Timeline) and Documents (DocumentList).
-  - **A service tab:** one Card "<Service> at this asset" with the date on the right, or "From <package> · <date>" for a phase that came from an earlier package. Inside: Steps (PhaseStepper for Delivery), then 20 below a DetailsGrid of the asset's figures, Estimates: Cost · Payback · Your decision; Planning: Open gap · Survey · Scope; Tender: Supplier (once chosen) · Price for this asset · Site check; Pricing: Price · Analysis · Your decision; Delivery: none.
+  - **A service tab:** one Card "<Service> at this asset" with the date on the right, or "From <package> · <date>" for a phase that came from an earlier package. Inside: Steps (PhaseStepper for Delivery), then 20 below a DetailsGrid of the asset's figures, Assessing: Cost · Payback · Your decision; Scoping: Open gap · Survey · Scope; Tendering: Supplier (once chosen) · Price for this asset · Analysis · Site check; Contracting: Supplier · Price; Delivery: none.
   - Never on the asset page: offer counts, the brief, supplier matching, other assets.
 - Hover (inactive tab): text to `text-primary` and a `black-3` underline.
 - Keyboard focus: the black focus ring, with square corners: never round the tab itself, or the underline curves at its ends. The active tab keeps its straight orange underline inside the ring.

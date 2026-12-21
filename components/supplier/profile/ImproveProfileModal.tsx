@@ -116,7 +116,7 @@ export function ImproveProfileModal({
             Get more from your profile
           </DialogTitle>
           <DialogDescription className="mt-3 max-w-xl text-sm leading-relaxed text-cq-text-secondary">
-            Drop in your brochures or certificates — we&apos;ll read them and suggest updates for
+            Drop in your brochures or certificates: we&apos;ll read them and suggest updates for
             you to approve.
           </DialogDescription>
         </DialogHeader>

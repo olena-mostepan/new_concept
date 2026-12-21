@@ -101,7 +101,7 @@ function matchingSteps(
     audience === "customer"
       ? [
           "We searched our network for installers covering Edinburgh at this size, and approached others not yet on the platform.",
-          "Each supplier was checked against your criteria — financial, operational, technical and performance — then scored on how well they fit this project.",
+          "Each supplier was checked against your criteria: financial, operational, technical and performance: then scored on how well they fit this project.",
           "Our team checks every score before you see it, so anything missing or misleading is corrected first.",
         ]
       : [];
@@ -428,7 +428,7 @@ function ExpandedScores({ supplier }: { supplier: InvitedSupplier }) {
     <div className="grid gap-3 bg-slate-100 p-4 sm:grid-cols-2">
       <div className="rounded-md border border-border-dark bg-white p-4">
         <p className="h8 text-text-primary">
-          Relevance to this project — {formatScore(supplier.relevanceScore)}
+          Relevance to this project: {formatScore(supplier.relevanceScore)}
         </p>
         <p className="mt-1 p7 text-text-secondary">
           {RELEVANCE_WEIGHTS.map(
@@ -439,7 +439,7 @@ function ExpandedScores({ supplier }: { supplier: InvitedSupplier }) {
       </div>
       <div className="rounded-md border border-border-dark bg-white p-4">
         <p className="h8 text-text-primary">
-          Company score — {formatScore(supplier.companyScore)}
+          Company score: {formatScore(supplier.companyScore)}
         </p>
         <p className="mt-1 p7 text-text-secondary">
           Even average of three independent checks

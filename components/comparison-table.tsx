@@ -94,8 +94,8 @@ function getFieldUnit(fieldKey: string): string {
 
 // Format value with unit if it's a numeric field
 function formatValueWithUnit(value: string | number, fieldKey: string): string {
-  if (value === "—" || value === "" || value === null || value === undefined) {
-    return "—"
+  if (value === "" || value === "\u2014" || value === null || value === undefined) {
+    return ""
   }
   
   // Get unit for this field
@@ -535,15 +535,15 @@ export function ComparisonTable({ suppliers, categories, onSupplierClick, onShow
                              </td>
                              {orderedSuppliers.map((supplier, index) => {
                                // Handle Supplier relevance scores
-                               let value: string | number = "—"
+                               let value: string | number = ""
                                if (category.name === "Supplier relevance" && supplier.supplierRelevance) {
                                  const relevance = supplier.supplierRelevance as any
-                                 value = relevance[field.key] ?? "—"
+                                 value = relevance[field.key] ?? ""
                                } else if (field.key === "price") {
                                  // Handle Price field specially
                                  value = supplier.price
                                } else {
-                                 value = supplier.fields[field.key as keyof typeof supplier.fields] || "—"
+                                 value = supplier.fields[field.key as keyof typeof supplier.fields] || ""
                                  // Convert TRUE/FALSE to Yes/No for better readability
                                  if (typeof value === "string") {
                                    if (value.toUpperCase() === "TRUE") value = "Yes"
@@ -561,7 +561,7 @@ export function ComparisonTable({ suppliers, categories, onSupplierClick, onShow
                                  <td
                                    key={`${category.name}-${field.label}-${supplier.id}`}
                                    className={`p-3 border-r border-gray-200 text-sm leading-tight ${
-                                     value === "—" || value === "" || (typeof value === "string" && value.trim() === "")
+                                     value === "" || value === "\u2014" || (typeof value === "string" && value.trim() === "")
                                        ? "bg-yellow-100"
                                        : ""
                                    }`}
@@ -573,7 +573,7 @@ export function ComparisonTable({ suppliers, categories, onSupplierClick, onShow
                                      >
                                        £{value.toLocaleString()}
                                      </span>
-                                   ) : isScore && value !== "—" ? (
+                                   ) : isScore && value !== "" && value !== "\u2014" ? (
                                      <span className="text-[#1E2832]"
                                        style={{ fontSize: '14px', lineHeight: 'normal' }}
                                      >
@@ -604,14 +604,14 @@ export function ComparisonTable({ suppliers, categories, onSupplierClick, onShow
                                            ? "text-green-600 font-semibold"
                                            : value === "No" || value === "no"
                                            ? "text-red-600 font-semibold"
-                                           : value === "—" || value === ""
+                                           : value === "" || value === "\u2014"
                                            ? "bg-yellow-100 px-2 py-1 inline-block rounded"
                                            : ""
                                        }
                                        style={
                                          isTBCOrNotRequired(value as string) 
                                            ? { fontSize: '14px' } 
-                                           : value === "—" || value === ""
+                                           : value === "" || value === "\u2014"
                                            ? { fontSize: '14px' }
                                            : {}
                                        }

@@ -594,7 +594,7 @@ function BuildingHit({
       ? nProjects(projects.length, lang)
       : projects[0]
         ? solutionName(projects[0].workstream.solution, lang)
-        : "—";
+        : "";
   return (
     <Link
       href={hrefs.building(building.id, { from: "search" })}

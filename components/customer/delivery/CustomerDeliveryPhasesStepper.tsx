@@ -115,7 +115,7 @@ export function CustomerDeliveryPhasesStepper({
                     {phase.overdue ? " · Overdue" : ""}
                   </p>
                 ) : (
-                  <p className="mt-0.5 p6 text-text-tertiary">—</p>
+                  <p className="mt-0.5 p6 text-text-tertiary"></p>
                 )}
 
                 <button
@@ -132,7 +132,7 @@ export function CustomerDeliveryPhasesStepper({
                     ? kind === "upcoming"
                       ? `est ${formatShortDate(phase.date)}`
                       : formatShortDate(phase.date)
-                    : "—"}
+                    : ""}
                 </button>
 
                 {isConfirmNode ? (
@@ -160,7 +160,7 @@ export function CustomerDeliveryPhasesStepper({
                             className="cursor-pointer "
                             onClick={onYes}
                           >
-                            Yes — looks right
+                            Yes: looks right
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             className="cursor-pointer"

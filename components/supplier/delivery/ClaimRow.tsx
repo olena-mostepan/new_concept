@@ -151,7 +151,7 @@ export function ClaimRow({
     >
       {/* One row: header + £ bottom-left | graph | provide invoice top-right + CTAs bottom-right */}
       <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(10rem,0.9fr)_minmax(18rem,1.4fr)_minmax(10rem,0.9fr)] md:gap-6">
-        {/* Left — job header top, money line bottom-left */}
+        {/* Left: job header top, money line bottom-left */}
         <div className="flex min-h-full min-w-0 flex-col justify-between gap-6">
           <div className="min-w-0">
             <Link
@@ -176,7 +176,7 @@ export function ClaimRow({
           </p>
         </div>
 
-        {/* Graph — centered, given real width so labels aren't truncated */}
+        {/* Graph: centered, given real width so labels aren't truncated */}
         <div className="flex min-w-0 items-center justify-center">
           <ClaimStageDiagram
             stages={claim.stages}
@@ -192,7 +192,7 @@ export function ClaimRow({
           />
         </div>
 
-        {/* Right — Provide an invoice top-right, Looks right / Change date bottom-right */}
+        {/* Right: Provide an invoice top-right, Looks right / Change date bottom-right */}
         <div className="flex min-h-full min-w-0 flex-col items-end justify-between gap-6">
           {showInvoiceDrop ? (
             <button

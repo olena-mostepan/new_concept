@@ -67,7 +67,7 @@ function stateOf(state?: DeliveryDateState): DateConfirmState {
   return 'confirmed'
 }
 
-/** Keep the date that was on screen when "Yes — looks right" stamps today. */
+/** Keep the date that was on screen when "Yes: looks right" stamps today. */
 export function keepShownDate(before: CustomerProject, after: CustomerProject): CustomerProject {
   if (before.needsConfirm === after.needsConfirm) return after
   const shown = before.phases.find((phase) => phase.id === before.currentPhaseId)?.date
@@ -109,7 +109,7 @@ export function toCustomerProject(account: Account, w: Workstream, row: ProjectR
   const last = confirmOn
     ? { on: confirmOn, state: 'from_invoice' as const }
     : [...DELIVERY_PHASES].reverse().map((phase) => info?.phases[phase.id]).find((phase) => phase?.on)
-  const value = info?.value ? `€${info.value}k` : '—'
+  const value = info?.value ? `€${info.value}k` : ''
   return {
     id: `${w.id}:${row.buildingId}`,
     name: building?.name ?? row.buildingId,
@@ -197,7 +197,7 @@ export function toDeliveryPayload(account: Account, streams: Workstream[]): Cust
       name: stream.name,
       locationSummary: account.batches.find((batch) => batch.id === stream.batchId)?.name ?? '',
       projectCount: mine.length,
-      valueLabel: value ? `€${value}k` : '—',
+      valueLabel: value ? `€${value}k` : '',
       toConfirmCount: mine.filter((project) => project.needsConfirm).length,
       projectIds: mine.map((project) => project.id),
     }

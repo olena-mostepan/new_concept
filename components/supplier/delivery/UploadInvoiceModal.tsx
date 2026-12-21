@@ -71,7 +71,7 @@ export function UploadInvoiceModal({
       open={open}
       onOpenChange={onOpenChange}
       title="Upload invoice"
-      subtitle={`${job.solution} — ${job.property} · ${formatGbp(job.gmv)} GMV`}
+      subtitle={`${job.solution}: ${job.property} · ${formatGbp(job.gmv)} GMV`}
       primaryLabel="Upload invoice"
       primaryDisabled={!canSubmit}
       onPrimary={() => {

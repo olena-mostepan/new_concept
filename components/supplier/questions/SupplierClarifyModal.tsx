@@ -93,7 +93,7 @@ export function SupplierClarifyModal({
 
           {question.bidContext ? (
             <section className="rounded-xl border border-cq-border bg-white p-5">
-              <h3 className="text-sm font-semibold text-cq-text">Your bid — context</h3>
+              <h3 className="text-sm font-semibold text-cq-text">Your bid: context</h3>
               <div className="mt-3 rounded-r-md border-l-2 border-[var(--cq-green)] bg-cq-bg/50 py-2 pl-3 pr-2">
                 <p className="text-xs font-semibold uppercase tracking-wide text-cq-text-secondary">
                   {question.bidContext.field}

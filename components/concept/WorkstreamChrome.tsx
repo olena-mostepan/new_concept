@@ -238,7 +238,7 @@ export function WorkstreamHeader({
   const facts: FactItem[] = [
     {
       label: t("Programme"),
-      value: batch?.name ?? "—",
+      value: batch?.name ?? "",
       href: batch ? hrefs.batch(w.batchId) : undefined,
     },
   ];
@@ -364,7 +364,7 @@ function infoRows(
       value: moneyOne(w.deliveryProfile.contractValue),
     });
   } else if (w.service === "scoping") {
-    const fact = surveyLine(w).split(" — ")[0];
+    const fact = surveyLine(w).split(": ")[0];
     if (fact) rows.push({ label: "Surveys", value: fact });
   } else if (w.service === "contracting") {
     const total = contractTotal(w);

@@ -108,7 +108,7 @@ export default function SupplierAnswerPage() {
                 onSend={(text) => {
                   submitSupplierTextReply(item.id, text)
                   setInlineReply(false)
-                  handleAfterSubmit('Reply sent — CQuel will review')
+                  handleAfterSubmit('Reply sent: CQuel will review')
                 }}
               />
             </div>
@@ -147,10 +147,10 @@ export default function SupplierAnswerPage() {
         {!canAnswer ? (
           <p className="rounded-lg border border-cq-border bg-white p-4 text-sm text-cq-text-secondary">
             {item.status === 'applied'
-              ? 'This clarification was accepted — no further action needed.'
+              ? 'This clarification was accepted: no further action needed.'
               : item.status === 'closed'
                 ? 'This thread is closed.'
-                : "You've replied — CQuel is reviewing. You'll see updates here once they respond."}
+                : "You've replied: CQuel is reviewing. You'll see updates here once they respond."}
           </p>
         ) : null}
 
@@ -170,7 +170,7 @@ export default function SupplierAnswerPage() {
         questionText={item.question}
         onUpload={(files) => {
           submitSupplierAttachmentReply(item.id, files)
-          handleAfterSubmit('Files uploaded — CQuel will review')
+          handleAfterSubmit('Files uploaded: CQuel will review')
         }}
       />
 
@@ -180,7 +180,7 @@ export default function SupplierAnswerPage() {
         onConfirm={() => {
           submitSupplierBlocked(item.id)
           setBlockedOpen(false)
-          handleAfterSubmit("CQuel notified — they'll provide more info or rephrase")
+          handleAfterSubmit("CQuel notified: they'll provide more info or rephrase")
         }}
       />
     </div>

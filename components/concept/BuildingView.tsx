@@ -388,7 +388,7 @@ function renderPackagePickerControl(
   selectedIndex: number,
   onSelect: (id: string) => void,
 ): ReactNode {
-  if (flat.length < 2) return flat[0]?.name ?? "—";
+  if (flat.length < 2) return flat[0]?.name ?? "";
   return (
     <PackagePicker
       groups={groups}
@@ -653,7 +653,7 @@ function panelAsideForService(item: BuildingProject, sid: ServiceId): string {
   const phase = w.phases.find((p) => p.service === sid);
   if (phase?.completedOn) return short(phase.completedOn);
   if (phase?.startedOn) return short(phase.startedOn);
-  return "—";
+  return "";
 }
 
 function ServiceTabPanel({
@@ -719,7 +719,7 @@ function latestFactDate(
     candidates.push(row.visit.on);
   }
   if (serviceId === "contracting" && row.decidedOn) candidates.push(row.decidedOn);
-  if (!candidates.length) return "—";
+  if (!candidates.length) return "";
   return short(candidates.reduce((a, b) => (parse(a) > parse(b) ? a : b)));
 }
 
@@ -820,7 +820,7 @@ function assetServiceFactsForTab(
       facts.push({ label: "Survey", value: visitStateLabel(row.visit) });
     }
     const sc = scopeLine(w, row);
-    if (sc && sc !== "—") facts.push({ label: "Scope", value: sc });
+    if (sc && sc !== "") facts.push({ label: "Scope", value: sc });
     return facts;
   }
   if (serviceId === "tendering") {

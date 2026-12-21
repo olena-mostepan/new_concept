@@ -104,7 +104,7 @@ export function SupplierDeliveryView({ look }: { look?: DeliveryViewLook } = {})
     setModal(null)
     setActiveClaim(null)
     toast.success(
-      `Updated — you'll invoice ${formatGbp(sumProjected(latestClaims))} over the next 3 months.`,
+      `Updated: you'll invoice ${formatGbp(sumProjected(latestClaims))} over the next 3 months.`,
     )
   }
 
@@ -328,7 +328,7 @@ export function SupplierDeliveryView({ look }: { look?: DeliveryViewLook } = {})
         className="rounded-xl border border-cq-border bg-white "
       >
         <header className="border-b border-cq-border px-5 py-4 sm:px-6">
-          <h2 className={sectionTitleClass}>Your jobs — is this right?</h2>
+          <h2 className={sectionTitleClass}>Your jobs: is this right?</h2>
         </header>
 
         {reviewMode ? (

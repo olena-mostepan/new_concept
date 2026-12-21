@@ -95,7 +95,7 @@ export function OpsAssetView({ buildingId, packageId: forced }: { buildingId: st
   const defs = checksFor(w.service, w.solution);
 
   const valueFor = (item: CheckItemState | undefined, def: (typeof defs)[0]) => {
-    if (!item) return "—";
+    if (!item) return "";
     if (item.state === "confirm" && item.found)
       return `${item.found.value} to confirm`;
     if (item.state === "disagree") return "Files disagree";
@@ -103,16 +103,16 @@ export function OpsAssetView({ buildingId, packageId: forced }: { buildingId: st
     if (item.state === "done") {
       // File items: the Source column names the file, so the value is just the count.
       if (def.file) return "1 file";
-      return item.value ?? "—";
+      return item.value ?? "";
     }
-    return opsItemSubline(def, item) || "—";
+    return opsItemSubline(def, item) || "";
   };
 
   const inPackage = project?.joined?.on
     ? `Since ${short(project.joined.on)}`
     : w.startedOn
       ? `Since ${short(w.startedOn)}`
-      : "—";
+      : "";
 
   const facts: FactItem[] = [
     {
@@ -129,7 +129,7 @@ export function OpsAssetView({ buildingId, packageId: forced }: { buildingId: st
     { label: "In package", value: inPackage },
     {
       label: "Programme",
-      value: batch?.name ?? "—",
+      value: batch?.name ?? "",
       href: batch ? hrefs.opsBatch(batch.id) : undefined,
     },
     { label: "City", value: building.city },
@@ -306,7 +306,7 @@ export function OpsAssetView({ buildingId, packageId: forced }: { buildingId: st
                             {def.required ? "Required" : "Recommended"}
                           </td>
                           <td className="px-4 py-3 align-middle p6 text-text-primary">{valueFor(item, def)}</td>
-                          <td className="px-4 py-3 align-middle p6 text-text-secondary">{source ?? "—"}</td>
+                          <td className="px-4 py-3 align-middle p6 text-text-secondary">{source ?? ""}</td>
                         </tr>
                       );
                     })}

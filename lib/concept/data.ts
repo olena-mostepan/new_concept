@@ -3,7 +3,7 @@ import { OPS_ESTIMATES_PACKAGE_ID, seedOpsEstimatesAssets } from './checks'
 
 /**
  * Two example accounts.
- *  - Halvering Estates (mature): the staging demo customer — two programmes and their packages.
+ *  - Halvering Estates (mature): the staging demo customer: two programmes and their packages.
  *  - Showcase Cinemas (pilot): one new programme at kickoff, two proposed packages.
  * Services and steps follow the 11 Dec 2026 names: Assessing › Scoping › Tendering › Contracting › Delivery.
  * Dates are past events or estimates the platform already holds. Nothing is scheduled ahead.
@@ -252,7 +252,7 @@ const halvering: Account = {
             { label: 'Estimate', value: '€115–140k · 7–9 yr payback', source: 'Assessing, 28 Aug' },
           ],
           history: [
-            { event: 'Brief addition sent', detail: 'Roof access by internal stairs only — sent to the 11 suppliers.', date: '9 Oct' },
+            { event: 'Brief addition sent', detail: 'Roof access by internal stairs only: sent to the 11 suppliers.', date: '9 Oct' },
             { event: 'Site check done', detail: 'The roof can take the panels.', date: '8 Oct' },
             { event: 'Invited to tender', detail: '11 suppliers in Solar PV DE.', date: '15 Sep' },
             { event: 'Moved to Tendering', detail: 'You decided to go ahead on 28 Aug; roof data was complete, so no scoping needed.', date: '1 Sep' },
@@ -276,12 +276,12 @@ const halvering: Account = {
         { date: '9 Oct', title: 'Brief addition sent to suppliers', text: 'Halverkamp 19: roof access by internal stairs only.' },
         { date: '8 Oct', title: 'Site check at Halverkamp 19', text: 'The roof can take the panels.' },
         { date: '15 Sep', title: '11 suppliers invited', text: 'Matched to the brief from 57 approached.' },
-        { date: '1 Sep', title: 'Package started', text: '4 projects from Solar PV · Assessing — you decided to go ahead, 28 Aug.' },
+        { date: '1 Sep', title: 'Package started', text: '4 projects from Solar PV · Assessing: you decided to go ahead, 28 Aug.' },
       ],
       documents: [
-        { name: 'Site check — Halverkamp 19', type: 'PDF', meta: '8 Oct', action: 'Download' },
-        { name: 'Brief — Solar PV DE', type: 'PDF', meta: 'agreed 10 Sep', action: 'Download' },
-        { name: 'Estimates — Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Assessing · 28 Aug', action: 'Download' },
+        { name: 'Site check: Halverkamp 19', type: 'PDF', meta: '8 Oct', action: 'Download' },
+        { name: 'Brief: Solar PV DE', type: 'PDF', meta: 'agreed 10 Sep', action: 'Download' },
+        { name: 'Estimates: Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Assessing · 28 Aug', action: 'Download' },
         { name: 'Results', meta: 'After all offers are in', muted: true },
       ],
       lead: 'Tamsin Quarrell',
@@ -306,7 +306,7 @@ const halvering: Account = {
       owner: 'you', now: '', startedOn: '1 Sep 2026',
       next: { kind: 'roof', since: '2 Oct 2026' },
       surveyNote: 'once drawings are in',
-      found: 'No roof drawings for 3 projects — Found in Assessing, 28 Aug',
+      found: 'No roof drawings for 3 projects: Found in Assessing, 28 Aug',
       needs: [
         { label: 'Roof drawings', why: 'Shows whether each roof can take panels', owner: 'you', since: '2 Oct 2026' },
         { label: 'Roof surveys', why: 'CQuel books them once drawings are in', owner: 'cquel' },
@@ -328,10 +328,10 @@ const halvering: Account = {
       activity: [
         { date: '4 Nov', title: 'Marktplatz 2 moved', text: 'To Solar PV DE.' },
         { date: '2 Oct', title: 'Roof drawings requested', text: 'For 3 assets, by email to you.' },
-        { date: '1 Sep', title: 'Package started', text: '3 projects moved from Assessing — no roof drawings; a site visit is needed before tendering.' },
+        { date: '1 Sep', title: 'Package started', text: '3 projects moved from Assessing: no roof drawings; a site visit is needed before tendering.' },
       ],
       documents: [
-        { name: 'Estimates — Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Assessing · 28 Aug', action: 'Download' },
+        { name: 'Estimates: Solar PV', type: 'PDF', meta: 'PDF · from Solar PV · Assessing · 28 Aug', action: 'Download' },
         { name: 'Files you sent', meta: 'you sent · site photos, 12 months of bills', action: 'View' },
       ],
       lead: 'Tamsin Quarrell',
@@ -380,7 +380,7 @@ const halvering: Account = {
             },
           },
           history: [
-            { event: 'Installing started', detail: "From Voltreny's invoice — waiting for you to confirm the date.", date: '14 Oct' },
+            { event: 'Installing started', detail: "From Voltreny's invoice: waiting for you to confirm the date.", date: '14 Oct' },
             { event: 'Site check done', detail: 'Car park can take 4 chargers.', date: '20 Aug' },
             { event: 'Setup', detail: 'Contract start date', date: '12 Aug' },
             { event: 'Contract signed', detail: 'Voltreny · €26k', date: '6 Aug' },
@@ -429,9 +429,9 @@ const halvering: Account = {
         { date: '6 Aug', title: 'Package started', text: '6 projects from EV charging · Tendering; Voltreny: best price and earliest start.' },
       ],
       documents: [
-        { name: 'Handover pack — Halverkamp 19', type: 'PDF', meta: '30 Sep', action: 'Download' },
+        { name: 'Handover pack: Halverkamp 19', type: 'PDF', meta: '30 Sep', action: 'Download' },
         { name: 'Site checks', type: '3 PDF', meta: '20 Aug', action: 'Download' },
-        { name: 'Contract — Voltreny', type: 'PDF', meta: 'signed 6 Aug', action: 'Download' },
+        { name: 'Contract: Voltreny', type: 'PDF', meta: 'signed 6 Aug', action: 'Download' },
         { name: 'Files you sent', meta: 'you sent · site plans, 12 months of bills', action: 'View' },
       ],
       lead: 'Tamsin Quarrell',
@@ -444,8 +444,8 @@ const halvering: Account = {
       owner: 'cquel', now: '', startedOn: '4 Aug 2026',
       next: { kind: 'landing' },
       needs: [
-        { label: 'Heat demand model — 8 assets', why: 'From the gas bills you sent', owner: 'cquel', since: '15 Oct 2026' },
-        { label: 'Gas bills, 12 months — 11 assets', why: 'Heating load per asset', owner: 'you', received: '3 Oct 2026' },
+        { label: 'Heat demand model: 8 assets', why: 'From the gas bills you sent', owner: 'cquel', since: '15 Oct 2026' },
+        { label: 'Gas bills, 12 months: 11 assets', why: 'Heating load per asset', owner: 'you', received: '3 Oct 2026' },
       ],
       projects: [
         ...o(2, 3, 4).map((id) => p(id, 1, { ready: true })),
@@ -503,7 +503,7 @@ const halvering: Account = {
       projects: o(13, 14, 15, 16, 17, 18).map((id) => p(id, 0, { decision: 'go', decidedOn: '6 Oct 2026' })),
       activity: [
         { date: '15 Oct', title: 'Contract sent to you', text: 'Contract sent to you.' },
-        { date: '6 Oct', title: 'Price agreed — €196k for 6 projects', text: '€196k for 6 projects.' },
+        { date: '6 Oct', title: 'Price agreed: €196k for 6 projects', text: '€196k for 6 projects.' },
         { date: '8 Sep', title: 'Package started', text: '6 projects allocated from Offices DE, FR and BE; Ladewerk runs the existing chargers.' },
       ],
     },
@@ -531,7 +531,7 @@ const halvering: Account = {
             { event: 'Analysis sent', detail: 'Matches contract rates.', date: '9 Oct' },
             { event: 'Price received', detail: '€38k from Chargeo.', date: '2 Oct' },
             { event: 'Price requested', detail: 'From Chargeo.', date: '24 Sep' },
-            { event: 'Joined EV charging · Chargeo', detail: 'Allocated from Offices DE, FR and BE — Chargeo runs the existing chargers.', date: '22 Sep' },
+            { event: 'Joined EV charging · Chargeo', detail: 'Allocated from Offices DE, FR and BE: Chargeo runs the existing chargers.', date: '22 Sep' },
           ],
         }),
         p('o20', 2, { price: 31, analysis: 'Matches contract rates', decision: 'waiting' }),
@@ -542,10 +542,10 @@ const halvering: Account = {
         { date: '9 Oct', title: 'Analysis sent to you', text: '3 prices match your contract rates; Kaiserstraße 44 is €4k above on groundworks.' },
         { date: '2 Oct', title: 'Price received from Chargeo', text: '€132k for 4 projects.' },
         { date: '24 Sep', title: 'Price requested', text: 'From Chargeo, for 4 projects.' },
-        { date: '22 Sep', title: 'Package started', text: '4 projects allocated from Offices DE, FR and BE — Chargeo runs the existing chargers.' },
+        { date: '22 Sep', title: 'Package started', text: '4 projects allocated from Offices DE, FR and BE: Chargeo runs the existing chargers.' },
       ],
       documents: [
-        { name: 'Price analysis — EV charging · Chargeo', type: 'PDF', meta: '9 Oct', action: 'Download' },
+        { name: 'Price analysis: EV charging · Chargeo', type: 'PDF', meta: '9 Oct', action: 'Download' },
         { name: 'Chargeo price', type: 'PDF', meta: '2 Oct', action: 'Download' },
         { name: 'Contract', meta: 'After you agree the price', muted: true },
       ],

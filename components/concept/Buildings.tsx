@@ -290,7 +290,7 @@ function BuildingRow({
         <span className="block p6 text-text-primary">
           {projects
             .map((item) => solutionName(item.workstream.solution, lang))
-            .join(", ") || "—"}
+            .join(", ") || ""}
         </span>
         {several && (
           <span className="mt-0.5 block p7 text-text-tertiary">
@@ -300,7 +300,7 @@ function BuildingRow({
       </span>
       <span className="pointer-events-none min-w-0">
         <span className="block p6 text-text-primary">
-          {several ? services.join(", ") : (services[0] ?? "—")}
+          {several ? services.join(", ") : (services[0] ?? "")}
         </span>
         {!several && projects[0] && (
           <span className="mt-0.5 block p7 text-text-tertiary">

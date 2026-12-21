@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-/** Shared peach wash + accent border + soft blobs — same shell as the job money strip. */
+/** Shared peach wash + accent border + soft blobs: same shell as the job money strip. */
 export function MoneyWashCard({
   children,
   className,

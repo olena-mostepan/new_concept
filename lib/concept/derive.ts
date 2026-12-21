@@ -45,7 +45,7 @@ export function rowIsInactive(p: ProjectRow): boolean {
   return false
 }
 
-/** Resolve `left.to` to a display name — batch or workstream id. */
+/** Resolve `left.to` to a display name: batch or workstream id. */
 export function resolveMoveDestination(a: Account, id: string): string {
   const batch = a.batches.find((b) => b.id === id)
   if (batch) return batch.name
@@ -141,7 +141,7 @@ export function workstreamMeta(w: Workstream, batchName?: string): string {
     return parts.join(' · ')
   }
   if (w.service === 'scoping') {
-    const fact = surveyLine(w).split(' — ')[0]
+    const fact = surveyLine(w).split(': ')[0]
     if (fact) parts.push(fact)
     return parts.join(' · ')
   }
@@ -391,7 +391,7 @@ export function nextLine(w: Workstream, lang: Lang = 'en'): string {
   if (n.kind === 'roof') {
     return t(
       lang,
-      'Roof drawings for {0} assets — asked {1}',
+      'Roof drawings for {0} assets: asked {1}',
       activeProjects(w).length,
       short(n.since, lang),
     )
@@ -399,13 +399,13 @@ export function nextLine(w: Workstream, lang: Lang = 'en'): string {
   if (n.kind === 'decision') {
     const step = service(w.service).steps.indexOf('Issued')
     const count = w.projects.filter((p) => p.step === step && !rowIsInactive(p) && (!p.decision || p.decision === 'waiting')).length
-    return t(lang, 'Go or no-go on {0} estimates — issued {1}', count, short(n.since, lang))
+    return t(lang, 'Go or no-go on {0} estimates: issued {1}', count, short(n.since, lang))
   }
   if (n.kind === 'offers') {
     const left = n.invited - n.in
     return t(
       lang,
-      '{0} of {1} offers in — last {2} chased {3}',
+      '{0} of {1} offers in: last {2} chased {3}',
       n.in,
       n.invited,
       left,
@@ -413,7 +413,7 @@ export function nextLine(w: Workstream, lang: Lang = 'en'): string {
     )
   }
   if (n.kind === 'price') {
-    return t(lang, 'Price from {0} — requested {1}', n.from, short(n.since, lang))
+    return t(lang, 'Price from {0}: requested {1}', n.from, short(n.since, lang))
   }
   if (n.kind === 'installing') {
     const detail =
@@ -426,13 +426,13 @@ export function nextLine(w: Workstream, lang: Lang = 'en'): string {
           )
         : '')
     return detail
-      ? t(lang, 'Installing at {0} — {1}', n.place, detail)
+      ? t(lang, 'Installing at {0}: {1}', n.place, detail)
       : t(lang, 'Installing at {0}', n.place)
   }
   if (n.kind === 'gas') {
     return t(
       lang,
-      'Gas bills for {0} assets — asked {1}',
+      'Gas bills for {0} assets: asked {1}',
       activeProjects(w).length,
       short(n.since, lang),
     )
@@ -440,14 +440,14 @@ export function nextLine(w: Workstream, lang: Lang = 'en'): string {
   if (n.kind === 'carpark') {
     return t(
       lang,
-      'Car park ownership for {0} assets — asked {1}',
+      'Car park ownership for {0} assets: asked {1}',
       activeProjects(w).length,
       short(n.since, lang),
     )
   }
   if (n.kind === 'agree') {
     const count = w.projects.filter((p) => p.decision === 'waiting').length || activeProjects(w).length
-    return t(lang, 'Agree scope for {0} projects — sent {1}', count, short(n.since, lang))
+    return t(lang, 'Agree scope for {0} projects: sent {1}', count, short(n.since, lang))
   }
   if (n.kind === 'writing') {
     const visits = recordedVisits(w)
@@ -456,39 +456,39 @@ export function nextLine(w: Workstream, lang: Lang = 'en'): string {
     const suffix = latest?.on ? `, ${short(latest.on, lang)}` : ''
     return t(
       lang,
-      'Scope written after the last survey — {0} of {1} surveys done{2}',
+      'Scope written after the last survey: {0} of {1} surveys done{2}',
       done,
       visits.length,
       suffix,
     )
   }
-  if (n.kind === 'choose') return t(lang, 'Choose a supplier — results sent {0}', short(n.since, lang))
-  if (n.kind === 'brief') return t(lang, 'Agree the brief — sent {0}', short(n.since, lang))
+  if (n.kind === 'choose') return t(lang, 'Choose a supplier: results sent {0}', short(n.since, lang))
+  if (n.kind === 'brief') return t(lang, 'Agree the brief: sent {0}', short(n.since, lang))
   if (n.kind === 'shortlist') {
-    return t(lang, 'Shortlisting suppliers — brief agreed {0}', short(n.on, lang))
+    return t(lang, 'Shortlisting suppliers: brief agreed {0}', short(n.on, lang))
   }
   if (n.kind === 'agreePrice') {
-    return t(lang, 'Agree the price — analysis sent {0}', short(n.since, lang))
+    return t(lang, 'Agree the price: analysis sent {0}', short(n.since, lang))
   }
-  if (n.kind === 'sign') return t(lang, 'Sign the contract — sent {0}', short(n.since, lang))
+  if (n.kind === 'sign') return t(lang, 'Sign the contract: sent {0}', short(n.since, lang))
   if (n.kind === 'overdue') {
-    return t(lang, '{0} overdue — installation due {1}', n.place, short(n.due, lang))
+    return t(lang, '{0} overdue: installation due {1}', n.place, short(n.due, lang))
   }
   if (n.kind === 'design') {
-    return t(lang, 'Design for {0} sites — site checks done {1}', n.n, short(n.on, lang))
+    return t(lang, 'Design for {0} sites: site checks done {1}', n.n, short(n.on, lang))
   }
   const ready = w.projects.filter((p) => p.ready).length
   const readyOn = w.needs.find((need) => need.since)?.since
   return readyOn
     ? t(
         lang,
-        'Estimates as asset data lands — {0} more ready {1} · {2} of {3}',
+        'Estimates as asset data lands: {0} more ready {1} · {2} of {3}',
         ready,
         short(readyOn, lang),
         ready,
         w.projects.length,
       )
-    : t(lang, 'Estimates as asset data lands — {0} of {1} ready', ready, w.projects.length)
+    : t(lang, 'Estimates as asset data lands: {0} of {1} ready', ready, w.projects.length)
 }
 
 /** Latest dated event on the workstream. Not stored; read from the record. */
@@ -536,12 +536,12 @@ export function byRecentChange(list: Workstream[]): Workstream[] {
   })
 }
 
-/** Split a next line into the main clause and the detail after " — ". */
+/** Split a next line into the main clause and the detail after ": ". */
 export function nextParts(w: Workstream, lang: Lang = 'en'): { main: string; detail: string } {
-  if (w.owner === 'done') return { main: w.outcome || '—', detail: '' }
+  if (w.owner === 'done') return { main: w.outcome || '', detail: '' }
   const line = nextLine(w, lang)
-  const split = line.indexOf(' — ')
-  if (split === -1) return { main: line || '—', detail: '' }
+  const split = line.indexOf(': ')
+  if (split === -1) return { main: line || '', detail: '' }
   return { main: line.slice(0, split), detail: line.slice(split + 3) }
 }
 
@@ -790,7 +790,7 @@ function panelItems(w: Workstream): PanelItem[] {
   if (n?.kind === 'roof') {
     const survey = w.needs.find((need) => need.owner !== 'you' && !need.received)
     return [
-      { tone: 'you', text: `Roof drawings — ${activeProjects(w).length} buildings (Asked ${short(n.since)})` },
+      { tone: 'you', text: `Roof drawings: ${activeProjects(w).length} buildings (Asked ${short(n.since)})` },
       ...(survey ? [{ tone: 'other' as const, text: `${survey.label} (${survey.why})` }] : []),
     ]
   }
@@ -802,13 +802,13 @@ function panelItems(w: Workstream): PanelItem[] {
     return [{ tone: 'other', text: `Price from ${n.from} (Asked ${short(n.since)})` }]
   }
   if (n?.kind === 'agreePrice') {
-    return [{ tone: 'you', text: `Agree the price — ${w.name} (Sent ${short(n.since)})`, action: 'scope' }]
+    return [{ tone: 'you', text: `Agree the price: ${w.name} (Sent ${short(n.since)})`, action: 'scope' }]
   }
   if (n?.kind === 'sign') {
-    return [{ tone: 'you', text: `Sign the contract — ${w.name} (Sent ${short(n.since)})`, action: 'scope' }]
+    return [{ tone: 'you', text: `Sign the contract: ${w.name} (Sent ${short(n.since)})`, action: 'scope' }]
   }
   if (n?.kind === 'overdue') {
-    return [{ tone: 'other', text: `${n.place} overdue — due ${short(n.due)} · ${days(n.due)} days late` }]
+    return [{ tone: 'other', text: `${n.place} overdue: due ${short(n.due)} · ${days(n.due)} days late` }]
   }
   if (n?.kind === 'design') {
     return [{ tone: 'other', text: `Design for ${n.n} sites (Site checks ${short(n.on)})` }]
@@ -823,7 +823,7 @@ function panelItems(w: Workstream): PanelItem[] {
     return [{ tone: 'you', text: `Gas bills for ${activeProjects(w).length} buildings (Asked ${short(n.since)})` }]
   }
   if (n?.kind === 'carpark') {
-    return [{ tone: 'you', text: `Car park ownership — ${activeProjects(w).length} buildings (Asked ${short(n.since)})` }]
+    return [{ tone: 'you', text: `Car park ownership: ${activeProjects(w).length} buildings (Asked ${short(n.since)})` }]
   }
   if (n?.kind === 'agree') {
     const count = w.projects.filter((p) => p.decision === 'waiting').length || activeProjects(w).length
@@ -833,13 +833,13 @@ function panelItems(w: Workstream): PanelItem[] {
     return [{ tone: 'other', text: nextLine(w) }]
   }
   if (n?.kind === 'choose') {
-    return [{ tone: 'you', text: `Choose a supplier — ${w.name} (Results sent ${short(n.since)})`, action: 'scope' }]
+    return [{ tone: 'you', text: `Choose a supplier: ${w.name} (Results sent ${short(n.since)})`, action: 'scope' }]
   }
   if (n?.kind === 'brief') {
-    return [{ tone: 'you', text: `Agree the brief — ${w.name} (Sent ${short(n.since)})`, action: 'scope' }]
+    return [{ tone: 'you', text: `Agree the brief: ${w.name} (Sent ${short(n.since)})`, action: 'scope' }]
   }
   if (n?.kind === 'shortlist') {
-    return [{ tone: 'other', text: `Supplier shortlist — ${w.name} (CQuel)` }]
+    return [{ tone: 'other', text: `Supplier shortlist: ${w.name} (CQuel)` }]
   }
   return openNeeds(w).map((need) => ({
     tone: need.owner === 'you' ? ('you' as const) : ('other' as const),
@@ -933,7 +933,7 @@ export function doneFold(ws: Workstream[]) {
     .map((w) => {
       const when = short(w.completedOn)
       const tail = w.outcome ? `${w.outcome} ${when}` : when
-      return `${w.name} — ${service(w.service).label}, ${tail}`
+      return `${w.name}: ${service(w.service).label}, ${tail}`
     })
     .join(' | ')
 }
@@ -961,21 +961,21 @@ export function paybackLabel(years: ProjectRow['paybackYears'], lang: Lang = 'en
       ? t(lang, '1 year')
       : t(lang, '{0} years', years)
   }
-  return '—'
+  return ''
 }
 
 export function presentedTotal(w: Workstream, lang: Lang = 'en'): { text: string; count: number } {
   const rows = w.projects.filter((p) => p.estimate)
-  if (!rows.length) return { text: '—', count: 0 }
+  if (!rows.length) return { text: '', count: 0 }
   const lo = rows.reduce((s, p) => s + p.estimate![0], 0)
   const hi = rows.reduce((s, p) => s + p.estimate![1], 0)
   return { text: money([lo, hi], lang), count: rows.length }
 }
 
 export function decisionLabel(p: ProjectRow, lang: Lang = 'en'): string {
-  if (!p.decision || p.decision === 'waiting') return '—'
+  if (!p.decision || p.decision === 'waiting') return ''
   if (p.decision === 'no' && p.paybackYears === 'over12') {
-    return t(lang, 'Not proceeding — payback over 12 years')
+    return t(lang, 'Not proceeding: payback over 12 years')
   }
   if (p.decision === 'no') return t(lang, 'No · {0}', short(p.decidedOn, lang))
   if (p.decision === 'scope') return t(lang, 'Scoping first · {0}', short(p.decidedOn, lang))
@@ -993,15 +993,15 @@ export function decidedLine(w: Workstream, lang: Lang = 'en'): string {
   const tender = w.projects.filter((p) => p.destination === 'tendering').length
   const scopeN = w.projects.filter((p) => p.destination === 'scoping').length
   if (tender && scopeN) {
-    return t(lang, 'You decided {0} — {1} to Tendering, {2} to Scoping', when, tender, scopeN)
+    return t(lang, 'You decided {0}: {1} to Tendering, {2} to Scoping', when, tender, scopeN)
   }
-  if (tender) return t(lang, 'You decided {0} — all {1} to Tendering', when, tender)
-  return w.outcome ? `${w.outcome} — ${when}` : t(lang, 'You decided {0}', when)
+  if (tender) return t(lang, 'You decided {0}: all {1} to Tendering', when, tender)
+  return w.outcome ? `${w.outcome}: ${when}` : t(lang, 'You decided {0}', when)
 }
 
 export function splitLine(line: string): { main: string; detail: string } {
-  const split = line.indexOf(' — ')
-  if (split === -1) return { main: line || '—', detail: '' }
+  const split = line.indexOf(': ')
+  if (split === -1) return { main: line || '', detail: '' }
   return { main: line.slice(0, split), detail: line.slice(split + 3) }
 }
 
@@ -1022,7 +1022,7 @@ export interface StepColumn {
   label: string
   state: 'passed' | 'now' | 'upcoming'
   count: number
-  /** Replaces "N projects" — used for a passed or upcoming step with nobody on it. */
+  /** Replaces "N projects": used for a passed or upcoming step with nobody on it. */
   countLabel?: string
   happens: string
   panel?: {
@@ -1070,11 +1070,11 @@ function stepPanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
       return {
         heading: 'Needs',
         tone: 'solid',
-        items: [{ mark: 'you', text: `Gas bills for ${w.projects.length} assets — asked ${short(w.next.since)} · waiting ${days(w.next.since)} days` }],
+        items: [{ mark: 'you', text: `Gas bills for ${w.projects.length} assets: asked ${short(w.next.since)} · waiting ${days(w.next.since)} days` }],
       }
     }
     if (w.projects.some((p) => p.step > 0)) {
-      return { heading: 'Received', tone: 'muted', items: [{ mark: 'tick', text: `${RECEIVED[w.solution] ?? 'Building data'} — From you` }] }
+      return { heading: 'Received', tone: 'muted', items: [{ mark: 'tick', text: `${RECEIVED[w.solution] ?? 'Building data'}: From you` }] }
     }
   }
   if (i === 1) {
@@ -1084,10 +1084,10 @@ function stepPanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
     const items: NonNullable<StepColumn['panel']>['items'] = []
     if (preparing.length) {
       const who = preparing.length <= 4 ? names(preparing).join(', ') : `${preparing.length} projects`
-      items.push({ mark: 'other', text: `Estimates for ${who} — CQuel is preparing them` })
+      items.push({ mark: 'other', text: `Estimates for ${who}: CQuel is preparing them` })
     }
     if (ready.length) {
-      items.push({ mark: 'other', text: `${ready.length} of ${w.projects.length} ready — CQuel is preparing the rest` })
+      items.push({ mark: 'other', text: `${ready.length} of ${w.projects.length} ready: CQuel is preparing the rest` })
     }
     return { heading: 'Needs', tone: 'dashed', items }
   }
@@ -1097,7 +1097,7 @@ function stepPanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
       return {
         heading: 'Needs',
         tone: 'solid',
-        items: [{ mark: 'you', text: `Your go or no-go on ${n} estimates — issued ${short(w.next.since)}` }],
+        items: [{ mark: 'you', text: `Your go or no-go on ${n} estimates: issued ${short(w.next.since)}` }],
       }
     }
   }
@@ -1115,7 +1115,7 @@ function stepPanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
     } else if (go && no) text = `${go} going ahead, ${no} not proceeding`
     else if (go) text = `${go} going ahead`
     else text = `${no} not proceeding`
-    return { heading: 'Decided', tone: 'muted', items: [{ mark: 'tick', text: when ? `${text} — Decided ${short(when)}` : text }] }
+    return { heading: 'Decided', tone: 'muted', items: [{ mark: 'tick', text: when ? `${text}: Decided ${short(when)}` : text }] }
   }
   return undefined
 }
@@ -1177,23 +1177,23 @@ const BASIS: Partial<Record<SolutionId, Array<{ label: string; source: string }>
 
 export function basisRows(w: Workstream, row: ProjectRow) {
   if (row.basedOn?.length) return row.basedOn
-  return (BASIS[w.solution] ?? []).map((field) => ({ ...field, value: '—' }))
+  return (BASIS[w.solution] ?? []).map((field) => ({ ...field, value: '' }))
 }
 
 export function recordedVisits(w: Workstream): Visit[] {
   return w.projects.flatMap((p) => (p.visit && p.visit.state !== 'skip' ? [p.visit] : []))
 }
 
-/** Surveys column: "8 done — last on 3 Oct". */
+/** Surveys column: "8 done: last on 3 Oct". */
 export function surveyLine(w: Workstream): string {
   const visits = recordedVisits(w)
   const note = w.surveyNote
-  if (!visits.length) return note ? `Not required — ${note}` : 'Not required'
+  if (!visits.length) return note ? `Not required: ${note}` : 'Not required'
   const done = visits.filter((v) => v.state === 'done').length
   const booked = visits.filter((v) => v.state === 'booked').length
-  if (visits.every((v) => v.state === 'unbooked')) return `To be booked — ${visits.length}${note ? `, ${note}` : ''}`
-  if (done === visits.length) return note ? `${done} done — ${note}` : `${done} done`
-  if (booked) return `${done} of ${visits.length} done — ${booked} booked${note ? `, ${note}` : ''}`
+  if (visits.every((v) => v.state === 'unbooked')) return `To be booked: ${visits.length}${note ? `, ${note}` : ''}`
+  if (done === visits.length) return note ? `${done} done: ${note}` : `${done} done`
+  if (booked) return `${done} of ${visits.length} done: ${booked} booked${note ? `, ${note}` : ''}`
   return `${done} of ${visits.length} done`
 }
 
@@ -1219,7 +1219,7 @@ export function visitBucket(w: Workstream): 'unbooked' | 'booked' | 'done' | nul
 export function visitStateLabel(v: Visit): string {
   if (v.state === 'skip') return 'Not required'
   if (v.state === 'unbooked') return 'Not booked yet'
-  if (v.state === 'booked') return v.note ? `Booked — ${v.note}` : 'Booked — date to confirm'
+  if (v.state === 'booked') return v.note ? `Booked: ${v.note}` : 'Booked: date to confirm'
   if (v.on) return `Done ${short(v.on)}`
   if (v.note) return `Done · ${v.note}`
   return 'Done'
@@ -1228,7 +1228,7 @@ export function visitStateLabel(v: Visit): string {
 export function openGapsLine(w: Workstream): string {
   const gaps = new Map<string, number>()
   for (const p of w.projects) if (p.gap) gaps.set(p.gap, (gaps.get(p.gap) ?? 0) + 1)
-  if (!gaps.size) return '—'
+  if (!gaps.size) return ''
   return [...gaps].map(([label, n]) => `${label} · ${noun(n, 'project', 'projects')}`).join(', ')
 }
 
@@ -1245,14 +1245,14 @@ export function scopeProjectsAside(w: Workstream): string {
 
 export function sectionOutcome(w: Workstream): string {
   if (w.service === 'assessing') return decidedLine(w)
-  if (w.service === 'scoping' && w.owner === 'done') return `Scope agreed ${short(w.completedOn)} — ${w.projects.length} projects to Tendering`
+  if (w.service === 'scoping' && w.owner === 'done') return `Scope agreed ${short(w.completedOn)}: ${w.projects.length} projects to Tendering`
   if (w.service === 'tendering' && w.owner === 'done') {
     const who = w.supplier ?? w.outcome?.replace(/ chosen.*/, '') ?? 'Supplier'
-    return `${who} chosen ${short(w.completedOn)} — ${w.projects.length} projects to Delivery`
+    return `${who} chosen ${short(w.completedOn)}: ${w.projects.length} projects to Delivery`
   }
-  if (w.service === 'contracting' && w.owner === 'done') return `Contract signed ${short(w.completedOn)} — ${w.projects.length} projects to Delivery`
-  if (w.service === 'delivery' && w.owner === 'done') return `All ${w.projects.length} handed over ${short(w.completedOn)} — Installed`
-  return w.outcome || short(w.completedOn) || '—'
+  if (w.service === 'contracting' && w.owner === 'done') return `Contract signed ${short(w.completedOn)}: ${w.projects.length} projects to Delivery`
+  if (w.service === 'delivery' && w.owner === 'done') return `All ${w.projects.length} handed over ${short(w.completedOn)}: Installed`
+  return w.outcome || short(w.completedOn) || ''
 }
 
 export function moneyOne(n: number, lang: Lang = 'en'): string {
@@ -1267,12 +1267,12 @@ export function contractTotal(w: Workstream): number | null {
   return w.pricing?.total ?? null
 }
 
-/** Contract column: "€196k — agreed 6 Oct". */
+/** Contract column: "€196k: agreed 6 Oct". */
 export function priceLine(w: Workstream): string {
   const total = contractTotal(w)
-  if (!total) return `Not received yet — ${w.projects.length} projects`
-  if (w.pricing?.agreedOn) return `${moneyOne(total)} — Agreed ${short(w.pricing.agreedOn)}`
-  return `${moneyOne(total)} — ${w.projects.length} projects`
+  if (!total) return `Not received yet: ${w.projects.length} projects`
+  if (w.pricing?.agreedOn) return `${moneyOne(total)}: Agreed ${short(w.pricing.agreedOn)}`
+  return `${moneyOne(total)}: ${w.projects.length} projects`
 }
 
 export function contractingProjectsAside(w: Workstream): string {
@@ -1294,7 +1294,7 @@ export function contractingSteps(w: Workstream): StepColumn[] {
       label,
       state,
       count: here,
-      countLabel: finished || !here ? '—' : undefined,
+      countLabel: finished || !here ? '' : undefined,
       happens: def.happens?.[i] ?? '',
       panel: contractingPanel(w, state),
       doneOn: finished ? w.pricing?.contractOn ?? w.completedOn : undefined,
@@ -1305,14 +1305,14 @@ export function contractingSteps(w: Workstream): StepColumn[] {
 function contractingPanel(w: Workstream, state: 'passed' | 'now' | 'upcoming'): StepColumn['panel'] {
   const n = w.next
   if (state === 'now' && n?.kind === 'sign') {
-    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Contract to sign — Sent ${short(n.since)}` }] }
+    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Contract to sign: Sent ${short(n.since)}` }] }
   }
   if (w.owner === 'done') {
     return { heading: 'Signed', tone: 'muted', items: [{ mark: 'tick', text: `Contract signed ${short(w.completedOn)}` }] }
   }
   const total = contractTotal(w)
   if (state === 'now' && total && w.pricing?.agreedOn) {
-    return { heading: 'Agreed', tone: 'muted', items: [{ mark: 'tick', text: `Price agreed — ${moneyOne(total)} for ${w.projects.length} projects — ${short(w.pricing.agreedOn)}` }] }
+    return { heading: 'Agreed', tone: 'muted', items: [{ mark: 'tick', text: `Price agreed: ${moneyOne(total)} for ${w.projects.length} projects: ${short(w.pricing.agreedOn)}` }] }
   }
   if (state === 'now' && w.supplier) {
     return { heading: 'Supplier', tone: 'muted', items: [{ mark: 'tick', text: w.supplier }] }
@@ -1349,7 +1349,7 @@ export function deliveryNextLine(w: Workstream, lang: Lang = 'en'): string {
         : `${dates.slice(0, -1).join(', ')} and ${dates[dates.length - 1]}`
   return t(
     lang,
-    "Confirm {0} {1} — from {2}'s invoices, {3}",
+    "Confirm {0} {1}: from {2}'s invoices, {3}",
     n,
     n === 1 ? 'date' : 'dates',
     w.supplier,
@@ -1365,19 +1365,19 @@ export function needsAttention(w: Workstream): boolean {
   return w.owner !== 'done' && w.projects.some((project) => project.delivery?.confirmPhase || project.delivery?.overdueDue)
 }
 
-/** Delivery column: "2 of 6 complete — 2 dates to confirm". */
+/** Delivery column: "2 of 6 complete: 2 dates to confirm". */
 export function deliveryLine(w: Workstream): string {
   const total = w.projects.length
   const complete = w.owner === 'done' ? total : w.projects.filter((project) => project.step >= 5).length
   const head = `${complete} of ${total} complete`
-  if (w.owner === 'done') return `${head} — handed over`
+  if (w.owner === 'done') return `${head}: handed over`
   const confirm = datesToConfirm(w)
-  if (confirm) return `${head} — ${confirm} ${confirm === 1 ? 'date' : 'dates'} to confirm`
+  if (confirm) return `${head}: ${confirm} ${confirm === 1 ? 'date' : 'dates'} to confirm`
   const overdue = w.projects.filter((project) => project.delivery?.overdueDue).length
-  if (overdue) return `${head} — ${overdue} overdue`
+  if (overdue) return `${head}: ${overdue} overdue`
   const sitting = w.projects.filter((project) => project.step < 5)
   const phase = sitting.length ? service('delivery').steps[Math.min(...sitting.map((project) => project.step))] : 'Complete'
-  return `${head} — ${phase}`
+  return `${head}: ${phase}`
 }
 
 export function deliveryProjectsAside(w: Workstream): string {
@@ -1398,7 +1398,7 @@ export function deliverySteps(a: Account, w: Workstream): StepColumn[] {
       label,
       state,
       count: here,
-      countLabel: finished || !here ? '—' : undefined,
+      countLabel: finished || !here ? '' : undefined,
       happens: happens[i] ?? '',
       panel: deliveryPanel(a, w, i, state),
       doneOn: i === 1 ? w.deliveryProfile?.siteChecksOn : undefined,
@@ -1409,11 +1409,11 @@ export function deliverySteps(a: Account, w: Workstream): StepColumn[] {
 function deliveryPanel(a: Account, w: Workstream, i: number, state: 'passed' | 'now' | 'upcoming'): StepColumn['panel'] {
   if (i === 0 && state === 'now') {
     const need = w.needs.find((item) => item.owner === 'suppliers' && !item.received)
-    if (need) return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `${need.label} — ${need.why}` }] }
+    if (need) return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `${need.label}: ${need.why}` }] }
   }
   if (i === 1 && state === 'passed' && w.deliveryProfile?.siteChecksOn) {
     const n = w.deliveryProfile.siteChecks ?? w.projects.filter((project) => project.visit?.state === 'done').length
-    return { heading: 'Site checks', tone: 'muted', items: [{ mark: 'tick', text: `${n} site checks done — ${short(w.deliveryProfile.siteChecksOn)}` }] }
+    return { heading: 'Site checks', tone: 'muted', items: [{ mark: 'tick', text: `${n} site checks done: ${short(w.deliveryProfile.siteChecksOn)}` }] }
   }
   const confirming = w.projects.filter((project) => project.delivery?.confirmPhase && DELIVERY_PHASE_IDS.indexOf(project.delivery.confirmPhase) === i)
   if (confirming.length) {
@@ -1425,12 +1425,12 @@ function deliveryPanel(a: Account, w: Workstream, i: number, state: 'passed' | '
         const on = project.delivery?.phases[phase]?.on
         const name = getBuilding(a, project.buildingId).name
         const what = phase === 'complete' ? 'Completion' : 'Installation start'
-        return { mark: 'you' as const, text: `${what} at ${name} — From invoice · ${short(on)}` }
+        return { mark: 'you' as const, text: `${what} at ${name}: From invoice · ${short(on)}` }
       }),
     }
   }
   if (i === 2 && state === 'now' && w.next?.kind === 'overdue') {
-    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `${w.next.place} overdue — due ${short(w.next.due)} · ${days(w.next.due)} days late` }] }
+    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `${w.next.place} overdue: due ${short(w.next.due)} · ${days(w.next.due)} days late` }] }
   }
   if (i === 5 && w.owner === 'done') {
     return { heading: 'Done', tone: 'muted', items: [{ mark: 'tick', text: `All ${w.projects.length} handed over ${short(w.completedOn)}` }] }
@@ -1438,21 +1438,21 @@ function deliveryPanel(a: Account, w: Workstream, i: number, state: 'passed' | '
   return undefined
 }
 
-/** Suppliers column: "11 invited — 57 approached". */
+/** Suppliers column: "11 invited: 57 approached". */
 export function suppliersLine(w: Workstream): string {
   const t = w.tender
   if (w.owner === 'done' && w.service === 'tendering') {
     const offers = t?.offers?.received
-    return offers ? `${w.supplier ?? 'Supplier'} — ${offers} offers` : w.supplier ?? '—'
+    return offers ? `${w.supplier ?? 'Supplier'}: ${offers} offers` : w.supplier ?? ''
   }
   if (!t?.invited) {
-    if (t?.approached) return `Shortlisting — ${t.approached} approached`
+    if (t?.approached) return `Shortlisting: ${t.approached} approached`
     return 'Not invited yet'
   }
   // One supplier asked for a firm price (was Pricing): Tendering with one supplier.
-  if (t.invited === 1 && w.supplier) return `${w.supplier} — one supplier`
-  if (w.next?.kind === 'choose' && t.offers) return `${t.offers.received} offers — ${t.invited} invited`
-  if (t.approached) return `${t.invited} invited — ${t.approached} approached`
+  if (t.invited === 1 && w.supplier) return `${w.supplier}: one supplier`
+  if (w.next?.kind === 'choose' && t.offers) return `${t.offers.received} offers: ${t.invited} invited`
+  if (t.approached) return `${t.invited} invited: ${t.approached} approached`
   return `${t.invited} invited`
 }
 
@@ -1489,7 +1489,7 @@ export function tenderSteps(w: Workstream): StepColumn[] {
       label,
       state,
       count: here,
-      countLabel: finished || !here ? '—' : undefined,
+      countLabel: finished || !here ? '' : undefined,
       happens: def.happens?.[i] ?? '',
       panel: tenderPanel(w, i, state),
       doneOn: i === 0 ? w.tender?.matchedOn ?? w.tender?.briefAgreedOn : undefined,
@@ -1501,33 +1501,33 @@ function tenderPanel(w: Workstream, i: number, state: 'passed' | 'now' | 'upcomi
   const t = w.tender
   const n = w.next
   if (i === 0 && state === 'passed' && t?.briefAgreedOn) {
-    const items: NonNullable<StepColumn['panel']>['items'] = [{ mark: 'tick', text: `Brief agreed — ${short(t.briefAgreedOn)}` }]
+    const items: NonNullable<StepColumn['panel']>['items'] = [{ mark: 'tick', text: `Brief agreed: ${short(t.briefAgreedOn)}` }]
     if (t.invited && t.approached && t.matchedOn) {
-      items.push({ mark: 'tick', text: `${t.invited} of ${t.approached} suppliers match — Matched ${short(t.matchedOn)}` })
+      items.push({ mark: 'tick', text: `${t.invited} of ${t.approached} suppliers match: Matched ${short(t.matchedOn)}` })
     }
     return { heading: 'Agreed', tone: 'muted', items }
   }
   if (i === 0 && state === 'now' && n?.kind === 'brief') {
-    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Brief to agree — Sent ${short(n.since)}` }] }
+    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Brief to agree: Sent ${short(n.since)}` }] }
   }
   if (i === 0 && state === 'now' && n?.kind === 'shortlist') {
-    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `Supplier shortlist — Brief agreed ${short(n.on)}` }] }
+    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `Supplier shortlist: Brief agreed ${short(n.on)}` }] }
   }
   if (i === 1 && state === 'now' && n?.kind === 'offers') {
     const left = n.invited - n.in
     const due = t?.offersDue ? ` · due ${short(t.offersDue)}` : ''
-    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `Offers from ${left} suppliers — Chased ${short(n.chased)}${due}` }] }
+    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `Offers from ${left} suppliers: Chased ${short(n.chased)}${due}` }] }
   }
   if (i === 1 && state === 'now' && n?.kind === 'price') {
-    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `Price from ${n.from} — Requested ${short(n.since)}` }] }
+    return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `Price from ${n.from}: Requested ${short(n.since)}` }] }
   }
   if (i === 2 && state === 'now' && n?.kind === 'choose') {
-    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Your choice of supplier — Sent ${short(n.since)}` }] }
+    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Your choice of supplier: Sent ${short(n.since)}` }] }
   }
   if (i === 2 && state === 'now' && n?.kind === 'agreePrice') {
     const waiting = w.projects.filter((project) => project.decision === 'waiting').length
     if (!waiting) return undefined
-    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Agree the price for ${waiting} projects — Sent ${short(n.since)}` }] }
+    return { heading: 'Needs', tone: 'solid', items: [{ mark: 'you', text: `Agree the price for ${waiting} projects: Sent ${short(n.since)}` }] }
   }
   if (i === 3 && w.owner === 'done' && w.supplier) {
     return { heading: 'Chosen', tone: 'muted', items: [{ mark: 'tick', text: `${w.supplier} chosen ${short(w.completedOn)}` }] }
@@ -1537,7 +1537,7 @@ function tenderPanel(w: Workstream, i: number, state: 'passed' | 'now' | 'upcomi
 
 export function scopeDecisionLabel(p: ProjectRow): string {
   if (p.decision === 'go') return `Scope agreed · ${short(p.decidedOn)}`
-  return '—'
+  return ''
 }
 
 export function scopeSteps(a: Account, w: Workstream): StepColumn[] {
@@ -1548,7 +1548,7 @@ export function scopeSteps(a: Account, w: Workstream): StepColumn[] {
     const passed = w.projects.some((p) => p.step > i)
     const finished = w.owner === 'done'
     const state = finished ? 'passed' : here ? 'now' : passed ? 'passed' : 'upcoming'
-    return { label, state, count: here, countLabel: here ? undefined : '—', happens: happens[i] ?? '', panel: scopePanel(a, w, i), doneOn: scopeDoneOn(w, i) }
+    return { label, state, count: here, countLabel: here ? undefined : '', happens: happens[i] ?? '', panel: scopePanel(a, w, i), doneOn: scopeDoneOn(w, i) }
   })
 }
 
@@ -1564,7 +1564,7 @@ function scopePanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
     return {
       heading: 'Needs',
       tone: 'solid',
-      items: [{ mark: 'you', text: `${gap} — ${n} buildings — Asked ${short(w.next.since)}`, action: 'email' }],
+      items: [{ mark: 'you', text: `${gap}: ${n} buildings: Asked ${short(w.next.since)}`, action: 'email' }],
     }
   }
   if (i === 1) {
@@ -1573,18 +1573,18 @@ function scopePanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
       return {
         heading: 'Needs',
         tone: 'dashed',
-        items: booked.map((p) => ({ mark: 'other' as const, text: `Site visit, ${getBuilding(a, p.buildingId).name} — Booked, ${p.visit?.note ?? 'date to confirm'}` })),
+        items: booked.map((p) => ({ mark: 'other' as const, text: `Site visit, ${getBuilding(a, p.buildingId).name}: Booked, ${p.visit?.note ?? 'date to confirm'}` })),
       }
     }
     const survey = w.needs.find((need) => need.owner === 'cquel' && !need.received)
     if (survey && w.projects.some((p) => p.visit?.state === 'unbooked')) {
-      return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `${survey.label} — ${survey.why}` }] }
+      return { heading: 'Needs', tone: 'dashed', items: [{ mark: 'other', text: `${survey.label}: ${survey.why}` }] }
     }
   }
   if (i === 2) {
     const done = w.projects.filter((p) => p.visit?.state === 'done' && p.visit.on)
     if (done.length && w.projects.some((p) => p.step < 3)) {
-      return { heading: 'Done', tone: 'muted', items: [{ mark: 'tick', text: `Site visits: ${names(done.map((p) => p.buildingId)).join(', ')} — Done ${short(done[0].visit!.on)}` }] }
+      return { heading: 'Done', tone: 'muted', items: [{ mark: 'tick', text: `Site visits: ${names(done.map((p) => p.buildingId)).join(', ')}: Done ${short(done[0].visit!.on)}` }] }
     }
   }
   if (i === 3 && w.next?.kind === 'agree') {
@@ -1593,7 +1593,7 @@ function scopePanel(a: Account, w: Workstream, i: number): StepColumn['panel'] {
     return {
       heading: 'Needs',
       tone: 'solid',
-      items: [{ mark: 'you', text: `Agree scope for ${n} projects — Sent ${short(w.next.since)}` }],
+      items: [{ mark: 'you', text: `Agree scope for ${n} projects: Sent ${short(w.next.since)}` }],
     }
   }
   if (i === 3 && w.owner === 'done' && w.projects.every((p) => p.step === 3)) {

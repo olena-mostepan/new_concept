@@ -138,7 +138,7 @@ export function ClarificationsProvider({
                   currentValue:
                     c.bidContext?.[c.linkedField] ??
                     c.impact?.currentValue ??
-                    '—',
+                    '',
                   proposedValue:
                     reply.text.length > 160
                       ? `${reply.text.slice(0, 157)}…`

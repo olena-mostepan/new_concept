@@ -1,5 +1,5 @@
 /**
- * LED Rostock (tender_651_650) — Doberaner Straße 114-116
+ * LED Rostock (tender_651_650): Doberaner Straße 114-116
  * 2 suppliers from report.html, shortlist.html, breakdown.html
  */
 

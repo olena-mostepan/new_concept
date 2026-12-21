@@ -23,10 +23,10 @@ export type SupplierAnswer = {
   status: AnswerStatus
   answerText?: string
   ageLabel?: string
-  /** @deprecated Prefer `attachments` — kept for older rows */
+  /** @deprecated Prefer `attachments`: kept for older rows */
   hasAttachment?: boolean
   attachments?: SupplierAnswerAttachment[]
-  /** Ops clarification row — used for row navigation */
+  /** Ops clarification row: used for row navigation */
   clarificationId?: string
 }
 
@@ -34,15 +34,15 @@ export type TenderQuestion = {
   id: string
   questionText: string
   type: QuestionType
-  /** Clarification rows only — AI questions omit this. */
+  /** Clarification rows only: AI questions omit this. */
   direction?: QuestionDirection
   tenderSlug: ClarificationsProjectSlug
   createdAt: string
   ageLabel: string
   answers: SupplierAnswer[]
-  /** Supplier-asked rows — who raised the question */
+  /** Supplier-asked rows: who raised the question */
   askedByLabel?: string
-  /** First clarification in dispatch — supplier-type View link */
+  /** First clarification in dispatch: supplier-type View link */
   detailClarificationId?: string
 }
 

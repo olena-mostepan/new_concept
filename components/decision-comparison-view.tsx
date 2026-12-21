@@ -23,9 +23,9 @@ type DecisionComparisonViewProps = {
 // ─── Sub-components ────────────────────────────────────────────────────
 
 const QUALITY_LABELS: Record<1 | 2 | 3, string> = {
-  1: 'Detailed — full itemised breakdown with equipment, labour, overheads, design, and O&M',
-  2: 'Partial — some categories broken down, others bundled or missing',
-  3: 'Summary — high-level totals only, no detailed category split',
+  1: 'Detailed: full itemised breakdown with equipment, labour, overheads, design, and O&M',
+  2: 'Partial: some categories broken down, others bundled or missing',
+  3: 'Summary: high-level totals only, no detailed category split',
 }
 
 function QualityBadge({ quality }: { quality: 1 | 2 | 3 }) {
@@ -62,8 +62,8 @@ function CellValue({
   value: string
   isWarning?: boolean
 }) {
-  if (value === '—' || value === '') {
-    return <span className="text-cq-muted">—</span>
+  if (value === '' || value === '\u2014') {
+    return <span className="text-cq-muted"></span>
   }
   if (isWarning) {
     return (
@@ -330,7 +330,7 @@ export function DecisionComparisonView({
                     <td key={s.id} className="py-2 px-4">
                       <CellValue
                         value={s.exclusions}
-                        isWarning={s.exclusions !== '—'}
+                        isWarning={s.exclusions !== ''}
                       />
                     </td>
                   ))}
@@ -396,7 +396,7 @@ export function DecisionComparisonView({
                           ))}
                         </div>
                       ) : (
-                        <span className="text-cq-muted">—</span>
+                        <span className="text-cq-muted"></span>
                       )}
                     </td>
                   ))}

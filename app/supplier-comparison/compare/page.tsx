@@ -17,7 +17,7 @@ export default async function CompareSuppliersPage({
     <DecisionComparisonView
       suppliers={displaySuppliers}
       totalSupplierCount={15}
-      clusterLabel="Project 322 Braehead — smaller systems (1,670–2,333 kWp)"
+      clusterLabel="Project 322 Braehead: smaller systems (1,670–2,333 kWp)"
     />
   )
 }

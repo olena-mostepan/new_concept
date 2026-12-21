@@ -13,7 +13,7 @@ const ACTIVITIES: Array<{
 }> = [
   {
     id: 'payment-hohe',
-    text: 'Payment received — Solar PV Höhe T1, £93,452',
+    text: 'Payment received: Solar PV Höhe T1, £93,452',
     when: '7 days ago',
     href: '/supplier/projects/322',
     icon: Banknote,
@@ -21,7 +21,7 @@ const ACTIVITIES: Array<{
   },
   {
     id: 'invite-ashp',
-    text: 'Invited to tender — ASHP Bremerhaven',
+    text: 'Invited to tender: ASHP Bremerhaven',
     when: '7 days ago',
     href: '/supplier/tenders',
     icon: Mail,
@@ -29,7 +29,7 @@ const ACTIVITIES: Array<{
   },
   {
     id: 'milestone-navale',
-    text: 'Milestone confirmed — LED Navale marked energised',
+    text: 'Milestone confirmed: LED Navale marked energised',
     when: '12 days ago',
     href: '/supplier/projects/322',
     icon: CircleCheck,

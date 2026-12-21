@@ -336,7 +336,7 @@ function BatchRow({
       <span
         className={yours > 0 ? "h8 text-text-primary" : "p6 text-text-tertiary"}
       >
-        {yours > 0 ? yours : "—"}
+        {yours > 0 ? yours : ""}
       </span>
       {showTarget && (
         <span className="p6 text-text-secondary">{batch.target ?? ""}</span>

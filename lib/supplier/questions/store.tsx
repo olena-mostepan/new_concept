@@ -73,7 +73,7 @@ export function SupplierQuestionsProvider({
     }
 
     setQuestions((prev) => sortSupplierQuestions([row, ...prev]))
-    toast.success('Sent — CQuel will respond by email and in-app')
+    toast.success('Sent: CQuel will respond by email and in-app')
   }, [])
 
   const respondWithText = React.useCallback((questionId: string, text: string) => {
@@ -97,7 +97,7 @@ export function SupplierQuestionsProvider({
         ),
       ),
     )
-    toast.success('Sent — CQuel will review')
+    toast.success('Sent: CQuel will review')
   }, [])
 
   const respondWithFiles = React.useCallback(
@@ -132,7 +132,7 @@ export function SupplierQuestionsProvider({
           ),
         ),
       )
-      toast.success('Sent — CQuel will review')
+      toast.success('Sent: CQuel will review')
     },
     [],
   )
@@ -151,7 +151,7 @@ export function SupplierQuestionsProvider({
         ),
       ),
     )
-    toast.success("CQuel notified — they'll provide more info")
+    toast.success("CQuel notified: they'll provide more info")
   }, [])
 
   const value = React.useMemo(

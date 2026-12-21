@@ -414,7 +414,7 @@ export function ProjectView({
                   <div>
                     <p className="p7 text-text-secondary">Survey</p>
                     <p className="mt-1 p6">
-                      {row.visit ? visitStateLabel(row.visit) : "—"}
+                      {row.visit ? visitStateLabel(row.visit) : ""}
                     </p>
                     {row.visit?.detail && (
                       <p className="mt-0.5 p6 text-text-secondary">
@@ -444,7 +444,7 @@ export function ProjectView({
                   <div>
                     <dt className="p7 text-text-secondary">Cost</dt>
                     <dd className="mt-1 p6">
-                      {row.estimate ? money(row.estimate) : "—"}
+                      {row.estimate ? money(row.estimate) : ""}
                     </dd>
                   </div>
                   <div>

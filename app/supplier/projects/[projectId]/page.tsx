@@ -206,7 +206,7 @@ function SupplierProjectPageInner() {
             />
           ) : screenTab === 'supporting-docs' ? (
             <PlaceholderPanel title="Supporting Documents">
-              Tender brief, site photos, and landlord constraints — prototype placeholder.
+              Tender brief, site photos, and landlord constraints: prototype placeholder.
             </PlaceholderPanel>
           ) : screenTab === 'bid-overview' ? (
             <div>

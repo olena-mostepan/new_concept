@@ -407,7 +407,7 @@ function OverviewAssets({
               Boolean(project.left) ||
               Boolean(w.ending && w.ending.kind !== "continued");
             const lines = inPackageColumnLines(account, w, project);
-            const stepLabel = labels[project.step] ?? "—";
+            const stepLabel = labels[project.step] ?? "";
             return (
               <Link
                 key={building.id}

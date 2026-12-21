@@ -287,7 +287,7 @@ const PROJECTS: CustomerProject[] = [
       phaseLabel: 'Installation phase',
       nextAround: '22 Nov 2025',
     },
-    note: 'These milestones are inferred from supplier progress and invoices — confirm if they look right.',
+    note: 'These milestones are inferred from supplier progress and invoices: confirm if they look right.',
     phases: phases([
       {
         id: 'start',

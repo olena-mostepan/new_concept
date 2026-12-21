@@ -219,7 +219,7 @@ export function priceRows(t: Tender, offer: Pick<Offer, "structure" | "sites" | 
     }
     case "perSite": {
       const ns = offer.sites;
-      return { rows: ns.map((n) => ({ key: String(n), label: name(n), sites: "", price: q.perSite[n] ?? "—" })), total: fmt(t, ns.reduce((n, k) => n + money(q.perSite[k] ?? "0"), 0)), totalLabel: `If all ${ns.length}` };
+      return { rows: ns.map((n) => ({ key: String(n), label: name(n), sites: "", price: q.perSite[n] ?? "" })), total: fmt(t, ns.reduce((n, k) => n + money(q.perSite[k] ?? "0"), 0)), totalLabel: `If all ${ns.length}` };
     }
     case "overlap": {
       const offers = q.offers.map((o) => ({ ...o, sites: kept(o.sites) })).filter((o) => o.sites.length);
@@ -775,7 +775,7 @@ export function VariantTable({ t, offer, showLeftOut }: { t: Tender; offer: Pick
                     {on ? (
                       qv.map((v) => (
                         <td key={v.key} className={cn("border-b border-border-light py-2 p6 text-text-primary", num)}>
-                          {v.prices[s.n] ?? "—"}
+                          {v.prices[s.n] ?? ""}
                         </td>
                       ))
                     ) : (

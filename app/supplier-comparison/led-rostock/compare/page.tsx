@@ -14,7 +14,7 @@ export default async function LedRostockCompareSuppliersPage({
     <DecisionComparisonView
       suppliers={suppliers}
       totalSupplierCount={2}
-      clusterLabel="Doberaner Straße 114-116, Rostock — different scope (490 vs 1,029 luminaires)"
+      clusterLabel="Doberaner Straße 114-116, Rostock: different scope (490 vs 1,029 luminaires)"
       projectType="led-rostock"
     />
   )

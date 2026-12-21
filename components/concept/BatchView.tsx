@@ -259,7 +259,7 @@ function batchNowLine(account: Account, w: Workstream, lang: Lang): string {
     return t(
       lang,
       "Complete · {0}",
-      w.completedOn ? short(w.completedOn, lang) : "—",
+      w.completedOn ? short(w.completedOn, lang) : "",
     );
   return t(lang, serviceDef(w.service).label);
 }

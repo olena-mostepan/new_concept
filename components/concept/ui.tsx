@@ -179,7 +179,7 @@ export function FactsRow({
       fact.value !== undefined &&
       fact.value !== null &&
       fact.value !== "" &&
-      fact.value !== "—",
+      fact.value !== "",
   );
   const { t } = useConceptI18n();
   if (!shown.length) return null;
@@ -467,7 +467,7 @@ export function Dropdown({
           triggerClassName,
         )}
       >
-        {/* Radix Select.Value does not forward className — typography lives on the trigger. */}
+        {/* Radix Select.Value does not forward className: typography lives on the trigger. */}
         <RadixSelect.Value
           placeholder={placeholder}
           className={cn("min-w-0 flex-1 truncate text-left", valueClassName)}
@@ -1142,7 +1142,7 @@ export type TimelineItem = {
   /** Short date for the left column (e.g. from `short()`). */
   date: string;
   year: string;
-  /** Waits on the customer — accent dot until settled. */
+  /** Waits on the customer: accent dot until settled. */
   you?: boolean;
 };
 
@@ -1762,7 +1762,7 @@ const BANNER_SHELL: Record<keyof typeof BANNER_MARK, string> = {
   neutral: "border-border-dark bg-black-1",
 };
 
-/** DS Banner — page-level info, warning or error. */
+/** DS Banner: page-level info, warning or error. */
 export function Banner({
   type,
   title,
@@ -1805,7 +1805,7 @@ export function Banner({
   );
 }
 
-/** DS UploadRow — drop row with upload button (labels configurable). */
+/** DS UploadRow: drop row with upload button (labels configurable). */
 export function UploadRow({
   onUpload,
   title = "Drop documents here",

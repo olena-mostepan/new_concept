@@ -68,7 +68,7 @@ export function StartBidModal({
         ) : null}
 
         <div className="flex-1 overflow-y-auto px-6 pt-6 pb-4 sm:px-8 sm:pt-8">
-          <DialogTitle className="sr-only">Start Your Bid — {projectName}</DialogTitle>
+          <DialogTitle className="sr-only">Start Your Bid: {projectName}</DialogTitle>
           <DialogDescription className="sr-only">
             Review the questions you will need to answer to submit your bid for {projectName}.
           </DialogDescription>

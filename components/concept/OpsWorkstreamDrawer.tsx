@@ -341,7 +341,7 @@ export const OpsWorkstreamDrawer = OpsAddPackage;
 
 export function exclusionLine(name: string, solution: SolutionId, exclusion?: string) {
   if (!exclusion || !exclusion.includes(name)) return "";
-  const reason = exclusion.split("—")[1]?.trim();
+  const reason = exclusion.split("")[1]?.trim();
   const what = solution === "solar" ? "solar" : solutionLabel(solution);
-  return reason ? `No ${what} — ${reason}` : exclusion;
+  return reason ? `No ${what}: ${reason}` : exclusion;
 }

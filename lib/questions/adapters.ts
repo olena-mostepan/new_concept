@@ -92,7 +92,7 @@ export function mockAiAnswersForQuestion(
   const snippets = [
     'Stated in pricing schedule section 4.2',
     'Not explicitly mentioned in bid PDF',
-    'See equipment schedule — page 12',
+    'See equipment schedule: page 12',
     'Included in technical submission',
     'Referenced in O&M appendix',
     'Mentioned in cover letter only',
@@ -104,7 +104,7 @@ export function mockAiAnswersForQuestion(
     answerText:
       i % 5 === 0
         ? undefined
-        : `${snippets[i % snippets.length]!} — re: ${questionText}`,
+        : `${snippets[i % snippets.length]!}: re: ${questionText}`,
     ageLabel: 'just now',
   }))
 }

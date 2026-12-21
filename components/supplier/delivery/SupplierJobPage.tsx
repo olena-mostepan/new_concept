@@ -244,7 +244,7 @@ function PlaceholderTab({
     <div className="rounded-xl border border-cq-border bg-white px-5 py-6  sm:px-6">
       <h2 className={sectionTitleClass}>{label}</h2>
       <p className="mt-2 text-sm leading-relaxed text-cq-text-secondary">
-        {label} for {title} — prototype placeholder. Delivery is the active
+        {label} for {title}: prototype placeholder. Delivery is the active
         workflow on this job.
       </p>
     </div>

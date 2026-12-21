@@ -238,7 +238,7 @@ export function SupplierJobDeliveryPanel({
       : result.amount
     if (result.amount !== modelled) {
       toast.message(
-        `Invoice uploaded for ${result.stageName} — amount differs from model`,
+        `Invoice uploaded for ${result.stageName}: amount differs from model`,
       )
     } else {
       toast.message(`Invoice uploaded for ${result.stageName}`)
@@ -318,7 +318,7 @@ export function SupplierJobDeliveryPanel({
           })
           showDeliverySuccessToast(current.amount)
           toast.message(
-            `Date set to ${formatShortDate(result.actualDate)} — later stages shifted`,
+            `Date set to ${formatShortDate(result.actualDate)}: later stages shifted`,
           )
         }}
       />

@@ -1,6 +1,6 @@
 import type { SupplierAnswer, TenderQuestion } from './types'
 
-/** Bid extraction missing — shown as "Missing from bid". */
+/** Bid extraction missing: shown as "Missing from bid". */
 export function answerNeedsSupplierAsk(a: SupplierAnswer): boolean {
   return a.status === 'awaiting'
 }

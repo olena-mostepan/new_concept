@@ -94,7 +94,7 @@ export function SupplierTenderAsset({ t, assetKey }: { t: Tender; assetKey: stri
                   <span className="h8 text-text-title">{s.name}</span>
                   <span className="p6 text-text-primary">{s.system}</span>
                   <span className="p6 text-text-primary">
-                    {existing || "—"}
+                    {existing || ""}
                     {aside && <span className="mt-0.5 block p7 text-text-secondary">{aside[0].toUpperCase() + aside.slice(1)}</span>}
                   </span>
                 </div>

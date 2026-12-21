@@ -50,7 +50,7 @@ export function TenderComparisonPage({ config }: TenderComparisonPageProps) {
       for (const field of category.fields) {
         const row: string[] = [field.label]
         for (const supplier of sortedSuppliers) {
-          const value = supplier.fields?.[field.key] ?? "—"
+          const value = supplier.fields?.[field.key] ?? ""
           row.push(String(value))
         }
         rows.push(row)
@@ -164,7 +164,7 @@ export function TenderComparisonPage({ config }: TenderComparisonPageProps) {
           </div>
         </div>
 
-        {/* Project photos — right of header */}
+        {/* Project photos: right of header */}
         {config.projectPhotos && config.projectPhotos.length > 0 && (
           <div className="flex gap-2 shrink-0">
             {config.projectPhotos.slice(0, 4).map((src, i) => (

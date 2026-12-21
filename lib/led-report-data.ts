@@ -1,5 +1,5 @@
 /**
- * LED Project 310 — Alexanderstraße 1/3/5, Berlin
+ * LED Project 310: Alexanderstraße 1/3/5, Berlin
  * Report-derived content from breakdown.html
  */
 
@@ -25,9 +25,9 @@ export const LED_REPORT_OVERLAYS: Record<string, LedReportOverlay> = {
       'Lowest-cost bid using proprietary GLT tube retrofit approach; Excel schedule provides per-line product costs (€143,749 total equipment) but residual €87,136 covers unitemized labour, materials, and overheads with no breakdown.',
     specs: { workmanshipWarranty: '5 years', panelWarranty: '5 years' },
     keyFlags: [
-      { icon: 'warn', text: 'Total luminaire count in Excel is 2,680 vs. 2,494 lamps—discrepancy likely due to multi-lamp fittings' },
+      { icon: 'warn', text: 'Total luminaire count in Excel is 2,680 vs. 2,494 lamps: discrepancy likely due to multi-lamp fittings' },
       { icon: 'warn', text: 'No labour or materials split provided; ~€87,136 gap between equipment and total is unallocated' },
-      { icon: 'info', text: 'Retrofit-tube approach preserves existing luminaire bodies rather than replacing full fixtures—scope differs from other suppliers' },
+      { icon: 'info', text: 'Retrofit-tube approach preserves existing luminaire bodies rather than replacing full fixtures: scope differs from other suppliers' },
     ],
     equipmentSubs: [
       { name: 'Main Equipment', description: 'GLT LED tubes, downlights, and spot fixtures; 12 product lines from Excel', amount: 143_749 },
@@ -52,10 +52,10 @@ export const LED_REPORT_OVERLAYS: Record<string, LedReportOverlay> = {
   ecowatt: {
     characterisation:
       'Itemized PDF with named products and separate labour, container, disposal, and BAFA service lines, but no warranty or technical performance data.',
-    specs: { workmanshipWarranty: '—', panelWarranty: '—' },
+    specs: { workmanshipWarranty: '', panelWarranty: '' },
     keyFlags: [
       { icon: 'warn', text: 'All warranty fields show 0 years; no warranty terms mentioned anywhere in submission' },
-      { icon: 'warn', text: 'All energy performance fields (demand, consumption pa, lifetime) show 0.00—form fields left blank' },
+      { icon: 'warn', text: 'All energy performance fields (demand, consumption pa, lifetime) show 0.00: form fields left blank' },
       { icon: 'info', text: 'BAFA application support and disposal explicitly priced unlike most competitors' },
     ],
     equipmentSubs: [
@@ -103,9 +103,9 @@ export const LED_REPORT_OVERLAYS: Record<string, LedReportOverlay> = {
   'led-on': {
     characterisation:
       'Detailed product-level PDF with premium named brands but labour embedded in materials and zero warranty data provided.',
-    specs: { workmanshipWarranty: '—', panelWarranty: '—' },
+    specs: { workmanshipWarranty: '', panelWarranty: '' },
     keyFlags: [
-      { icon: 'warn', text: 'All warranty fields show 0 years—no warranty terms provided anywhere' },
+      { icon: 'warn', text: 'All warranty fields show 0 years: no warranty terms provided anywhere' },
       { icon: 'warn', text: 'Labour embedded in materials; optional 90-hour add-on at €58/hr (€5,220) creates pricing ambiguity' },
       { icon: 'info', text: 'LEDVANCE, OSRAM, PRISMICA, RZB fixtures; labour stated as included within equipment figure' },
     ],
@@ -126,11 +126,11 @@ export const LED_REPORT_OVERLAYS: Record<string, LedReportOverlay> = {
   'beka-solar': {
     characterisation:
       'Two-page PDF with per-fixture type unit costs and a flat installation rate, but no product specifications, warranties, or technical performance data.',
-    specs: { workmanshipWarranty: '—', panelWarranty: '—' },
+    specs: { workmanshipWarranty: '', panelWarranty: '' },
     keyFlags: [
       { icon: 'warn', text: 'All warranty fields show 0 years; no warranty mentioned anywhere' },
       { icon: 'warn', text: 'All energy/technical performance fields show 0.00; no durability standard specified' },
-      { icon: 'warn', text: 'VAT-inclusive total (€400,679) referenced conflicts with cost_estimated (€336,705 net)—confirm which basis applies' },
+      { icon: 'warn', text: 'VAT-inclusive total (€400,679) referenced conflicts with cost_estimated (€336,705 net): confirm which basis applies' },
     ],
     equipmentSubs: [
       { name: 'Main Equipment', description: 'Generic fixture types (no brands); 12 line items matching survey fixture categories', amount: 180_132 },
@@ -148,9 +148,9 @@ export const LED_REPORT_OVERLAYS: Record<string, LedReportOverlay> = {
       'Detailed fixture schedule PDF with per-line energy and cost data, but labour/materials split only; no breakdown of overheads, warranty costs, or subcontractor structure.',
     specs: { workmanshipWarranty: '0 years', panelWarranty: '5 years' },
     keyFlags: [
-      { icon: 'warn', text: 'Workmanship warranty explicitly 0 years—significant gap vs German competitors offering 5 years' },
+      { icon: 'warn', text: 'Workmanship warranty explicitly 0 years: significant gap vs German competitors offering 5 years' },
       { icon: 'warn', text: 'Labour at €193,285 is 54% higher than next-highest (Die Stromspar €166,682) with no justification' },
-      { icon: 'info', text: 'UK-based contractor on German project—may face additional mobilization and regulatory challenges' },
+      { icon: 'info', text: 'UK-based contractor on German project: may face additional mobilization and regulatory challenges' },
     ],
     equipmentSubs: [
       { name: 'Main Equipment', description: '12 LED fixture types; per-unit costs range €29–€164 across zones', amount: 162_505 },
@@ -163,7 +163,7 @@ export const LED_REPORT_OVERLAYS: Record<string, LedReportOverlay> = {
     ],
     commissioningSubs: [
       { name: 'Equipment Warranty', description: '5-year lamp and component warranty; no separate cost stated' },
-      { name: 'Installation Warranty', description: '0-year workmanship warranty—explicitly absent from submission' },
+      { name: 'Installation Warranty', description: '0-year workmanship warranty: explicitly absent from submission' },
     ],
   },
   saflux: {

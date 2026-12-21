@@ -88,7 +88,7 @@ export function AnswerStatusCell({ question }: { question: SupplierQuestion }) {
         </StatusRow>
       )
     }
-    return <span className="text-sm text-cq-text-secondary">—</span>
+    return <span className="text-sm text-cq-text-secondary"></span>
   }
 
   if (status === 'awaiting_you') {
@@ -149,7 +149,7 @@ export function AnswerStatusCell({ question }: { question: SupplierQuestion }) {
     )
   }
 
-  return <span className="text-sm text-cq-text-secondary">—</span>
+  return <span className="text-sm text-cq-text-secondary"></span>
 }
 
 function StatusRow({

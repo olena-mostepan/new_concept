@@ -99,7 +99,7 @@ export function DeliveryPhasesStepper({
 
       <ol
         className="flex flex-col gap-8 px-5 py-6 sm:px-6 lg:flex-row lg:items-start lg:gap-0"
-        aria-label="Delivery phases — click a stage to change its date"
+        aria-label="Delivery phases: click a stage to change its date"
       >
         {job.stages.map((stage, index) => {
           const kind = nodeKind(stage)
@@ -226,7 +226,7 @@ export function DeliveryPhasesStepper({
                       : formatGbp(effectiveStageAmount(stage))}
                   </p>
                 ) : (
-                  <p className="mt-1 text-sm text-cq-muted">—</p>
+                  <p className="mt-1 text-sm text-cq-muted"></p>
                 )}
 
                 <button
@@ -310,7 +310,7 @@ export function DeliveryPhasesStepper({
                             className="cursor-pointer font-normal"
                             onClick={onYes}
                           >
-                            Yes — raise it
+                            Yes: raise it
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             className="cursor-pointer"

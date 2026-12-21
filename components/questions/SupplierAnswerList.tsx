@@ -18,9 +18,9 @@ const checkboxCx =
 function statusLabel(a: SupplierAnswer): string {
   if (a.status === 'sent') return 'Sent'
   if (a.status === 'awaiting') return 'Missing from bid'
-  if (a.status === 'not_asked') return '—'
+  if (a.status === 'not_asked') return ''
   if (a.answerText) return a.answerText
-  return '—'
+  return ''
 }
 
 function answerAttachments(a: SupplierAnswer) {
@@ -80,8 +80,8 @@ export function SupplierAnswerList({
                   isSelectable
                     ? `Select ${a.supplierName}`
                     : a.status === 'sent'
-                      ? `${a.supplierName} — sent, awaiting response`
-                      : `${a.supplierName} — not selectable`
+                      ? `${a.supplierName}: sent, awaiting response`
+                      : `${a.supplierName}: not selectable`
                 }
               />
             ) : null}

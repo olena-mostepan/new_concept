@@ -14,7 +14,7 @@ export function planText(
   return "Draft";
 }
 
-/** Ops-only plan state. Black and white — no orange fill. */
+/** Ops-only plan state. Black and white: no orange fill. */
 export function PlanPill({
   batch,
 }: {

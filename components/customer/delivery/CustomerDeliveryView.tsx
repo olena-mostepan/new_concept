@@ -184,7 +184,7 @@ export function CustomerDeliveryView({
 
   function completeReview() {
     exitReview();
-    toast.success("All dates checked — project tracking is up to date.");
+    toast.success("All dates checked: project tracking is up to date.");
   }
 
   function openForProject(id: string) {
@@ -309,7 +309,7 @@ export function CustomerDeliveryView({
               </p>
               <p className="p6 text-text-secondary">
                 {bannerDetail ??
-                  "If a start date or phase is wrong, project tracking will be off too — so check them below."}
+                  "If a start date or phase is wrong, project tracking will be off too: so check them below."}
               </p>
             </div>
             <button
@@ -327,7 +327,7 @@ export function CustomerDeliveryView({
       {reviewMode ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--brand-6)]/30 bg-[var(--bg-accent)]/60 px-4 py-3">
           <p className="p6 text-text-primary">
-            Let&apos;s confirm dates — {activeQueue.length} to check
+            Let&apos;s confirm dates: {activeQueue.length} to check
           </p>
           <button type="button" className="btn-link p6" onClick={exitReview}>
             Exit review
@@ -490,7 +490,7 @@ export function CustomerDeliveryView({
                             {!buildingColumn && (
                               <p className="mt-0.5 p7 text-text-secondary">
                                 {project.supplier}
-                                {project.valueLabel !== "—"
+                                {project.valueLabel !== "" && project.valueLabel !== "\u2014"
                                   ? ` · ${project.valueLabel}`
                                   : ""}
                               </p>
@@ -502,7 +502,7 @@ export function CustomerDeliveryView({
                                 {dayMonth(project.startDate)}
                               </span>
                             ) : conceptRows ? null : (
-                              <span className="p6 text-text-secondary">—</span>
+                              <span className="p6 text-text-secondary"></span>
                             )}
                           </td>
                           <td className="px-3 py-4 align-middle">

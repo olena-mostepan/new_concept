@@ -6,7 +6,7 @@ export function canNavigateQuestionRow(row: TenderQuestion): boolean {
   return row.type === 'supplier' && Boolean(row.detailClarificationId)
 }
 
-/** Route for row click — supplier clarifications review or AI bid intelligence detail. */
+/** Route for row click: supplier clarifications review or AI bid intelligence detail. */
 export function questionRowHref(row: TenderQuestion): string | null {
   if (row.type === 'supplier' && row.detailClarificationId) {
     return `/clarifications/${row.detailClarificationId}`

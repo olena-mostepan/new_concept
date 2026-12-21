@@ -31,13 +31,13 @@ export const SUPPLIER_PROJECTS: Record<
   },
   [SECOND_PROJECT_ID]: {
     id: SECOND_PROJECT_ID,
-    name: 'Project 418 — Meadowhall',
+    name: 'Project 418: Meadowhall',
     bidLabel: 'Bid 1',
     bidSubmittedLabel: 'Submitted 6 days ago',
   },
   [THIRD_PROJECT_ID]: {
     id: THIRD_PROJECT_ID,
-    name: 'Project 510 — Bluewater',
+    name: 'Project 510: Bluewater',
     bidLabel: 'Bid 2',
     bidSubmittedLabel: 'Submitted 2 days ago',
   },
@@ -116,7 +116,7 @@ function clarificationToSupplierQuestion(
         ? {
             text: c.reply.text,
             answeredBy: 'You',
-            ageLabel: c.reply.timeAgo ?? '—',
+            ageLabel: c.reply.timeAgo ?? '',
             hasAttachment: Boolean(c.reply.attachments?.length),
             attachments: c.reply.attachments,
           }
@@ -201,7 +201,7 @@ const SEED_PROJECT_418: SupplierQuestion[] = [
     ageLabel: '5d ago',
     askedBy: 'You',
     answer: {
-      text: 'Yes — we have a draft letter of authority in Supporting Documents.',
+      text: 'Yes: we have a draft letter of authority in Supporting Documents.',
       answeredBy: 'Jamie (CQuel)',
       ageLabel: '4d ago',
     },

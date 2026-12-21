@@ -1,5 +1,5 @@
 /**
- * LED Project 310 data — Alexanderstraße 1/3/5, Berlin
+ * LED Project 310 data: Alexanderstraße 1/3/5, Berlin
  * Mapped from all_suppliers.html, breakdown.html, shortlist.html
  */
 
@@ -35,7 +35,7 @@ export const LED_SUPPLIERS: LedSupplier[] = [
     luminaireCount: 2_494,
     quality: 2,
     transparency: 3,
-    note: { type: 'warn', text: 'Total luminaire count in Excel is 2,680 vs. 2,494 lamps—discrepancy likely due to multi-lamp fittings' },
+    note: { type: 'warn', text: 'Total luminaire count in Excel is 2,680 vs. 2,494 lamps: discrepancy likely due to multi-lamp fittings' },
     qualitySummary: 'Single headline price from Excel schedule with per-product unit costs but no labour/materials split provided.',
     breakdown: { equipment: 143_749, labour: undefined, materials: undefined, projectOverheads: undefined },
   },
@@ -74,7 +74,7 @@ export const LED_SUPPLIERS: LedSupplier[] = [
     luminaireCount: 2_494,
     quality: 2,
     transparency: 2,
-    note: { type: 'warn', text: 'All warranty fields show 0 years—no warranty terms provided anywhere in submission' },
+    note: { type: 'warn', text: 'All warranty fields show 0 years: no warranty terms provided anywhere in submission' },
     qualitySummary: 'Detailed product-level PDF with premium named brands but labour embedded in materials.',
     breakdown: { equipment: 299_987, labour: undefined, projectOverheads: 58 },
   },
@@ -100,7 +100,7 @@ export const LED_SUPPLIERS: LedSupplier[] = [
     luminaireCount: 2_494,
     quality: 2,
     transparency: 3,
-    note: { type: 'warn', text: 'Workmanship warranty is explicitly 0 years—a significant gap versus all German competitors' },
+    note: { type: 'warn', text: 'Workmanship warranty is explicitly 0 years: a significant gap versus all German competitors' },
     qualitySummary: 'Detailed fixture schedule PDF with per-line energy and cost data.',
     breakdown: { equipment: 162_505, labour: 193_285 },
   },
@@ -125,7 +125,7 @@ export const LED_SUPPLIERS: LedSupplier[] = [
   },
 ]
 
-/** Map LED breakdown — keeps Equipment, Labour, Overheads, Materials, Commissioning & Assurance separate per report */
+/** Map LED breakdown: keeps Equipment, Labour, Overheads, Materials, Commissioning & Assurance separate per report */
 export function ledBreakdownToSolarFormat(b?: LedSupplier['breakdown']) {
   if (!b) return undefined
   return {

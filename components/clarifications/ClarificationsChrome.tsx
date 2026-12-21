@@ -28,7 +28,7 @@ export function ClarificationsTopChrome() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-cq-border bg-white">
-      {/* Row 1 — LEVEL bar + dashboard title + actions */}
+      {/* Row 1: LEVEL bar + dashboard title + actions */}
       <div className="mx-auto w-full max-w-screen-2xl px-6 py-4 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center gap-y-3 md:flex-nowrap md:gap-4">
           <div className="flex min-w-0 flex-1 items-center gap-3 md:flex-[1_1_0%]">
@@ -69,7 +69,7 @@ export function ClarificationsTopChrome() {
         </div>
       </div>
 
-      {/* Row 2 — primary navigation tabs */}
+      {/* Row 2: primary navigation tabs */}
       <nav
         className="border-t border-cq-border bg-white"
         aria-label="Dashboard sections"

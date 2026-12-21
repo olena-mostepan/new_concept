@@ -41,7 +41,7 @@ export function MoneyLeverBanner({
           </p>
           <p className="text-sm text-cq-text-secondary">
             If a date or stage is wrong, your cash flow and commission are wrong
-            too — so fix it below.
+            too: so fix it below.
           </p>
         </div>
 

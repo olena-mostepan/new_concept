@@ -138,7 +138,7 @@ export function VerifyAccountModal({
             Verify profile
           </DialogTitle>
           <DialogDescription className="max-w-xl text-sm leading-relaxed text-cq-text-secondary">
-            Review your company details below. Fields marked lightly still need information — upload
+            Review your company details below. Fields marked lightly still need information: upload
             a brochure or certificate and we&apos;ll suggest updates for you to approve.
           </DialogDescription>
           {emptyCount > 0 && (
@@ -171,7 +171,7 @@ export function VerifyAccountModal({
           <section className="rounded-xl border border-cq-border bg-cq-bg p-4">
             <p className="text-sm font-semibold text-cq-text">Upload documents to fill gaps</p>
             <p className="mt-1 text-xs leading-relaxed text-cq-text-secondary">
-              PDF, DOC, XLS, or JPG — we&apos;ll read them and suggest profile updates.
+              PDF, DOC, XLS, or JPG: we&apos;ll read them and suggest profile updates.
             </p>
 
             <input

@@ -55,7 +55,7 @@ function buildAiQuestion(
   }
 }
 
-/** AI-extracted bid intelligence questions for Project 322 — Braehead (solar). */
+/** AI-extracted bid intelligence questions for Project 322: Braehead (solar). */
 export const SEED_AI_QUESTIONS_SOLAR: TenderQuestion[] = [
   buildAiQuestion(
     'ai-inv-322',
@@ -132,7 +132,7 @@ export const SEED_AI_QUESTIONS_SOLAR: TenderQuestion[] = [
       'electron-green': { status: 'answered', text: 'Included in annual O&M fee', age: '4d ago' },
       'sustain-commercial-solar': {
         status: 'answered',
-        text: 'Labour excluded — provisional',
+        text: 'Labour excluded: provisional',
         age: '4d ago',
       },
       'low-carbon-energy-company': {
@@ -159,7 +159,7 @@ export const SEED_AI_QUESTIONS_SOLAR: TenderQuestion[] = [
       'sustain-commercial-solar': { status: 'answered', text: '450 Wp mono', age: '6d ago' },
       'low-carbon-energy-company': { status: 'answered', text: '445 Wp mono', age: '6d ago' },
       'ortus-energy-ltd': { status: 'answered', text: '455 Wp mono PERC', age: '6d ago' },
-      'evo-energy': { status: 'answered', text: '455 Wp — 1,218 modules', age: '6d ago' },
+      'evo-energy': { status: 'answered', text: '455 Wp: 1,218 modules', age: '6d ago' },
       'oracle-energy': { status: 'answered', text: '450 Wp mono', age: '6d ago' },
     },
   ),
@@ -197,24 +197,24 @@ export const SEED_AI_QUESTIONS_SOLAR: TenderQuestion[] = [
     {
       'electron-green': {
         status: 'answered',
-        text: 'Proprietary SAM — licence included',
+        text: 'Proprietary SAM: licence included',
         age: '8d ago',
       },
       'sustain-commercial-solar': {
         status: 'answered',
-        text: 'SolarEdge monitoring — 5 yr included',
+        text: 'SolarEdge monitoring: 5 yr included',
         age: '8d ago',
       },
       'low-carbon-energy-company': {
         status: 'answered',
-        text: 'Grafana-based — no licence fee',
+        text: 'Grafana-based: no licence fee',
         age: '8d ago',
       },
       'ortus-energy-ltd': { status: 'answered', text: 'Huawei FusionSolar', age: '8d ago' },
       'evo-energy': { status: 'answered', text: 'Solis cloud portal', age: '8d ago' },
       'oracle-energy': {
         status: 'answered',
-        text: 'Third-party portal — £1.2k/yr',
+        text: 'Third-party portal: £1.2k/yr',
         age: '8d ago',
       },
     },
@@ -225,7 +225,7 @@ export const SEED_AI_QUESTIONS_SOLAR: TenderQuestion[] = [
     'Who is responsible for G99 application fees in each submission?',
     '10d ago',
     {
-      'electron-green': { status: 'answered', text: 'Client account — EPC assists', age: '10d ago' },
+      'electron-green': { status: 'answered', text: 'Client account: EPC assists', age: '10d ago' },
       'sustain-commercial-solar': {
         status: 'answered',
         text: 'Included in EPC scope',
@@ -236,7 +236,7 @@ export const SEED_AI_QUESTIONS_SOLAR: TenderQuestion[] = [
         text: 'Client DNO account',
         age: '10d ago',
       },
-      'ortus-energy-ltd': { status: 'answered', text: 'EPC manages — fee in CapEx', age: '10d ago' },
+      'ortus-energy-ltd': { status: 'answered', text: 'EPC manages: fee in CapEx', age: '10d ago' },
       'evo-energy': { status: 'answered', text: 'Client-led G99', age: '10d ago' },
       'oracle-energy': { status: 'answered', text: 'EPC scope includes G99', age: '10d ago' },
     },

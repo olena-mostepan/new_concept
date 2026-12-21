@@ -70,7 +70,7 @@ function solutionLabel(id: Workstream["solution"]) {
 function Soon({ label }: { label: string }) {
   return (
     <div className="rounded-lg border border-dashed border-border-dark bg-white px-5 py-10 text-center ">
-      <p className="p6 text-text-primary">{label} — coming soon</p>
+      <p className="p6 text-text-primary">{label}: coming soon</p>
       <p className="mt-1 p6 text-text-secondary">
         Placeholder for the customer {label.toLowerCase()} view.
       </p>
@@ -252,7 +252,7 @@ export function DeliveryProject({
                 ),
               },
               { label: "Solution", value: solutionLabel(w.solution) },
-              { label: "Supplier", value: w.supplier ?? "—" },
+              { label: "Supplier", value: w.supplier ?? "" },
             ]}
           />
         </Card>

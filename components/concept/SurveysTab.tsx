@@ -218,7 +218,7 @@ export function SurveysTab({
                                       {b.name}
                                     </Link>
                                   ) : (
-                                    "—"
+                                    ""
                                   )}
                                 </td>
                                 <td className={td}>

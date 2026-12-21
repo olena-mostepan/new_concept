@@ -110,7 +110,7 @@ export function EditPaymentPlanModal({
       open={open}
       onOpenChange={onOpenChange}
       title="Edit payment plan"
-      subtitle={`${current.solution} — ${current.property} · ${formatGbp(current.gmv)} GMV`}
+      subtitle={`${current.solution}: ${current.property} · ${formatGbp(current.gmv)} GMV`}
       primaryLabel="Apply plan"
       primaryDisabled={!canApply}
       contentClassName="gap-0 overflow-hidden border-cq-border p-0 sm:max-w-[520px]"
@@ -127,7 +127,7 @@ export function EditPaymentPlanModal({
       <div className="space-y-2">
         <p className="text-sm font-normal text-cq-text">Payment model</p>
         <p className="text-sm text-cq-text-secondary">
-          A model is a best-guess split — stage £ re-derives from GMV × %. Dates
+          A model is a best-guess split: stage £ re-derives from GMV × %. Dates
           stay as they are.
         </p>
 
@@ -195,7 +195,7 @@ export function EditPaymentPlanModal({
                 </p>
               </div>
               <p className="mt-1 text-xs text-cq-text-secondary">
-                Set your own split — must total 100%
+                Set your own split: must total 100%
               </p>
 
               {choice === 'custom' ? (

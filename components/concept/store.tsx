@@ -49,7 +49,7 @@ import {
 
 /**
  * Prototype state: both accounts, the selected one, and the few writes ops and
- * customers can make. Kept in memory — a reload resets the example data.
+ * customers can make. Kept in memory: a reload resets the example data.
  */
 interface Store {
   accounts: Account[];

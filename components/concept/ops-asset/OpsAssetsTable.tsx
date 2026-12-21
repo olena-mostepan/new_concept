@@ -179,7 +179,7 @@ export function OpsAssetsTable({
                   <Tally defs={req} bundle={r.bundle} required />
                   <Tally defs={rec} bundle={r.bundle} required={false} />
                   <span className="p6 text-text-secondary">
-                    {group === "blocked" && r.bundle?.blockedSince ? short(r.bundle.blockedSince) : "—"}
+                    {group === "blocked" && r.bundle?.blockedSince ? short(r.bundle.blockedSince) : ""}
                   </span>
                   <span className={cn("flex justify-end text-icon-dark transition-transform motion-reduce:transition-none", open && "rotate-180")}>
                     <Icon name="chevron-down" size={16} />

@@ -71,7 +71,7 @@ type Supplier = {
   totalPounds: number
   perKwp: number
   systemKwp: number
-  quality: 1 | 2 | 3 // Tier 1, 2, 3 — opacity: high, medium, low
+  quality: 1 | 2 | 3 // Tier 1, 2, 3: opacity: high, medium, low
   transparency: 1 | 2 | 3 | 4 | 5
   note?: NoteFlag
   hasEstimates?: boolean
@@ -114,10 +114,10 @@ const LED_ROSTOCK_OVERVIEW = {
 }
 
 const STATUS_CHART_COLORS = [
-  '#94A3B8', // slate — didn't respond
-  '#F59E0B', // amber — missed deadline
-  '#64748B', // grey — excluded
-  '#E9571F', // accent — submitted
+  '#94A3B8', // slate: didn't respond
+  '#F59E0B', // amber: missed deadline
+  '#64748B', // grey: excluded
+  '#E9571F', // accent: submitted
   '#CBD5E1', // fallback
 ]
 
@@ -203,7 +203,7 @@ const FULL_SCOPE_SUPPLIERS: Supplier[] = [
     transparency: 4,
     note: {
       type: 'info',
-      text: 'Lowest £/kWp among the 554 kWp systems at £530; detailed PDF breakdown provided. Notable for the highest panel count (1,218 x 455Wp) and highest material cost, offset by competitive labour and overhead rates. No separate electrical works line — AC/DC cabling included in materials.',
+      text: 'Lowest £/kWp among the 554 kWp systems at £530; detailed PDF breakdown provided. Notable for the highest panel count (1,218 x 455Wp) and highest material cost, offset by competitive labour and overhead rates. No separate electrical works line: AC/DC cabling included in materials.',
     },
     breakdown: { equipment: 132_000, labour: 103_000, overheads: 47_000, om: 11_620 },
   },
@@ -233,7 +233,7 @@ const SMALLER_SUPPLIERS: Supplier[] = [
     systemKwp: 1945,
     quality: 1,
     transparency: 4,
-    note: { type: 'warn', text: '£180k H&S provisional—crane, edge protection, pallet splitting subject to site survey' },
+    note: { type: 'warn', text: '£180k H&S provisional: crane, edge protection, pallet splitting subject to site survey' },
     hasEstimates: true,
     breakdown: { equipment: 594_000, labour: 357_500, overheads: 180_000, om: 23_350 },
   },
@@ -246,7 +246,7 @@ const SMALLER_SUPPLIERS: Supplier[] = [
     systemKwp: 2333,
     quality: 2,
     transparency: 3,
-    note: { type: 'warn', text: 'Materials £240k (~£103/kWp) exceptionally low—typical modules £200–280/kWp' },
+    note: { type: 'warn', text: 'Materials £240k (~£103/kWp) exceptionally low: typical modules £200–280/kWp' },
     hasEstimates: true,
     breakdown: { equipment: 240_111, labour: 465_863, overheads: 60_500, om: 7_000 },
   },
@@ -302,9 +302,9 @@ const BREAKDOWN_PIE_COLORS = ['#b8431a', '#e9571f', '#d14e18', '#1c75bc', '#4d57
 // ─── Sub-components ────────────────────────────────────────────────────
 
 const QUALITY_LABELS: Record<1 | 2 | 3, string> = {
-  1: 'Detailed — full itemised breakdown with equipment, labour, overheads, design, and O&M',
-  2: 'Partial — some categories broken down, others bundled or missing',
-  3: 'Summary — high-level totals only, no detailed category split',
+  1: 'Detailed: full itemised breakdown with equipment, labour, overheads, design, and O&M',
+  2: 'Partial: some categories broken down, others bundled or missing',
+  3: 'Summary: high-level totals only, no detailed category split',
 }
 
 function QualityBadge({ quality }: { quality: Supplier['quality'] }) {
@@ -479,7 +479,7 @@ export function SupplierComparisonTable({
           </h1>
         </header>
 
-        {/* Project info — icon + title + address + tags + photos on right */}
+        {/* Project info: icon + title + address + tags + photos on right */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
           <div className="flex-1 min-w-0">
             <div className="flex items-start gap-3 mb-5">
@@ -493,10 +493,10 @@ export function SupplierComparisonTable({
               <div>
                 <h2 className="text-xl font-semibold text-cq-text leading-tight">
                   {projectType === 'led'
-                    ? 'Project 310 — Alexanderstraße 1/3/5'
+                    ? 'Project 310: Alexanderstraße 1/3/5'
                     : projectType === 'led-rostock'
-                      ? 'tender_651_650 — Doberaner Straße 114-116'
-                      : 'Project 322 — Braehead'}
+                      ? 'tender_651_650: Doberaner Straße 114-116'
+                      : 'Project 322: Braehead'}
                 </h2>
                 <p className="text-sm text-cq-text-secondary mt-0.5">
                   {projectType === 'led'
@@ -702,7 +702,7 @@ export function SupplierComparisonTable({
               : '6 comparable CapEx submissions'}
           </p>
 
-          {/* Controls row — breakdown view filter (applies to expanded card only) */}
+          {/* Controls row: breakdown view filter (applies to expanded card only) */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <span className="text-sm text-cq-text-secondary">Breakdown view:</span>
@@ -858,7 +858,7 @@ export function SupplierComparisonTable({
                       isExpanded && hasBreakdown && unallocated > 1000
 
                     const formatBreakdownValue = (n?: number, suffix = '') => {
-                      if (n == null) return '—'
+                      if (n == null) return ''
                       if (viewMode === 'absolute') return formatAmount(n) + suffix
                       if (viewMode === 'per-kwp')
                         return `${currency === 'eur' ? '€' : '£'}${Math.round(n / row.systemKwp).toLocaleString()}` + suffix
@@ -1014,7 +1014,7 @@ export function SupplierComparisonTable({
                                   {!row.note &&
                                     !row.linkedNote &&
                                     !(row.hasEstimates && intelligenceOn) && (
-                                      <span className="text-cq-muted">—</span>
+                                      <span className="text-cq-muted"></span>
                                     )}
                                 </div>
                               </div>
@@ -1142,7 +1142,7 @@ export function SupplierComparisonTable({
                                   <div className="flex items-start gap-1.5 pl-5 text-[12px] text-cq-text-secondary w-full">
                                     <span className="text-cq-text-secondary shrink-0">⚠️</span>
                                     <span>
-                                      Breakdown accounts for {allocatedPct}% of total —{' '}
+                                      Breakdown accounts for {allocatedPct}% of total:{' '}
                                       {formatAmount(unallocated)} not allocated to categories
                                     </span>
                                   </div>

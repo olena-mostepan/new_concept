@@ -149,7 +149,7 @@ export function PaymentStagesCard({
                       : 'font-semibold text-cq-text',
                   )}
                 >
-                  {isComplete || stage.pct <= 0 ? '—' : formatPct(stage.pct)}
+                  {isComplete || stage.pct <= 0 ? '' : formatPct(stage.pct)}
                 </p>
                 <p
                   className={cn(
@@ -160,7 +160,7 @@ export function PaymentStagesCard({
                   )}
                 >
                   {isComplete || stage.pct <= 0
-                    ? '—'
+                    ? ''
                     : approx
                       ? `≈ ${formatGbp(displayAmount)}`
                       : formatGbp(displayAmount)}
@@ -174,7 +174,7 @@ export function PaymentStagesCard({
                   )}
                 >
                   {isComplete || stage.pct <= 0
-                    ? '—'
+                    ? ''
                     : approx
                       ? `≈ ${formatGbp(stageCommission)}`
                       : formatGbp(stageCommission)}
@@ -197,7 +197,7 @@ export function PaymentStagesCard({
                 </button>
                 <div className="justify-self-start">
                   {isComplete ? (
-                    <span className="text-sm text-cq-muted">—</span>
+                    <span className="text-sm text-cq-muted"></span>
                   ) : (
                     <span
                       className={cn(
@@ -222,7 +222,7 @@ export function PaymentStagesCard({
                       Upload
                     </button>
                   ) : (
-                    <span className="text-sm text-cq-muted">—</span>
+                    <span className="text-sm text-cq-muted"></span>
                   )}
                 </div>
               </div>
@@ -239,7 +239,7 @@ export function PaymentStagesCard({
                       <span className="font-semibold">
                         {formatShortDate(stage.date)}
                       </span>{' '}
-                      — no invoice yet. What happened?
+                     : no invoice yet. What happened?
                     </span>
                   </p>
                   <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">

@@ -3,7 +3,7 @@
  */
 import type { Clarification, FocusItem } from './types'
 
-/** Demo supplier portal user — Tom @ EvoEnergy */
+/** Demo supplier portal user: Tom @ EvoEnergy */
 export const DEMO_SUPPLIER_ID = 'evo-energy'
 export const DEMO_SUPPLIER_NAME = 'Evo Energy'
 
@@ -15,7 +15,7 @@ export const DEFAULT_BID_CONTEXT_322: Record<string, string> = {
 }
 
 /**
- * Recipient checklist for Raise modal — IDs align with `/supplier-comparison` rows (Solar, LED, Rostock).
+ * Recipient checklist for Raise modal: IDs align with `/supplier-comparison` rows (Solar, LED, Rostock).
  */
 export const MOCK_CLARIFICATION_RECIPIENTS = [
   { id: 'electron-green', name: 'Electron Green' },
@@ -35,8 +35,8 @@ export const MOCK_CLARIFICATION_RECIPIENTS = [
   { id: 'wisag-rostock', name: 'WISAG Gebäudetechnik Nord-Ost' },
 ] satisfies Array<{ id: string; name: string }>
 
-/** Supplier-comparison / tender 322 — Braehead shopping centre */
-export const DEFAULT_CLARIFICATION_PROJECT = 'Project 322 — Braehead'
+/** Supplier-comparison / tender 322: Braehead shopping centre */
+export const DEFAULT_CLARIFICATION_PROJECT = 'Project 322: Braehead'
 
 /** Match comparison route context when opening Raise modal */
 export type ClarificationsProjectSlug = 'solar' | 'led' | 'led-rostock'
@@ -213,7 +213,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Lucija',
     status: 'need_response',
     reply: {
-      text: 'Our finance model caps at year 12, not 15 — can ops confirm which interpretation the client signed off?',
+      text: 'Our finance model caps at year 12, not 15: can ops confirm which interpretation the client signed off?',
       from: 'Chris',
       fromCompany: 'The Low Carbon Energy Company Ltd',
       timeAgo: '1d ago',
@@ -251,7 +251,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Lucija',
     status: 'applied',
     reply: {
-      text: 'Confirmed: indexation +2.5% to year 15 then fixed — already reflected in our financial model v3.',
+      text: 'Confirmed: indexation +2.5% to year 15 then fixed: already reflected in our financial model v3.',
       from: 'Alex',
       fromCompany: 'Ortus Energy Ltd.',
       timeAgo: '3d ago',
@@ -288,7 +288,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
       trust: 'low',
     },
   },
-  // disp-002 — financing options (2 suppliers)
+  // disp-002: financing options (2 suppliers)
   {
     id: 'cl-disp002-1',
     dispatchId: SEED_FINANCING_MULTI_DISPATCH_ID,
@@ -303,7 +303,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Lucija',
     status: 'review',
     reply: {
-      text: 'We can offer a lease-purchase structure alongside CapEx and PPA — term sheet attached for ops review.',
+      text: 'We can offer a lease-purchase structure alongside CapEx and PPA: term sheet attached for ops review.',
       from: 'Mark',
       fromCompany: 'Genesis 1.3 Limited',
       timeAgo: '5h ago',
@@ -330,7 +330,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Lucija',
     status: 'awaiting',
   },
-  // disp-003 — O&M scope (5 suppliers)
+  // disp-003: O&M scope (5 suppliers)
   {
     id: 'cl-disp003-1',
     dispatchId: SEED_OM_SCOPE_MULTI_DISPATCH_ID,
@@ -435,7 +435,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Jamie',
     status: 'applied',
     reply: {
-      text: 'All inverter labour within fixed O&M — no separate provisional required.',
+      text: 'All inverter labour within fixed O&M: no separate provisional required.',
       from: 'Klaus',
       fromCompany: 'Die Stromspar GmbH',
       timeAgo: '4d ago',
@@ -443,7 +443,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
       trust: 'verified',
     },
   },
-  // disp-004 — access & lifting (4 suppliers)
+  // disp-004: access & lifting (4 suppliers)
   {
     id: 'cl-disp004-1',
     dispatchId: SEED_ACCESS_LIFTING_MULTI_DISPATCH_ID,
@@ -480,7 +480,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Lucija',
     status: 'review',
     reply: {
-      text: 'Crane booked for weekend slot only; weekday outage limited to 6 hours — see attached lift plan.',
+      text: 'Crane booked for weekend slot only; weekday outage limited to 6 hours: see attached lift plan.',
       from: 'Stefan',
       fromCompany: 'WISAG Gebäudetechnik Nord-Ost',
       timeAgo: '12h ago',
@@ -517,7 +517,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     status: 'awaiting',
     overdue: true,
   },
-  // disp-005 — warranty (6 suppliers, mostly awaiting)
+  // disp-005: warranty (6 suppliers, mostly awaiting)
   {
     id: 'cl-disp005-1',
     dispatchId: SEED_WARRANTY_MULTI_DISPATCH_ID,
@@ -622,7 +622,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Jamie',
     status: 'awaiting',
   },
-  // disp-006 — G99 / export (6 suppliers)
+  // disp-006: G99 / export (6 suppliers)
   {
     id: 'cl-disp006-1',
     dispatchId: SEED_EXPORT_G99_MULTI_DISPATCH_ID,
@@ -659,7 +659,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Ops',
     status: 'review',
     reply: {
-      text: 'Queue position held; MPAN paperwork issued on practical completion — draft attached.',
+      text: 'Queue position held; MPAN paperwork issued on practical completion: draft attached.',
       from: 'Sam',
       fromCompany: 'Oracle Energy',
       timeAgo: '5h ago',
@@ -724,7 +724,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Ops',
     status: 'applied',
     reply: {
-      text: 'G99 and MPAN confirmed in appendix C — no further action required from client.',
+      text: 'G99 and MPAN confirmed in appendix C: no further action required from client.',
       from: 'Lena',
       fromCompany: 'SAFLUX GmbH',
       timeAgo: '1d ago',
@@ -732,7 +732,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
       trust: 'verified',
     },
   },
-  // disp-007 — commissioning pack (4 suppliers, mixed progress)
+  // disp-007: commissioning pack (4 suppliers, mixed progress)
   {
     id: 'cl-disp007-1',
     dispatchId: SEED_COMMISSIONING_MULTI_DISPATCH_ID,
@@ -848,7 +848,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
   {
     id: 'cl-evo-om-split',
     dispatchId: 'disp-cl-evo-om-split',
-    title: 'O&M scope — inverter labour',
+    title: 'O&M scope: inverter labour',
     question:
       'Please confirm inverter replacement labour sits inside the headline O&M fee rather than as a provisional.',
     linkedField: 'Maintenance',
@@ -939,7 +939,7 @@ export const SEED_CLARIFICATIONS: Clarification[] = [
     raisedBy: 'Jamie',
     status: 'closed',
     reply: {
-      text: 'We interpreted as MPAN-level; awaiting DNO clarification from client team — parking this thread.',
+      text: 'We interpreted as MPAN-level; awaiting DNO clarification from client team: parking this thread.',
       from: 'Riya',
       fromCompany: 'Electron Green',
       timeAgo: '19d ago',

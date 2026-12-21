@@ -35,7 +35,7 @@ const PHOTON_ENERGY_PROFILE: SupplierCompanyProfileData = {
   turnover2024: '£3.1M',
   teamSize: '42',
   founded: '2014',
-  coverage: 'UK — England & Wales',
+  coverage: 'UK: England & Wales',
   useOfSubcontractors: 'Yes, electrical works only',
   projectSizes: '£200k – £5M',
 }
@@ -118,8 +118,8 @@ export function SupplierCompanyProfile({
         <div className="rounded-lg border border-cq-border overflow-hidden">
             <div className="divide-y divide-cq-border">
               {FACT_ROWS.map(({ key, label, icon: Icon }) => {
-                const value = data[key] ?? '—'
-                const isEmpty = value === '—'
+                const value = data[key] ?? ''
+                const isEmpty = value === '' || value === '\u2014'
                 return (
                   <div
                     key={key}

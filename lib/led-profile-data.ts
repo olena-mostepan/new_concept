@@ -1,5 +1,5 @@
 /**
- * LED Project 310 — supplier profile data derived from report (1).html
+ * LED Project 310: supplier profile data derived from report (1).html
  */
 
 import type { SupplierProfileData } from '@/components/supplier-profile-view'
@@ -34,7 +34,7 @@ function buildLedProfile(led: (typeof LED_SUPPLIERS)[0], rank: number): Supplier
   if (b?.equipment != null) {
     const subCategories = overlay?.equipmentSubs
       ? mapReportSubs(overlay.equipmentSubs)
-      : [{ name: 'Main Equipment', description: led.qualitySummary ?? '—', amount: b.equipment }]
+      : [{ name: 'Main Equipment', description: led.qualitySummary ?? '', amount: b.equipment }]
     categories.push({
       name: 'Equipment',
       rank: { position: rank, total: 7 },
@@ -84,7 +84,7 @@ function buildLedProfile(led: (typeof LED_SUPPLIERS)[0], rank: number): Supplier
       subCategories,
     })
   }
-  // Add dimmed Overheads from report when no cost (e.g. Waste Disposal —)
+  // Add dimmed Overheads from report when no cost (e.g. Waste Disposal:)
   if (
     overlay?.overheadsSubs &&
     !categories.some((c) => c.name === 'Overheads')
@@ -172,7 +172,7 @@ function buildLedProfile(led: (typeof LED_SUPPLIERS)[0], rank: number): Supplier
       proportionPercent: 100,
       medianPercent: 50,
       totalAmount,
-      subCategories: [{ name: 'Total', description: led.qualitySummary ?? '—', amount: totalAmount }],
+      subCategories: [{ name: 'Total', description: led.qualitySummary ?? '', amount: totalAmount }],
     })
   }
 
@@ -190,13 +190,13 @@ function buildLedProfile(led: (typeof LED_SUPPLIERS)[0], rank: number): Supplier
     perKwpPercentPosition: Math.min(100, Math.max(0, perKwpPercentPosition)),
     specs: {
       panels: `2,494 luminaires`,
-      inverters: '—',
-      mounting: '—',
-      workmanshipWarranty: overlay?.specs?.workmanshipWarranty ?? '—',
-      panelWarranty: overlay?.specs?.panelWarranty ?? '—',
-      inverterWarranty: '—',
+      inverters: '',
+      mounting: '',
+      workmanshipWarranty: overlay?.specs?.workmanshipWarranty ?? '',
+      panelWarranty: overlay?.specs?.panelWarranty ?? '',
+      inverterWarranty: '',
     },
-    characterisation: overlay?.characterisation ?? led.qualitySummary ?? '—',
+    characterisation: overlay?.characterisation ?? led.qualitySummary ?? '',
     keyFlags: overlay?.keyFlags ?? (led.note ? [{ icon: led.note.type === 'warn' ? 'warn' : 'info', text: led.note.text }] : []),
     categories,
   }

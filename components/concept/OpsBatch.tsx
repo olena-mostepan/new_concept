@@ -66,7 +66,7 @@ export function OpsBatch({ id }: { id: string }) {
 
   const solutions = [...new Set(streams.map((s) => solutionLabel(s.solution)))].join(", ");
   const facts = [
-    { label: "Goal", value: batch.goal || "—" },
+    { label: "Goal", value: batch.goal || "" },
     ...(solutions ? [{ label: "Solution", value: solutions }] : []),
     { label: "Assets", value: String(batch.buildingIds.length) },
     { label: "Packages", value: String(streams.length) },
@@ -290,7 +290,7 @@ function PackageRow({
               <p className="p7 text-text-secondary">{WITH[need.owner]}</p>
             </>
           ) : (
-            <p className="p6 text-text-tertiary">—</p>
+            <p className="p6 text-text-tertiary"></p>
           )}
         </div>
         <span>

@@ -85,7 +85,7 @@ export default function ClarificationReviewPage() {
           <section className="rounded-lg border border-dashed border-cq-border bg-cq-bg/40 px-5 py-8 text-center sm:p-6">
             <p className="text-sm font-semibold text-cq-text">No answer yet</p>
             <p className="mt-1 text-sm text-cq-text-secondary">
-              {item.supplier} has not replied — use Previous / Next to review other suppliers.
+              {item.supplier} has not replied: use Previous / Next to review other suppliers.
             </p>
           </section>
         )}

@@ -93,7 +93,7 @@ export function Decisions({ account }: { account: Account }) {
                     </span>
                   </ChangedDot>
                   <span className="mt-0.5 block p7 text-text-tertiary">
-                    {batch?.name ?? "—"} · {nAssets(assets, lang)}
+                    {batch?.name ?? ""} · {nAssets(assets, lang)}
                   </span>
                 </span>
                 <span className="min-w-0">

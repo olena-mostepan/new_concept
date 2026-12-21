@@ -39,12 +39,12 @@ export function CustomerDeliveryCards({
     ? completion.state === "estimate"
       ? `est ${formatShortDate(completion.date)}`
       : formatShortDate(completion.date)
-    : "—";
+    : "";
 
   const highlightLabel = project.needsConfirm
     ? "Confirm date"
     : "Current stage";
-  const highlightValue = current?.shortLabel ?? "—";
+  const highlightValue = current?.shortLabel ?? "";
   const highlightDetail = project.needsConfirm
     ? project.confirmBanner
       ? `${project.confirmBanner.phaseLabel} · ${project.confirmBanner.nextAround}`

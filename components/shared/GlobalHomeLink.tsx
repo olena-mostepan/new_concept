@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { BackToHomeButton } from '@/components/shared/BackToHomeButton'
 import { ViewSwitch } from '@/components/concept/ViewSwitch'
 
-/** Internal prototype control — sits above product chrome, not inside it. */
+/** Internal prototype control: sits above product chrome, not inside it. */
 export function GlobalHomeLink() {
   const pathname = usePathname() ?? ''
   if (pathname === '/') return null

@@ -68,7 +68,7 @@ function CompanyProfileRing({
       className="group inline-flex items-center gap-3 rounded-lg py-1 pr-1 transition-opacity hover:opacity-80"
       title={
         needsAttention
-          ? `Company profile · ${percent}% complete — needs attention`
+          ? `Company profile · ${percent}% complete: needs attention`
           : `Company profile · ${percent}% complete`
       }
     >

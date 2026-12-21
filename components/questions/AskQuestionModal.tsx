@@ -139,7 +139,7 @@ export function AskQuestionModal({
           </div>
           {destination === 'ai' ? (
             <p className="text-sm text-cq-text-secondary">
-              CQuel Agent reads all available bids — no need to select suppliers.
+              CQuel Agent reads all available bids: no need to select suppliers.
             </p>
           ) : (
             <ul className="max-h-40 space-y-2 overflow-y-auto rounded-lg border border-cq-border p-3">

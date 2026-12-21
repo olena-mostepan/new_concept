@@ -518,7 +518,7 @@ export function BlockingCellContent({
   detail?: string;
 }) {
   if (!item) {
-    return <span className="p6 text-text-tertiary">—</span>;
+    return <span className="p6 text-text-tertiary"></span>;
   }
   return (
     <div>
@@ -538,7 +538,7 @@ export function RecCellContent({
   count: number;
   names: string;
 }) {
-  if (!count) return <span className="p6 text-text-tertiary">—</span>;
+  if (!count) return <span className="p6 text-text-tertiary"></span>;
   return (
     <p className="p6 text-text-primary">
       {count} · {names}

@@ -7,7 +7,7 @@ export function clarificationToFocusItem(c: Clarification): FocusItem {
     kind: 'question',
     title: c.title,
     contextLine: `${c.project} · ${c.bidLabel}`,
-    ageLabel: ageLabel || '—',
+    ageLabel: ageLabel || '',
     primaryAction: 'answer',
     clarificationId: c.id,
     overdue: c.overdue,

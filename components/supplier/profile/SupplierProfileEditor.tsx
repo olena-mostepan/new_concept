@@ -258,7 +258,7 @@ export function SupplierProfileEditor() {
                           {String(v)}
                         </a>
                       ) : (
-                        '—'
+                        ''
                       )
                     }
                   />

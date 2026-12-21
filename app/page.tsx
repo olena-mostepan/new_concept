@@ -11,21 +11,21 @@ const projects = [
   {
     slug: "solar",
     title: "Solar",
-    description: "Project 322 — Braehead. Shopping centre, LL1–LL3, Red Parking, car park roofs. Supplier price comparison with Full-Scope and Smaller systems.",
+    description: "Project 322: Braehead. Shopping centre, LL1–LL3, Red Parking, car park roofs. Supplier price comparison with Full-Scope and Smaller systems.",
     href: "/supplier-comparison",
     icon: "/site elements/solar.svg",
   },
   {
     slug: "led",
     title: "LED (Berlin)",
-    description: "Project 310 — Alexanderstraße 1/3/5, Berlin. 2,494 luminaires, ranked by €/luminaire.",
+    description: "Project 310: Alexanderstraße 1/3/5, Berlin. 2,494 luminaires, ranked by €/luminaire.",
     href: "/supplier-comparison/led",
     icon: "/site elements/Avatar.svg",
   },
   {
     slug: "led-rostock",
     title: "LED (Rostock)",
-    description: "tender_651_650 — Doberaner Straße 114-116, Rostock. 2 suppliers (490 / 1,029 luminaires).",
+    description: "tender_651_650: Doberaner Straße 114-116, Rostock. 2 suppliers (490 / 1,029 luminaires).",
     href: "/supplier-comparison/led-rostock",
     icon: "/site elements/Avatar.svg",
   },
@@ -34,7 +34,7 @@ const projects = [
 const supplierPortal = {
   title: "Supplier portal",
   description:
-    "One Arin Power workflow — Overview, Delivery, Questions, and Company Profile (plus Tenders, Surveys, Contracts tabs).",
+    "One Arin Power workflow: Overview, Delivery, Questions, and Company Profile (plus Tenders, Surveys, Contracts tabs).",
   href: "/supplier",
   cta: "Open supplier portal",
 } as const
@@ -42,7 +42,7 @@ const supplierPortal = {
 const customerPortal = {
   title: "Customer portal (Energise)",
   description:
-    "Energise portfolio overview and delivery tracking — confirm dates, review phase progress, and open project Delivery detail.",
+    "Energise portfolio overview and delivery tracking: confirm dates, review phase progress, and open project Delivery detail.",
   href: "/customer",
   cta: "Open customer portal",
 } as const
@@ -61,7 +61,7 @@ const opsWorkflows = [
     slug: "clarifications-supplier",
     title: "Clarifications inbox (legacy)",
     description:
-      "Earlier supplier clarifications inbox — same mock loop as ops, before the full supplier portal shell.",
+      "Earlier supplier clarifications inbox: same mock loop as ops, before the full supplier portal shell.",
     href: "/supplier/clarifications",
     icon: Inbox,
     cta: "Open legacy inbox",
@@ -78,7 +78,7 @@ export default function HomePage() {
             Pick a scenario to explore
           </h1>
           <p className="text-base text-[#4D5761] max-w-3xl">
-            Tender comparisons, the supplier portal, and ops collaboration workflows — each opens as its own interactive prototype.
+            Tender comparisons, the supplier portal, and ops collaboration workflows: each opens as its own interactive prototype.
           </p>
         </div>
       </header>
@@ -91,7 +91,7 @@ export default function HomePage() {
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--cq-accent)]">New concept</p>
-              <p className="mt-1 text-lg font-semibold text-[#1E2832]">Batches, packages and assets — Ops</p>
+              <p className="mt-1 text-lg font-semibold text-[#1E2832]">Batches, packages and assets: Ops</p>
               <p className="text-sm text-[#4D5761]">The customer&apos;s pages plus what Ops does: create programmes, add packages, fix assets, start estimates.</p>
             </div>
             <span className="btn-primary self-start">Open concept</span>
@@ -122,7 +122,7 @@ export default function HomePage() {
         <section>
           <h2 className="mb-1 text-lg font-semibold text-[#1E2832]">Portals</h2>
           <p className="mb-4 max-w-2xl text-sm text-[#4D5761]">
-            Supplier (Arin Power) and customer (Energise) delivery workflows — separate shells, shared design tokens.
+            Supplier (Arin Power) and customer (Energise) delivery workflows: separate shells, shared design tokens.
           </p>
           <div className="grid max-w-4xl gap-6 md:grid-cols-2">
             <Link

@@ -155,7 +155,7 @@ export function ChangeDateModal({
         )}
         {precision === 'month' ? (
           <p className="text-xs text-cq-text-secondary">
-            Exact day only matters for moves under a month — a month is fine.
+            Exact day only matters for moves under a month: a month is fine.
           </p>
         ) : null}
       </div>

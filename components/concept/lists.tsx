@@ -27,7 +27,7 @@ import { useHrefs } from "./useHrefs";
 import { nAssets, nPackages } from "@/lib/concept/words";
 import { useConceptI18n } from "./useConceptI18n";
 
-/** Light table of workstreams — scales to 30+ rows */
+/** Light table of workstreams: scales to 30+ rows */
 export function WorkstreamTable({
   account,
   items,

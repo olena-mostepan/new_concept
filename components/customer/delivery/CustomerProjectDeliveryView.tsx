@@ -127,7 +127,7 @@ export function CustomerProjectDeliveryView({
                     ? entry.state === "estimate"
                       ? `est ${formatShortDate(entry.date)}`
                       : formatShortDate(entry.date)
-                    : "—"}
+                    : ""}
                 </p>
                 <span
                   className={cn(

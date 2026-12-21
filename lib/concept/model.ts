@@ -1,5 +1,5 @@
 /**
- * Workstreams concept — data model.
+ * Workstreams concept: data model.
  * Mirrors docs/concept/taxonomy.md: Portfolio → Programmes · Packages · Projects.
  * In code a programme is still `Batch` and a package is still `Workstream` (11 Dec 2026 rename: UI words only).
  * Programme = assets with a goal. Package = one solution, one set of projects, and its own route of services.
@@ -10,7 +10,7 @@ import type { AssetCheckBundle } from './checks'
 export type ServiceId = 'assessing' | 'scoping' | 'tendering' | 'contracting' | 'delivery'
 export type SolutionId = 'generic' | 'ev' | 'solar' | 'led' | 'ashp'
 
-/** Who the work is with right now — the one status customers see. */
+/** Who the work is with right now: the one status customers see. */
 export type Owner = 'you' | 'cquel' | 'suppliers' | 'done'
 
 export interface ServiceDef {
@@ -196,7 +196,7 @@ export interface Batch {
   filesSummary?: string
   /** Files already in, one row each. */
   received?: Array<{ label: string; date: string }>
-  /** Things we'll need at a later stage — signalled, not asked yet */
+  /** Things we'll need at a later stage: signalled, not asked yet */
   upcoming?: Array<Need & { stage: ServiceId }>
   known?: Known[]
   /** Short line on changes this month, from transitions */
@@ -249,7 +249,7 @@ export interface ProjectRow {
   step: number
   note?: string
   dropped?: boolean
-  /** Set on a closed package's rows: where this asset went. `to` is a workstream id or a batch id — resolve in data views. */
+  /** Set on a closed package's rows: where this asset went. `to` is a workstream id or a batch id: resolve in data views. */
   left?: { kind: MoveKind; to?: string; on: string; reason?: string }
   /** Set when the asset came into this package after it started. */
   joined?: { on: string; from?: string; reason?: string }
@@ -363,7 +363,7 @@ export interface Workstream {
   /** Named only when a supplier is already on the workstream */
   supplier?: string
   owner: Owner
-  /** Next action — one line. Customer screens prefer `next`, so counts stay derived. */
+  /** Next action: one line. Customer screens prefer `next`, so counts stay derived. */
   now: string
   /** Structured next line. Days and building counts are worked out in derive.ts. */
   next?: NextFact
@@ -378,7 +378,7 @@ export interface Workstream {
   /** Workstream-page activity. Portfolio activity stays on the account. */
   activity?: Activity[]
   documents?: Doc[]
-  /** Detail after " — " on the Surveys column. */
+  /** Detail after ": " on the Surveys column. */
   surveyNote?: string
   /** Survey documents exist for these visits. */
   surveyDocs?: boolean

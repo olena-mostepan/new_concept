@@ -180,7 +180,7 @@ export function DeliverySection() {
       </div>
       {contracts ? (
         <div className="mt-6 rounded-lg border border-dashed border-border-dark bg-white px-5 py-10 text-center">
-          <p className="p6 text-text-primary">Contracts — coming soon</p>
+          <p className="p6 text-text-primary">Contracts: coming soon</p>
           <p className="mt-1 p6 text-text-secondary">
             Placeholder for the customer contracts view.
           </p>
@@ -423,7 +423,7 @@ function DeliveryRow({
           {b.name}
         </Link>
       ) : (
-        <p className={`min-w-0 p6 ${muted}`}>—</p>
+        <p className={`min-w-0 p6 ${muted}`}></p>
       )}
       <div className="pointer-events-none min-w-0">
         <p className={`p6 ${muted}`}>{column.main}</p>

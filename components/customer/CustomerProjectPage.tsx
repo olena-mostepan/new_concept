@@ -365,7 +365,7 @@ export function CustomerProjectPage({ projectId }: { projectId: string }) {
             ) : (
               <div className="rounded-lg border border-dashed border-border-dark bg-white px-5 py-10 text-center ">
                 <p className="p6 text-text-primary">
-                  Supplier matching — coming soon
+                  Supplier matching: coming soon
                 </p>
                 <p className="mt-1 p6 text-text-secondary">
                   Placeholder for the customer supplier matching view.
@@ -379,7 +379,7 @@ export function CustomerProjectPage({ projectId }: { projectId: string }) {
           ).map((t) => (
             <Tabs.Content key={t.id} value={t.id} className="pt-6 outline-none">
               <div className="rounded-lg border border-dashed border-border-dark bg-white px-5 py-10 text-center ">
-                <p className="p6 text-text-primary">{t.label} — coming soon</p>
+                <p className="p6 text-text-primary">{t.label}: coming soon</p>
                 <p className="mt-1 p6 text-text-secondary">
                   Placeholder for the customer {t.label.toLowerCase()} view.
                 </p>

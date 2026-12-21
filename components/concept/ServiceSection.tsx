@@ -62,7 +62,7 @@ function serviceColumn(serviceId: ServiceId, w: Workstream, lang: Lang) {
   if (serviceId === "contracting") return splitLine(priceLine(w));
   const estimate = presentedTotal(w, lang);
   return {
-    main: estimate.count ? estimate.text : "—",
+    main: estimate.count ? estimate.text : "",
     detail: nProjects(activeProjects(w).length, lang),
   };
 }
@@ -483,7 +483,7 @@ function ServiceRow({
           {b.name}
         </Link>
       ) : (
-        <p className={`min-w-0 p6 ${muted}`}>—</p>
+        <p className={`min-w-0 p6 ${muted}`}></p>
       )}
       <div className="pointer-events-none min-w-0">
         <p className={`p6 ${muted}`}>{column.main}</p>

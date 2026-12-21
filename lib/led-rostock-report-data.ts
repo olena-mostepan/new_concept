@@ -1,5 +1,5 @@
 /**
- * LED Rostock — report-derived content for bid profiles
+ * LED Rostock: report-derived content for bid profiles
  * From report.html, breakdown.html
  */
 
@@ -25,7 +25,7 @@ export const LED_ROSTOCK_REPORT_OVERLAYS: Record<string, LedRostockReportOverlay
       'Comprehensive, well-structured submission backed by a detailed itemized PDF (AG0492) with 12 line items covering 5 fixture types across named building zones; price_materials and price_labour fields align closely with the PDF subtotals.',
     specs: { workmanshipWarranty: '5 years', panelWarranty: '5 years' },
     keyFlags: [
-      { icon: 'info', text: 'price_materials and price_labour sum exactly to cost_min — no overheads separately priced' },
+      { icon: 'info', text: 'price_materials and price_labour sum exactly to cost_min: no overheads separately priced' },
       { icon: 'info', text: 'Stromspar quotes for 490 luminaires versus WISAG\'s 1,029; per-luminaire comparison more meaningful' },
     ],
     equipmentSubs: [
@@ -60,8 +60,8 @@ export const LED_ROSTOCK_REPORT_OVERLAYS: Record<string, LedRostockReportOverlay
       'Submission contains only top-level lump-sum price categories with no fixture-level detail; all substantive technical and pricing documentation was withheld due to a reported platform upload error (HTTP 500), making independent verification impossible.',
     specs: { workmanshipWarranty: '2 years', panelWarranty: '2 years' },
     keyFlags: [
-      { icon: 'warn', text: 'total_energy_consumption_over_lifetime (34,245,120 kWh) is implausibly large — data entry error' },
-      { icon: 'warn', text: 'total_lamp_running_hours_pa (2,140,320 hrs) impossible for single year — likely fleet-hours figure' },
+      { icon: 'warn', text: 'total_energy_consumption_over_lifetime (34,245,120 kWh) is implausibly large: data entry error' },
+      { icon: 'warn', text: 'total_lamp_running_hours_pa (2,140,320 hrs) impossible for single year: likely fleet-hours figure' },
       { icon: 'info', text: 'WISAG\'s scope (1,029 luminaires) more than double Stromspar\'s; absolute totals not directly comparable' },
     ],
     equipmentSubs: [

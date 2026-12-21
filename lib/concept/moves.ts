@@ -81,7 +81,7 @@ export function inPackageColumnLines(
   w: Workstream,
   project: ProjectRow,
 ): { line1: string; line2?: string } {
-  const startedLabel = w.startedOn ? short(w.startedOn) : '—'
+  const startedLabel = w.startedOn ? short(w.startedOn) : ''
   if (w.ending && w.ending.kind !== 'continued' && !project.left) {
     return { line1: `Ended ${short(w.ending.on)}`, line2: endingWord(account, w) }
   }

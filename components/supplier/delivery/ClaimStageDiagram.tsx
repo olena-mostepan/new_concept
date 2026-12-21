@@ -36,7 +36,7 @@ export function ClaimStageDiagram({
   return (
     <div
       className="flex w-full max-w-xl items-start justify-center"
-      aria-label="Delivery stages — click a stage to change its date"
+      aria-label="Delivery stages: click a stage to change its date"
     >
       {stages.map((stage, i) => {
         const isLast = i === stages.length - 1
@@ -98,7 +98,7 @@ export function ClaimStageDiagram({
               >
                 {stage.projectedDate
                   ? formatShortDate(stage.projectedDate)
-                  : '—'}
+                  : ''}
               </span>
             </button>
             {!isLast ? (

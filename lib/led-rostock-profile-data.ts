@@ -1,5 +1,5 @@
 /**
- * LED Rostock (tender_651_650) — Doberaner Straße 114-116
+ * LED Rostock (tender_651_650): Doberaner Straße 114-116
  * 2 suppliers, profile data from report.html, breakdown.html
  */
 
@@ -35,7 +35,7 @@ function buildLedProfile(led: (typeof ROSTOCK_LED_SUPPLIERS)[0], rank: number): 
   if (b?.equipment != null) {
     const subCategories = overlay?.equipmentSubs
       ? mapReportSubs(overlay.equipmentSubs)
-      : [{ name: 'Main Equipment', description: led.qualitySummary ?? '—', amount: b.equipment }]
+      : [{ name: 'Main Equipment', description: led.qualitySummary ?? '', amount: b.equipment }]
     categories.push({
       name: 'Equipment',
       rank: { position: rank, total: 2 },
@@ -182,7 +182,7 @@ function buildLedProfile(led: (typeof ROSTOCK_LED_SUPPLIERS)[0], rank: number): 
       proportionPercent: 100,
       medianPercent: 50,
       totalAmount,
-      subCategories: [{ name: 'Total', description: led.qualitySummary ?? '—', amount: totalAmount }],
+      subCategories: [{ name: 'Total', description: led.qualitySummary ?? '', amount: totalAmount }],
     })
   }
 
@@ -200,13 +200,13 @@ function buildLedProfile(led: (typeof ROSTOCK_LED_SUPPLIERS)[0], rank: number): 
     perKwpPercentPosition: Math.min(100, Math.max(0, perKwpPercentPosition)),
     specs: {
       panels: `${led.luminaireCount.toLocaleString()} luminaires`,
-      inverters: '—',
-      mounting: '—',
-      workmanshipWarranty: overlay?.specs?.workmanshipWarranty ?? '—',
-      panelWarranty: overlay?.specs?.panelWarranty ?? '—',
-      inverterWarranty: '—',
+      inverters: '',
+      mounting: '',
+      workmanshipWarranty: overlay?.specs?.workmanshipWarranty ?? '',
+      panelWarranty: overlay?.specs?.panelWarranty ?? '',
+      inverterWarranty: '',
     },
-    characterisation: overlay?.characterisation ?? led.qualitySummary ?? '—',
+    characterisation: overlay?.characterisation ?? led.qualitySummary ?? '',
     keyFlags: overlay?.keyFlags ?? (led.note ? [{ icon: led.note.type === 'warn' ? 'warn' : 'info', text: led.note.text }] : []),
     categories,
   }

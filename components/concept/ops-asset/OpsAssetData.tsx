@@ -32,12 +32,12 @@ export function OpsAssetData({ w, buildingId, buildingName }: { w: Workstream; b
   const defs = checksFor(w.service, w.solution);
 
   const valueFor = (item: CheckItemState | undefined, def: (typeof defs)[0]) => {
-    if (!item) return "—";
+    if (!item) return "";
     if (item.state === "confirm" && item.found) return `${item.found.value} to confirm`;
     if (item.state === "disagree") return "Files disagree";
     if (item.state === "na") return "Not available";
-    if (item.state === "done") return def.file ? "1 file" : item.value ?? "—";
-    return opsItemSubline(def, item) || "—";
+    if (item.state === "done") return def.file ? "1 file" : item.value ?? "";
+    return opsItemSubline(def, item) || "";
   };
 
   return (
@@ -102,7 +102,7 @@ export function OpsAssetData({ w, buildingId, buildingName }: { w: Workstream; b
                       {def.required ? "Required" : "Recommended"}
                     </td>
                     <td className="px-4 py-3 align-middle p6 text-text-primary">{valueFor(item, def)}</td>
-                    <td className="px-4 py-3 align-middle p6 text-text-secondary">{source ?? "—"}</td>
+                    <td className="px-4 py-3 align-middle p6 text-text-secondary">{source ?? ""}</td>
                   </tr>
                 );
               })}

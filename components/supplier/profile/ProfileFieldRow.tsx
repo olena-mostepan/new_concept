@@ -22,7 +22,7 @@ export function ProfileFieldRow({
       : Array.isArray(field.value)
         ? field.value.join(', ')
         : String(field.value)
-    : '—'
+    : ''
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-center gap-4 border-b border-cq-border-light px-5 py-3.5 last:border-b-0">

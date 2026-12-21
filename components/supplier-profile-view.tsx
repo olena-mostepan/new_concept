@@ -79,7 +79,7 @@ export type SupplierProfileData = {
 
 // ─── Default data: Photon Energy ───────────────────────────────────────
 
-// Project 322 — Braehead — Photon Energy profile from breakdown.html
+// Project 322: Braehead: Photon Energy profile from breakdown.html
 const PHOTON_ENERGY_PROFILE: SupplierProfileData = {
   id: 'photon',
   name: 'Photon Energy',
@@ -101,7 +101,7 @@ const PHOTON_ENERGY_PROFILE: SupplierProfileData = {
     inverterWarranty: 'Not stated',
   },
   characterisation:
-    "Detailed PDF quotation with itemised equipment, installation, design, and attendances across four MPANs. Smallest scope at 1,946 kWp covering LL1, LL2, LL3, and Red Parking—not the full six-roof brief. H&S at £180k (16%) is provisional for crane, edge protection, pallet splitting—subject to site survey.",
+    "Detailed PDF quotation with itemised equipment, installation, design, and attendances across four MPANs. Smallest scope at 1,946 kWp covering LL1, LL2, LL3, and Red Parking: not the full six-roof brief. H&S at £180k (16%) is provisional for crane, edge protection, pallet splitting: subject to site survey.",
   keyFlags: [
     { icon: 'doc', text: 'Detailed PDF with good document-to-field corroboration' },
     { icon: 'warn', text: '£40k discrepancy between PDF subtotal and form fields' },
@@ -140,7 +140,7 @@ const PHOTON_ENERGY_PROFILE: SupplierProfileData = {
     {
       name: 'Project Overheads',
       rank: { position: 1, total: 4 },
-      flag: 'Provisional—subject to site survey',
+      flag: 'Provisional: subject to site survey',
       proportionPercent: 16,
       medianPercent: 10,
       totalAmount: 180_000,
@@ -161,7 +161,7 @@ const PHOTON_ENERGY_PROFILE: SupplierProfileData = {
   ],
 }
 
-// Shortlisted suppliers for navigation (Project 322 Braehead — top 3)
+// Shortlisted suppliers for navigation (Project 322 Braehead: top 3)
 const SHORTLISTED_SUPPLIERS = [
   { id: 'photon', name: 'Photon Energy' },
   { id: 'low-carbon', name: 'Low Carbon Energy' },
@@ -216,9 +216,9 @@ function formatPerLuminaire(n: number): string {
 // ─── Sub-components ──────────────────────────────────────────────────────
 
 const QUALITY_LABELS: Record<1 | 2 | 3, string> = {
-  1: 'Detailed — full itemised breakdown with equipment, labour, overheads, design, and O&M',
-  2: 'Partial — some categories broken down, others bundled or missing',
-  3: 'Summary — high-level totals only, no detailed category split',
+  1: 'Detailed: full itemised breakdown with equipment, labour, overheads, design, and O&M',
+  2: 'Partial: some categories broken down, others bundled or missing',
+  3: 'Summary: high-level totals only, no detailed category split',
 }
 
 function QualityBadge({ quality }: { quality: 1 | 2 | 3 }) {
@@ -395,7 +395,7 @@ function CategoryBreakdownChart({
 type SupplierProfileViewProps = {
   data?: SupplierProfileData
   shortlist?: { id: string; name: string }[]
-  supplierId?: string // From URL — used to determine nav position; data comes from lookup
+  supplierId?: string // From URL: used to determine nav position; data comes from lookup
   projectType?: 'solar' | 'led' | 'led-rostock'
 }
 
@@ -457,7 +457,7 @@ export function SupplierProfileView({
           </span>
         </nav>
 
-        {/* Block 1: Header — logo, name, badges + source docs */}
+        {/* Block 1: Header: logo, name, badges + source docs */}
         <div className="mb-8">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-8">
             <div className="min-w-0 flex-1">
@@ -691,7 +691,7 @@ export function SupplierProfileView({
                       />
                     )}
                     <div className="text-right tabular-nums font-semibold text-cq-text w-20 shrink-0">
-                      {cat.totalAmount != null ? formatAmount(cat.totalAmount) : '—'}
+                      {cat.totalAmount != null ? formatAmount(cat.totalAmount) : ''}
                     </div>
                   </div>
                 </div>
@@ -717,7 +717,7 @@ export function SupplierProfileView({
                       )}
                     </div>
                     <div className="text-right tabular-nums text-sm text-cq-text shrink-0 sm:ml-auto w-16">
-                      {sub.amount != null ? formatAmount(sub.amount) : '—'}
+                      {sub.amount != null ? formatAmount(sub.amount) : ''}
                     </div>
                   </div>
                 ))}

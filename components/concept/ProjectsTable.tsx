@@ -84,7 +84,7 @@ function decisionText(row: ProjectRow): {
       emphasis: false,
       muted: false,
     };
-  return { text: "—", emphasis: false, muted: true };
+  return { text: "", emphasis: false, muted: true };
 }
 
 function columnsFor(w: Workstream): Column[] {
@@ -138,17 +138,17 @@ export function ProjectsTable({
 
   const cell = (row: ProjectRow, column: Column): ReactNode => {
     if (column === "step") return w.owner === "done" ? "Done" : steps[row.step];
-    if (column === "estimate") return row.estimate ? money(row.estimate) : "—";
-    if (column === "size") return row.sizeKwp ? `${row.sizeKwp} kWp` : "—";
-    if (column === "brief") return row.briefLabel ?? "—";
+    if (column === "estimate") return row.estimate ? money(row.estimate) : "";
+    if (column === "size") return row.sizeKwp ? `${row.sizeKwp} kWp` : "";
+    if (column === "brief") return row.briefLabel ?? "";
     if (column === "check") {
       if (row.visit?.state === "done" && row.visit.on)
         return `Done ${short(row.visit.on)}`;
       if (row.visit?.state === "skip") return "Not required";
-      return "—";
+      return "";
     }
     if (column === "survey")
-      return row.visit ? visitStateLabel(row.visit) : "—";
+      return row.visit ? visitStateLabel(row.visit) : "";
     if (column === "gap") {
       if (row.decision === "go") return scopeDecisionLabel(row);
       if (row.decision === "waiting")
@@ -157,10 +157,10 @@ export function ProjectsTable({
             Waiting for your decision
           </span>
         );
-      return row.gap ?? "—";
+      return row.gap ?? "";
     }
-    if (column === "price") return row.price ? moneyOne(row.price) : "—";
-    if (column === "analysis") return row.analysis ?? "—";
+    if (column === "price") return row.price ? moneyOne(row.price) : "";
+    if (column === "analysis") return row.analysis ?? "";
     const decision = decisionText(row);
     return (
       <span
